@@ -1,15 +1,16 @@
 \section{Policy Comparisons and Ablations}
 \subsection{Selected policies}
-The one-pass student leads development success at 176/200, followed by the RGB teacher at 168/200. Appendix Figure~\ref{fig:development} compares all five selected visual policies. The privileged diagnostic achieves 160/200 with an initial-noise scale of one; visual policies use zero initial noise.
+Among the five learned action policies, the student leads development success at 176/200, followed by the RGB teacher at 168/200 (Appendix Figure~\ref{fig:development}). The privileged diagnostic achieves 160/200 with initial noise one. The visual policies use zero noise.
 
-\subsection{Experiment A: candidate ranking}
-Table~\ref{tab:official} compares policies with different uses of world models: RGB FM and RS-IMLE train without one, SMWM FM fine-tunes a pretrained encoder, and ACT-JEPA and TD-MPC learn predictive models. By mean peak boxes, they rank ACT-JEPA, RS-IMLE, RGB FM, TD-MPC, and SMWM FM. RS-IMLE leads full-tower success and latency (Figure~\ref{fig:official-tradeoff}). These comparisons include training differences. Experiment A isolates ranking for TD-MPC and SMWM-FM; it does not test ranking for the headline RS-IMLE student.
+RGBv3 leads both validation metrics (Table~\ref{tab:official} and Figure~\ref{fig:official-tradeoff}). It completes 299/300 towers per seed. In the one failed scene, the tower peaks at two boxes and ends at one. Its success rate exceeds RS-IMLE's by 17.6 percentage points (95\% paired bootstrap interval 13.3 to 22.0). Its mean peak exceeds ACT-JEPA's by 0.159 boxes (0.109 to 0.213). We average over seeds within each scene and resample 300 paired scenes 10,000 times. Both training data and control logic differ across methods.
+
 \begin{figure}[ht]
 \centering\includegraphics[width=\linewidth]{figures/official_tradeoff.pdf}
-\caption{Success versus latency on the completed 300-scene evaluation, with three seeds per scene. Values use the same runs as Table~\ref{tab:official}. All five selected configurations execute policy actions without world-model candidate ranking.}\label{fig:official-tradeoff}
+\caption{Full-tower success and measured latency from Table~\ref{tab:official}. RGBv3 averages 0.36 ms per block versus 3.35 ms for RS-IMLE. RGBv3 runs perception at motion boundaries and can execute planned movements across multiple blocks.}\label{fig:official-tradeoff}
 \end{figure}
 
-Using the same TD-MPC stage 2 checkpoint, direct policy execution succeeds in 150/200 episodes, ranking by predicted returns in 136/200, and ranking by Q values alone in 140/200. Ranking by predicted returns uses 16 candidates and a six-block horizon. Ranking reduces success in this tested configuration.
+\subsection{Experiment A: candidate ranking}
+We test world-model ranking for TD-MPC and SMWM-FM only. Using the same TD-MPC stage 2 checkpoint, direct policy execution succeeds in 150/200 episodes, ranking by predicted returns in 136/200, and ranking by Q values alone in 140/200. Ranking by predicted returns uses 16 candidates and a six-block horizon. Ranking reduces success in this tested configuration.
 
 A second comparison uses the provided frozen SMWM on 12 jitter scenes after a teacher places the first box. All compared methods start from the same verified simulator states and observations. The candidate set contains the original SMWM-FM policy's action block and eight horizontal wrist nudges with 10 mm total travel. Fingers and vertical commands remain unchanged. The model predicts the next visual features for each candidate and compares their change with a reference derived from five similar successful training episodes approaching the second grasp. A random-selection baseline uses the same candidates. Once the scripted teacher hands over control, selection uses images and executed actions. Simulator replay is used only to inspect the choices afterward.
 

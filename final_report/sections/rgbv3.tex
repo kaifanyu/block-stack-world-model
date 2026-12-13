@@ -1,0 +1,91 @@
+\section{Code Policy Development and RGBv3 Evaluation}\label{app:rgbv3}
+\paragraph{Cumulative changes to the original script.}
+We tested the same 50 development layouts after successive revisions. Adjusting the fitted edges for each color coincided with the largest increase, from 27 to 37 towers. Because we tuned the revisions on these layouts and carried them forward, the differences describe development progress and do not isolate individual effects.
+
+\begin{table}[H]
+\centering
+\caption{Earlier development runs on ten base scenes with five layouts each. All rows use the withdrawal and height criterion in Table~\ref{tab:versions}.}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Cumulative revision & Full towers\\
+\midrule
+Original automatic controller & 23/50\\
+Revise the color masks and silhouette fits & 27/50\\
+Correct color-dependent edge offsets & 37/50\\
+Shift wide grasps by 4 mm and compensate for slip during transport & 43/50\\
+Account for neighboring boxes in pick order and revise the placement check & 47/50\\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent We then tightened color thresholds when the table resembled a box and added a check after transport. This produced v2.1. The separate comparison in Table~\ref{tab:versions} uses 20 new base scenes for layout changes and another 20 for appearance changes. The five repaints vary individual colors, use a new palette, give all boxes one color, add checkers or add waves. Positions and physical properties stay fixed within each scene. Each version succeeds on 17/20 original scenes. With wavy stripes, v2.1 completes 0/20 and RGBv3 completes 17/20. Across all five repaints, the gain is 85 percentage points (95\% paired bootstrap interval 72 to 95, resampling the 20 base scenes 10,000 times with seed 749). These comparisons measure the combined revisions to perception and control.
+
+The archived \path{ref/rgbv3/versions/} comparisons and \path{version_sources.json} record the development and matched tests.
+
+\clearpage
+\paragraph{RGBv3 perception.}
+The U-Net encoder has widths 16, 32, 48 and 80 with $2\times2$ max pooling. Each block uses two $3\times3$ convolutions with batch normalization and SiLU. The decoder upsamples and concatenates matching encoder features at three scales. A $1\times1$ convolution produces four logits per pixel. We minimize weighted binary cross-entropy plus soft Dice loss with AdamW, batch size 64 and a one-cycle learning rate peaking at 0.003. We use epoch 18 weights (\path{agent_policy/segment.pt}). From the repository root, the training commands are
+\begin{verbatim}
+python -m agent_policy.synthetic outputs/rgbv3/images
+python -m agent_policy.train outputs/rgbv3/images outputs/rgbv3/training
+\end{verbatim}
+\noindent The generator uses 64 training shards and four validation shards of 256 images each. The image split is independent of the stacking evaluation. At epoch 18 the validation soft Dice scores are 0.995 for source boxes, 0.993 for the tower top, 0.980 for the held box and 0.988 for the center heat map. These scores measure agreement with synthetic labels. The checkerboard test probes how well that training transfers to a new background.
+
+\paragraph{Stage 5.}
+RGBv3 uses the packaged checkpoint and runs the U-Net on an RTX 5090. Each prediction returns to the CPU for geometric fitting and scripted control within the timed call. The controller ignores the seed and holds targets with zero increments if it needs a new image before a block ends. From the repository root, run
+\begin{verbatim}
+export MUJOCO_GL=egl OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python final_report/scripts/evaluate_rgbv3_cuda.py agent_policy/segment.pt \
+  --configs '{"device":"cuda"}' --split val --start-seed 100000 --scenes 300 \
+  --sample-seeds 0 2 3 --horizon 1795 --target-count 4 --resolution 128 \
+  --gpus 0 --workers 6 --out-dir outputs/rgbv3/validation
+\end{verbatim}
+\begin{table}[H]
+\centering
+\caption{RGBv3 from reset with sampling seed 0. Each row reuses the same 30 base scenes. The eight harder conditions keep the free-layout box centers. The last two rows are exploratory follow-ups, excluded from both totals.}\label{tab:rgbv3-ood}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Condition & Mean peak & Full towers\\
+\midrule
+Jitter & 3.933 & 29/30\\
+Clustered & 3.933 & 28/30\\
+One-sided & 3.667 & 23/30\\
+Free & 3.833 & 26/30\\
+\textbf{Four layouts} & \textbf{3.842} & \textbf{106/120}\\
+\midrule
+Boxes match table color & 3.433 & 16/30\\
+Wavy boxes and checkerboard table & 1.200 & 1/30\\
+Side lighting & 3.633 & 25/30\\
+Box rotation ($8^\circ$ to $42^\circ$) & 2.567 & 9/30\\
+New widths (45, 65 mm) and heights (47, 70, 98 mm) & 3.667 & 19/30\\
+Mass up 35\%, sliding friction down 25\% & 3.800 & 26/30\\
+Cameras shifted 12 mm without recalibration & 3.133 & 14/30\\
+Both patterns, side lighting and $3^\circ$ to $14^\circ$ rotation & 0.867 & 0/30\\
+\textbf{Eight harder conditions} & \textbf{2.788} & \textbf{110/240}\\
+\midrule
+Wavy boxes alone & 3.900 & 25/30\\
+Checkerboard table alone & 1.267 & 2/30\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\newcommand{\rgbpair}[2]{\begin{minipage}{.323\linewidth}\centering
+\textbf{#1}\par\smallskip
+\includegraphics[width=\linewidth]{ref/rgbv3/to_share/perception/#2.png}\par
+\includegraphics[width=\linewidth]{ref/rgbv3/to_share/perception/#2-mask.png}
+\end{minipage}}
+\rgbpair{Free layout}{free}\hfill\rgbpair{Wavy boxes}{boxes_only}\hfill\rgbpair{Checkerboard table}{table_only}
+\caption{One layout under three surface treatments (scene 6200730). Each pair shows front and side views above the U-Net's predicted source-box masks. We recomputed masks from decoded initial replay frames for illustration. The placement check uses a separate tower-top prediction after release.}\label{fig:rgbv3-masks}
+\end{figure}
+
+\paragraph{Why does the checkerboard matter?}
+Figure~\ref{fig:rgbv3-masks} shows what the network sees before the first grasp. The clearest difference in the control sequence comes after release. Across 30 paired replays, the median silhouette fit at the first placement check drops from 0.932 on plain tables to $-0.179$ on checkerboards. The controller stops below 0.40. In 25 of the 26 checkerboard trials that stopped at this check, the evaluator had already counted one box. A box can therefore reach the goal while the controller remains unable to verify it as a base for the next placement. The trace identifies where progress stopped. It cannot establish whether the box was safe to build on.
+
+\paragraph{Validation timing.}
+The six workers made 250,824 calls in 900 episodes. The evaluator recorded 90.6 seconds of agent time in total, or approximately 0.36 ms per five controls. This average includes blocks that continue a movement without a new U-Net prediction. Scene 100764 was the only failure on each pass. The earlier CPU implementation completed 295/300 scenes per seed with the same weights. The two runs differ in execution settings and packaging, so we cannot attribute the change in success to a single factor.
+
+\paragraph{Evidence.}
+Table~\ref{tab:rgbv3-ood} uses the original OOD runs with CPU inference and the Stage 5 scoring rule. The 30 base scenes each appear in 12 four-box conditions and two texture follow-ups. Separate free-layout trials with two or three boxes succeed in 29/30 and 28/30 cases, respectively. We exclude these smaller targets from the four-box totals.
+
+Under \path{ref/rgbv3/}, \path{cuda6/} contains the three official validation reports used in Table~\ref{tab:official}. The files \path{stress/results.json} and \path{texture_check/results.json} record the original additional trials. The \path{background_trace.json} replays record the visual checks on plain and checkerboard tables. We use seed 412 for the paired percentile bootstrap in \path{scripts/aggregate_official.py}. See \path{cuda6/command.txt} for the recorded validation command and \path{reproduce.md} for the original OOD workflow.

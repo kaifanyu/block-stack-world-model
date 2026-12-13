@@ -1,13 +1,13 @@
 \section{Experimental Protocol}
 \paragraph{Development.}
-Development evaluation uses 100 validation scenes with sampling seeds 0 and 1, totaling 200 episodes per configuration. We report hands-free four-box success within 1,795 controls. Checkpoints and samplers were selected on these scenes. Repeating a scene with different sampling seeds does not create independent scenes. Policies with zero initial noise may repeat trajectories.
+We select checkpoints and samplers for the learned action policies on 100 scenes with sampling seeds 0 and 1. We report hands-free success over 200 episodes. Zero initial noise can yield identical trajectories across seeds.
 
 \paragraph{Official validation.}
-The completed evaluation uses 300 validation scenes and seeds 0, 2, and 3. Its metric, \texttt{mean\_max\_placed}, averages each episode's peak goal-zone stack count and then averages the three seed reports. This differs from final stack count and full-tower success. Our wrapper loads the selected agent into the official Stage 5 evaluator without changing scenes, episode length, target count, or observation frequency. Visual agents receive images and their own executed actions. Privileged-state FM is evaluated separately as a diagnostic. Appendix~\ref{app:official} records the source and command.
+All six visual policies use the Stage 5 evaluator on the same 300 validation scenes with seeds 0, 2 and 3. The official score, \texttt{mean\_max\_placed}, averages each episode's peak goal-zone stack count within each seed and then across seeds. A brief peak of four can fall short of the ten-control hold. Appendix~\ref{app:official} gives per-seed results and commands.
 
 \begin{table}[ht]
 \centering
-\caption{Official validation on 300 scenes and three sampling seeds. Baseline scores are supplied by the professor; dashes denote unavailable measurements.}\label{tab:official}
+\caption{Official validation on 300 scenes and three sampling seeds. The course supplies both baselines. Dashes indicate missing values.}\label{tab:official}
 \small\begin{tabular}{@{}lrrrr@{}}
 \toprule
 Method & Mean boxes & \shortstack{Full tower\\(\%)} & \shortstack{Mean \texttt{agent\_s}\\(s/episode)} & \shortstack{Latency\\(ms/block)}\\
@@ -19,12 +19,12 @@ RGB FM & 3.750 & 76.4 & 2.343 & 7.59\\
 SMWM FM & 3.719 & 72.4 & 10.729 & 34.45\\
 ACT-JEPA-style & 3.834 & 78.1 & 9.389 & 30.47\\
 TD-MPC2-style & 3.743 & 73.2 & 9.300 & 29.87\\
+\midrule
+RGBv3 (code policy) & \textbf{3.993} & \textbf{99.7} & \textbf{0.101} & \textbf{0.36}\\
 \bottomrule
 \end{tabular}
 \end{table}
-Mean \texttt{agent\_s} is agent computation time per episode; latency divides total agent time by the number of five-control blocks (Appendix~\ref{app:official}). The required compute ratio uses the baseline planner's mean \texttt{agent\_s} on the same GPU. Baseline timing is unavailable, so compliance with the $3\times$ cap remains unverified. These runs use six concurrent workers on GPU 0.
+All six policies use six workers on GPU 0 with CUDA inference and EGL rendering. Mean \texttt{agent\_s} measures agent computation per episode, excluding rendering and physics. We divide total agent time by the number of five-control blocks. The evaluator rounds episode times to 0.1 s, limiting precision for short calls. Full-panel planner timing is unavailable, so the $3\times$ compute cap remains unverified.
 
-ACT-JEPA leads peak count, while RS-IMLE leads full-tower success and measured speed. RS-IMLE uses 44\% of RGB FM's time per block. The 900 episodes reuse 300 scenes; observed rankings do not establish statistically reliable differences. Held-out evaluation is pending.
-
-\paragraph{OOD evaluation.}
-OOD studies include a small layout pilot, 12-scene diagnostics after a scripted first placement, and 100-scene correction tests from episode reset. Section~\ref{sec:ood} and Appendix~\ref{app:protocol-map} distinguish their protocols and evidence.
+\paragraph{Out-of-distribution (OOD) evaluation.}
+We separate the initial pilot, pickup diagnostics, wrist corrections and RGBv3 tests because they use different scenes or starting states (Sections~\ref{sec:ood} and~\ref{sec:code-progress}, Appendix~\ref{app:protocol-map}).

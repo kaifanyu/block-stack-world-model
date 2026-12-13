@@ -1,0 +1,154 @@
+{
+  "replay": {
+    "scene_seed": 101492,
+    "success": false,
+    "steps": 1795,
+    "max_placed": 2,
+    "final_count": 2,
+    "first_placement_step": 346,
+    "ground_falls": 0,
+    "grasp_steps": 435,
+    "lifted_steps": 344,
+    "stage_steps": [
+      346,
+      695
+    ],
+    "agent_s": 0.3,
+    "seconds": 6.0
+  },
+  "trace": [
+    {
+      "phase": "choose",
+      "candidates": [
+        "55.0x85.0 at (-172.7,153.2) mm, fit 0.93",
+        "60.0x85.0 at (-335.5,-152.4) mm, fit 0.95",
+        "55.0x55.0 at (-340.6,152.4) mm, fit 0.93",
+        "50.0x55.0 at (-174.0,-143.8) mm, fit 0.94"
+      ],
+      "default": "1",
+      "top_mm": 0,
+      "goal_mm": [
+        160.0,
+        0.0
+      ]
+    },
+    {
+      "phase": "check",
+      "payload": "60.0x85.0 at (-335.5,-152.4) mm, fit 0.95",
+      "visible": true,
+      "default": "place"
+    },
+    {
+      "phase": "align",
+      "bottom_mm": [
+        152.85,
+        -1.06,
+        105.08
+      ],
+      "visual": true
+    },
+    {
+      "phase": "align",
+      "bottom_mm": [
+        150.61,
+        -6.33,
+        72.02
+      ],
+      "visual": true
+    },
+    {
+      "phase": "align",
+      "bottom_mm": [
+        156.48,
+        -3.88,
+        33.72
+      ],
+      "visual": true
+    },
+    {
+      "phase": "align",
+      "bottom_mm": [
+        151.1,
+        -5.48,
+        14.92
+      ],
+      "visual": true
+    },
+    {
+      "phase": "align",
+      "bottom_mm": [
+        156.58,
+        -0.11,
+        12.16
+      ],
+      "visual": true
+    },
+    {
+      "phase": "verify",
+      "center_mm": [
+        161.5,
+        -25.0
+      ],
+      "fit": 0.5209949784560313
+    },
+    {
+      "phase": "choose",
+      "candidates": [
+        "55.0x85.0 at (-172.7,153.2) mm, fit 0.93",
+        "55.0x55.0 at (-340.6,152.3) mm, fit 0.93",
+        "50.0x55.0 at (-174.1,-143.9) mm, fit 0.94"
+      ],
+      "default": "1",
+      "top_mm": 85,
+      "goal_mm": [
+        161.1,
+        -18.7
+      ]
+    },
+    {
+      "phase": "check",
+      "payload": "55.0x55.0 at (-340.6,152.3) mm, fit 0.93",
+      "visible": true,
+      "default": "place"
+    },
+    {
+      "phase": "align",
+      "bottom_mm": [
+        153.21,
+        -21.92,
+        162.64
+      ],
+      "visual": true
+    },
+    {
+      "phase": "align",
+      "bottom_mm": [
+        153.49,
+        -24.8,
+        131.1
+      ],
+      "visual": true
+    },
+    {
+      "phase": "align",
+      "bottom_mm": [
+        150.03,
+        -26.7,
+        97.73
+      ],
+      "visual": true
+    },
+    {
+      "phase": "verify",
+      "center_mm": [
+        162.7,
+        -29.3
+      ],
+      "fit": 0.3896818950178873
+    },
+    {
+      "phase": "end",
+      "reason": "unverified placement"
+    }
+  ]
+}

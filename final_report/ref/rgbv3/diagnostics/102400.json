@@ -1,0 +1,98 @@
+{
+  "replay": {
+    "scene_seed": 102400,
+    "success": false,
+    "steps": 1795,
+    "max_placed": 1,
+    "final_count": 0,
+    "first_placement_step": 347,
+    "ground_falls": 0,
+    "grasp_steps": 225,
+    "lifted_steps": 168,
+    "stage_steps": [
+      347
+    ],
+    "agent_s": 0.1,
+    "seconds": 4.3
+  },
+  "trace": [
+    {
+      "phase": "choose",
+      "candidates": [
+        "55.0x55.0 at (-170.4,-152.2) mm, fit 0.93",
+        "55.0x55.0 at (-174.3,150.9) mm, fit 0.92",
+        "50.0x85.0 at (-345.0,156.7) mm, fit 0.93",
+        "60.0x85.0 at (-341.4,-155.7) mm, fit 0.95"
+      ],
+      "default": "3",
+      "top_mm": 0,
+      "goal_mm": [
+        160.0,
+        0.0
+      ]
+    },
+    {
+      "phase": "check",
+      "payload": "60.0x85.0 at (-341.4,-155.7) mm, fit 0.95",
+      "visible": true,
+      "default": "place"
+    },
+    {
+      "phase": "align",
+      "bottom_mm": [
+        152.85,
+        -1.06,
+        105.08
+      ],
+      "visual": true
+    },
+    {
+      "phase": "align",
+      "bottom_mm": [
+        150.61,
+        -6.33,
+        72.02
+      ],
+      "visual": true
+    },
+    {
+      "phase": "align",
+      "bottom_mm": [
+        156.48,
+        -3.88,
+        33.72
+      ],
+      "visual": true
+    },
+    {
+      "phase": "align",
+      "bottom_mm": [
+        149.33,
+        -2.14,
+        13.08
+      ],
+      "visual": true
+    },
+    {
+      "phase": "align",
+      "bottom_mm": [
+        159.65,
+        -4.3,
+        9.74
+      ],
+      "visual": true
+    },
+    {
+      "phase": "verify",
+      "center_mm": [
+        164.1,
+        -24.9
+      ],
+      "fit": 0.3940644816743594
+    },
+    {
+      "phase": "end",
+      "reason": "unverified placement"
+    }
+  ]
+}

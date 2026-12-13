@@ -1,13 +1,13 @@
 REMAINING SUBMISSION ITEMS
 
-- Record baseline planner mean agent_s on the same GPU and compute the required ratio; current policy means are populated.
-- Record the actual evaluation GPU model from run provenance.
+- Record full-panel baseline planner mean agent_s on the same GPU and compute the required ratio. The historical 20-scene planner check used two workers and CPU inference for RGBv3.
+- Record the GPU model for the five learned action policies. RGBv3 ran with RTX 5090 rendering and CUDA inference on six workers for Table 1.
 - Record the final frozen submission commit.
 - Complete missing historical command records; Appendix I maps existing evidence and configurations.
-- Consider a matched full-episode RS-IMLE ranking comparison; existing Experiment A concerns TD-MPC and SMWM-FM.
+- Consider a matched full-episode ranking comparison for the selected submission policy; existing Experiment A concerns TD-MPC and SMWM-FM.
 
 Completed: official validation metrics and mean agent_s, protocol overview, Group 22 identification, and author-confirmed Codex use for implementation, literature search, and paper refinement.
 
-- Explicitly identify the final submission model and checkpoint after author selection; the current report emphasizes RS-IMLE but does not formally declare the choice.
+- Explicitly identify the final submission model and checkpoint after author selection; the comparison now includes RGBv3 and leaves the choice open.
 
 Experiment B revision complete: stage-to-evidence table and bounded interpretations; clean-data effect remains unisolated.

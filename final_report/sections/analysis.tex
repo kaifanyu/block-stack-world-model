@@ -1,34 +1,52 @@
 \section{Failure Analysis and Spatial Generalization}
 \subsection{Failures of the selected student}
-The selected RS-IMLE student fails 24 of the 200 development episodes. Although 184 episodes reach a peak four-box count, only 176 satisfy the hands-free success criterion. Reaching a complete stack and preserving it through release are distinct challenges.
+In 200 development episodes RS-IMLE reaches four boxes 184 times but holds the tower only 176 times. In 17 of its 24 failures, the final count is lower than the peak. The median time from the last peak increase to episode end is 77.6 seconds across failures. Counts alone cannot distinguish collapse from temporary loss of support.
 
-Seventeen failed episodes finish with fewer stacked boxes than their earlier peak. Across all 24 failures, the median interval from the last increase in peak stack size to episode end is 776 controls, or 77.6 simulated seconds. These results point to lost progress and stalled stacking. Stack counts alone cannot tell whether a decrease reflects a collapse or a temporary change in support, so they cannot fully explain the failures.
-
-\subsection{OOD Scene Analysis and Generalization}\label{sec:ood}
-\paragraph{Scene design.}
-We test generalization beyond four familiar box starting positions. Figure~\ref{fig:ood-layouts} shows nominal positions, nearby displacements up to $\pm40$ mm (jitter), clustered boxes, one-sided layouts, and positions sampled throughout the allowed workspace (free). Box properties, cameras, and goal remain fixed across layouts; geometric checks reject invalid arrangements. We also test scenes with fewer boxes.
+\subsection{Out-of-distribution layouts}\label{sec:ood}
+We displace boxes by up to $\pm40$ mm (jitter), cluster them, move them to one side or sample positions across the workspace (free). Figure~\ref{fig:ood-layouts} shows valid examples after geometric checks.
 \begin{figure}[ht]
 \centering\includegraphics[width=\linewidth]{figures/ood_layouts.pdf}
-\caption{Initial front-camera views of the same four-box scene (seed 6200014) under five layouts. Frames come from recorded rollouts. Only box starting positions change; the green goal region stays fixed.}\label{fig:ood-layouts}
+\caption{Front-camera views of scene 6200014. Only starting positions change. Box properties, cameras and the green goal stay fixed.}\label{fig:ood-layouts}
 \end{figure}
 
-\paragraph{Current failures.}
-The pilot crosses five layouts with two, three, or four boxes on two base scenes, requiring all available boxes to be stacked. All six policies fail all 28 episodes outside the four-box nominal reference. On that reference, five policies succeed in 2/2 episodes and TD-MPC in 1/2. A rerun on two other base scenes yields 0/28 for RS-IMLE, ACT-JEPA, TD-MPC, and SMWM-FM. These small pilots reveal failures even with fewer boxes, but cannot establish their frequency across all layouts.
+\paragraph{Initial pilot.}
+We cross five layouts with two, three or four boxes on two base scenes, requiring all available boxes to be stacked. At the nominal four-box reference, five policies succeed twice and TD-MPC once. Elsewhere, the five learned action policies and privileged FM each score 0/28. RS-IMLE, ACT-JEPA, TD-MPC and SMWM-FM also score 0/28 on two further base scenes.
 
-\paragraph{Pickup-alignment diagnosis.}
-In 12 jitter scenes, a scripted teacher places the first box before SMWM-FM takes over. The unmodified policy places the second box in 2/12 scenes. Horizontal wrist correction toward the target raises this to 7/12. Adding width-dependent closure and waiting for alignment achieves 5/12. These diagnostics use simulator geometry and a 450-control limit. In seven scenes with measurable closure in both variants, median horizontal error falls from 41.2 to 3.3 mm. Better alignment recovers some pickups, but extra grasp rules do not consistently help.
+\paragraph{Pickup alignment.}
+After a scripted first placement, SMWM-FM places the second box within 450 controls in 2/12 jitter scenes. Correcting the wrist horizontally with simulator geometry raises this to 7/12. Median error falls from 41.2 to 3.3 mm in seven paired measurable grasps. Adding width-dependent closure and waiting for alignment yields 5/12.
 
-\paragraph{Progress: correction from camera images.}
-Two small networks replace simulator geometry with RGB features or fixed SMWM patch features. Each estimates the grasp point and remaining boxes from two calibrated cameras, then corrects horizontal wrist motion during descent. SMWM-FM supplies the other commands. Both train on the same nominal demonstrations without jitter scenes. Correction assumes fixed cameras and approximate box locations and may not activate if the policy misses a box (Appendix~\ref{app:ood-adaptation}).
+\paragraph{Correction from images.}
+We train two networks on nominal demonstrations to estimate grasp points from calibrated views and correct horizontal wrist motion during descent. SMWM-FM supplies the remaining commands. From reset on 100 jitter scenes, full towers increase from 0 to 2 with RGB correction and 4 with SMWM features. Two-box counts rise from 5 to 20 and 12, respectively (Appendix Figure~\ref{fig:jitter}). On the paired nominal layouts, full-tower counts are 23, 32 and 25. Box selection and appearance differ from development.
+\paragraph{Fine-tuning.}
+Adapting SMWM-FM raises second placements from 2 to 11 on 20 jitter scenes but yields only one full tower. A later fine-tune completes 1/100. Spatial patches retain more position information than pooled features in a second-pick probe (10.0 versus 24.3 mm median error). Appendix~\ref{app:ood-adaptation} details both tests and the separate RS-IMLE continuation.
 
-Evaluation uses 100 new paired nominal/jitter scenes from episode start. On jitter, the unmodified policy completes 0/100 towers, RGB correction 2/100, and SMWM-feature correction 4/100. Progress is clearer for partial towers: the number reaching two boxes rises from 5 to 20 and 12, respectively (Figure~\ref{fig:jitter}). Nominal full-tower counts are 23, 32, and 25. Nominal denotes original box positions; box selection and appearance differ from development. Thus, 23\% here and 72.5\% in development describe different scene distributions.
-\begin{figure}[ht]
-\centering\includegraphics[width=.82\linewidth]{figures/jitter_progress.pdf}
-\caption{SMWM-FM with image-based wrist correction on 100 paired scenes per layout. Counts are cumulative: larger stable towers also count toward smaller sizes.}\label{fig:jitter}
-\end{figure}
+\subsection{How the code policy improved}\label{sec:code-progress}
+Wrist correction can fail when the learned policy never approaches a box (Appendix Figure~\ref{fig:failure-montage}). These layout failures motivated our RUA approach. We used Astra 6.3 to help write a controller that locates the boxes before choosing where to move.
 
-\paragraph{Fine-tuning and spatial accuracy.}
-SMWM-FM fine-tuning raises second placements from 2 to 11 on 20 paired jitter scenes, but completes only 1/20 towers; a later fine-tune reaches 1/100. RS-IMLE continuation achieves 0/20 under a different protocol, preventing a matched comparison. These policies use adapted features without the dynamics predictor. A second-pick probe yields median position errors of 24.3 mm from pooled features and 10.0 mm from spatial patches after fine-tuning, supporting retention of spatial detail. Appendix~\ref{app:ood-adaptation} details these preliminary results and limitations.
+\paragraph{From the original script to v2.1.}
+The first script sometimes merged overlapping boxes of the same color. Version 2.1 fits one silhouette, subtracts it and fits the remaining box. It also accounts for palm clearance, compensates for slip in wide grasps and checks that the hand still carries a box before descent. On 80 matched unfamiliar layouts, completed towers rose from 30 to 77. Appendix~\ref{app:rgbv3} tracks the intermediate revisions.
 
-\paragraph{Implications.}
-SMWM-feature correction solves only two more scenes than RGB correction, with one training run per network. Reliable stacking and transfer to RS-IMLE remain unresolved. Appendix Figure~\ref{fig:failure-montage} shows examples.
+\paragraph{From color rules to RGBv3.}
+Repainting the boxes exposed a weakness in v2.1. It relied on fixed color thresholds to find boxes and used color to adjust grip strength. RGBv3 learns masks from varied synthetic images and sets finger closure by estimated width. Across five repaints of 20 other scenes, completions rose from 4/100 to 89/100. With original colors, RGBv3 completed one fewer tower than v2.1 on the 80 layouts. The main gain was robustness to box appearance (Table~\ref{tab:versions}).
+
+\begin{table}[ht]
+\centering
+\caption{Earlier tests required four supported boxes at $\geq95\%$ of their combined height three seconds after withdrawal. These trials are separate from Stage 5. Dashes indicate untested cases.}\label{tab:versions}
+\small\begin{tabular}{@{}lrrr@{}}
+\toprule
+Test & Original script & v2.1 & RGBv3\\
+\midrule
+Four layouts per base scene, original colors & 30/80 & 77/80 & 76/80\\
+Second panel, original colors & -- & 17/20 & 17/20\\
+Second panel, five box appearances per scene & -- & 4/100 & 89/100\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{New layouts under Stage 5.}
+On 30 new base scenes, RGBv3 completes 29/30 jitter, 28/30 clustered, 23/30 one-sided and 26/30 free layouts (106/120, 88.3\%). These scenes differ from the wrist-correction panel.
+
+\paragraph{Harder conditions.}
+We keep the 30 free layouts' box centers fixed and test eight changes to appearance, geometry, physics or cameras (Appendix~\ref{app:rgbv3}). RGBv3 completes 110/240 trials (45.8\%). Heavier boxes with lower friction preserve the free-layout total of 26/30. Rotating boxes reduces it to 9/30. Combining patterns, side lighting and rotation yields 0/30.
+
+Patterned boxes alone yield 25/30 successes, but a checkerboard table alone yields 2/30. In replays the controller stops at the first placement check in 26/30 checkerboard scenes and none of the plain controls. Appendix~\ref{app:rgbv3} examines these visual checks.

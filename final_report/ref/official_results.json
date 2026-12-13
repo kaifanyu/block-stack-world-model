@@ -133,5 +133,51 @@
         "sha256": "a2505286c99abb79d1fe3748893c5f28b0a9b7fdbd058dac657c28a345e0d891"
       }
     ]
+  },
+  "rgbv3": {
+    "episodes": 900,
+    "mean_max_placed": 3.993333333333333,
+    "per_seed": {
+      "0": 3.993333333333333,
+      "2": 3.993333333333333,
+      "3": 3.993333333333333
+    },
+    "success_count": 897,
+    "mean_agent_s": 0.10066666666666668,
+    "agent_calls": 250824,
+    "mean_latency_ms": 0.3612094536408,
+    "sources": [
+      {
+        "path": "ref/rgbv3/cuda6/agent_policy.segment.df.devicecuda.val-t4.seed100000-n300-h1795.json",
+        "sha256": "d81dc912fcfb7dbf89a269d9b5eacad031ac0abd544b5afd5249de185c9bafd5"
+      },
+      {
+        "path": "ref/rgbv3/cuda6/agent_policy.segment.df.devicecuda.val-t4.seed100000-n300-h1795.sample2.json",
+        "sha256": "177d3eb5799e4eeecad382c381b0eccb97e36acfa6010269e76dda564ed289c8"
+      },
+      {
+        "path": "ref/rgbv3/cuda6/agent_policy.segment.df.devicecuda.val-t4.seed100000-n300-h1795.sample3.json",
+        "sha256": "b854f703205b92d559f63014ce4871bc0765191b513b9f868129fa837c119399"
+      }
+    ],
+    "source_root": "final_report",
+    "comparisons": {
+      "rs-imle": {
+        "metric": "success",
+        "difference": 0.17555555555555558,
+        "ci95": [
+          0.13333333333333333,
+          0.22
+        ]
+      },
+      "act-jepa": {
+        "metric": "max_placed",
+        "difference": 0.15888888888888889,
+        "ci95": [
+          0.10888888888888888,
+          0.21333333333333335
+        ]
+      }
+    }
   }
 }
