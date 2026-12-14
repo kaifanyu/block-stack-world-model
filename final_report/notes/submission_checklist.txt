@@ -1,6 +1,6 @@
 REMAINING SUBMISSION ITEMS
 
-- Submit the PDF and frozen code link by Dec 14. Section 8 identifies the selected RUA Code Policy (RGBv3, CUDA, epoch 18) and frozen commit 9cbcce764efffeecabae9973bc58494a8e1b012b.
+- Submit the PDF and frozen code link by Dec 14. Section 8 identifies the selected RUA Code Policy (RGBv3, CUDA, epoch 18) and frozen commit d1f89316ceb3d88577528c64f6db37465bb0c7c8.
 - Run that version on the 100 held-out scenes with the staff command released Dec 15, seeds 0, 2 and 3. Submit the original evaluator JSONs by Dec 17. The 30-scene compute ratios only estimate the cap.
 - No matched run isolates the data collection change. Experiment A ranks RS-IMLE with the provided world model. RGBv3 has no ranking ablation of its own.
 - Complete missing historical command records; Appendix K maps existing evidence and configurations.
