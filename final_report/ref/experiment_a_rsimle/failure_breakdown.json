@@ -1,0 +1,171 @@
+{
+ "source": [
+  "ref/experiment_a_rsimle/none.seed0.json",
+  "ref/experiment_a_rsimle/none.seed2.json",
+  "ref/experiment_a_rsimle/none.seed3.json"
+ ],
+ "episodes": 900,
+ "failures": 157,
+ "peak_four": 787,
+ "by_peak": {
+  "0-2": {
+   "failures": 30,
+   "ended_below_peak": 7,
+   "ended_at_peak": 23,
+   "box_off_table": 1
+  },
+  "3": {
+   "failures": 83,
+   "ended_below_peak": 51,
+   "ended_at_peak": 32,
+   "box_off_table": 8
+  },
+  "4": {
+   "failures": 44,
+   "ended_below_peak": 44,
+   "ended_at_peak": 0,
+   "box_off_table": 9
+  }
+ },
+ "ended_below_peak": 102,
+ "box_off_table": 18,
+ "median_controls_since_last_new_peak": 774.0,
+ "median_control_of_kth_placement": {
+  "1": {
+   "successes": 279.0,
+   "failures": 276.5,
+   "failures_counted": 154
+  },
+  "2": {
+   "successes": 657.0,
+   "failures": 653.0,
+   "failures_counted": 145
+  },
+  "3": {
+   "successes": 1020.0,
+   "failures": 1017.0,
+   "failures_counted": 127
+  },
+  "4": {
+   "successes": 1453.0,
+   "failures": 1456.0,
+   "failures_counted": 44
+  }
+ },
+ "fourth_box": {
+  "successes_controls_from_third_to_fourth": {
+   "median": 446.0,
+   "p95": 464.0
+  },
+  "three_box_failures": 83,
+  "median_controls_left_after_third": 781.0,
+  "with_at_least_p95_left": 78
+ },
+ "four_box_failures": {
+  "count": 44,
+  "median_control_of_fourth_placement": 1456.0,
+  "min_controls_left": 300,
+  "successes_median_controls_from_fourth_to_end": 9.0
+ },
+ "scenes": {
+  "by_failed_runs": {
+   "0": 211,
+   "1": 50,
+   "2": 10,
+   "3": 29
+  },
+  "expected_if_independent": [
+   168.8,
+   107.0,
+   22.6,
+   1.6
+  ],
+  "failures_in_scenes_failing_all_three": 87,
+  "same_peak_in_all_three": 260
+ },
+ "box_attributes": {
+  "test": "largest minus smallest failure rate across the values of an attribute; 10,000 permutations of the scenes, seed 0; p_adjusted compares with the largest spread among the eight attributes",
+  "attributes": {
+   "box 1 width": {
+    "failure_rate": {
+     "50 mm": 0.1752577319587629,
+     "55 mm": 0.17228464419475656,
+     "60 mm": 0.17543859649122806
+    },
+    "spread": 0.0031539522964715017,
+    "p": 1.0,
+    "p_adjusted": 1.0
+   },
+   "box 1 material": {
+    "failure_rate": {
+     "blue": 0.22629969418960247,
+     "orange": 0.15511551155115513,
+     "purple": 0.13333333333333333
+    },
+    "spread": 0.09296636085626914,
+    "p": 0.0958,
+    "p_adjusted": 0.5257
+   },
+   "box 2 width": {
+    "failure_rate": {
+     "50 mm": 0.18654434250764526,
+     "55 mm": 0.1715210355987055,
+     "60 mm": 0.16287878787878787
+    },
+    "spread": 0.023665554628857388,
+    "p": 0.8698,
+    "p_adjusted": 1.0
+   },
+   "box 2 material": {
+    "failure_rate": {
+     "blue": 0.14625850340136054,
+     "orange": 0.21333333333333335,
+     "purple": 0.16339869281045752
+    },
+    "spread": 0.06707482993197281,
+    "p": 0.2887,
+    "p_adjusted": 0.9212
+   },
+   "box 3 width": {
+    "failure_rate": {
+     "50 mm": 0.12121212121212122,
+     "55 mm": 0.1834862385321101,
+     "60 mm": 0.2103559870550162
+    },
+    "spread": 0.08914386584289499,
+    "p": 0.118,
+    "p_adjusted": 0.5969
+   },
+   "box 3 material": {
+    "failure_rate": {
+     "blue": 0.17333333333333334,
+     "orange": 0.14736842105263157,
+     "purple": 0.19999999999999998
+    },
+    "spread": 0.05263157894736842,
+    "p": 0.4792,
+    "p_adjusted": 0.9906
+   },
+   "box 4 width": {
+    "failure_rate": {
+     "50 mm": 0.19753086419753085,
+     "55 mm": 0.18556701030927836,
+     "60 mm": 0.1368421052631579
+    },
+    "spread": 0.06068875893437295,
+    "p": 0.3693,
+    "p_adjusted": 0.9663
+   },
+   "box 4 material": {
+    "failure_rate": {
+     "blue": 0.1617161716171617,
+     "orange": 0.19727891156462585,
+     "purple": 0.16501650165016502
+    },
+    "spread": 0.035562739947464145,
+    "p": 0.7035,
+    "p_adjusted": 0.9999
+   }
+  }
+ }
+}

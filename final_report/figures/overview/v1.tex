@@ -1,0 +1,61 @@
+\documentclass[tikz,border=1.5pt]{standalone}
+\input{common}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+% ---------------- panels
+\fill[panel,rounded corners=4pt] (0,0) rectangle (4.45,4.75);
+\fill[panel,rounded corners=4pt] (4.80,0) rectangle (11.05,4.75);
+\fill[panel,rounded corners=4pt] (11.40,0) rectangle (16.5,4.75);
+\chev{4.625}{2.37}\chev{11.225}{2.37}
+\node[ttl] at (.22,4.40) {\textcolor{priv}{a}\hspace{4pt}Demonstrations};
+\node[ttl] at (5.02,4.40) {\textcolor{tea}{b}\hspace{4pt}Flow-matching teacher};
+\node[ttl] at (11.62,4.40) {\textcolor{stu}{c}\hspace{4pt}One-pass student};
+\node[chip,anchor=east] at (10.85,4.40) {100{,}000 updates};
+\node[chip,anchor=east] at (16.30,4.40) {60{,}000 updates};
+% ---------------- (a) demonstrations
+\shot{.22}{2.55}{1.27}{t0000_front}
+\shot{1.59}{2.55}{1.27}{placed2_front}
+\shot{2.96}{2.55}{1.27}{final_front}
+\draw[flow] (.22,2.33) -- (4.23,2.33);
+\node[lab,anchor=north west] at (.20,2.27) {one episode, at most 1{,}795 controls};
+\node[block=priv,fill=privf,minimum width=4.01cm,minimum height=.62cm] (ctrl) at (2.225,1.30) {Scripted controller};
+\node[lab,text=priv] at (2.225,.80) {reads simulator state, training only};
+\node[chip,anchor=west] at (.22,.30) {5{,}000 episodes};
+\node[chip,anchor=east] at (4.23,.30) {no action noise};
+% ---------------- (b) teacher: inputs -> network
+\stack{5.02}{3.00}{.74}{t0000_front}{t0000_side}
+\node[lab,anchor=north west] at (5.00,2.95) {2 views, 3 times};
+\chunk{5.03}{2.08}{8}{.135}{act!55}
+\node[lab,anchor=north west] at (5.00,2.02) {last 8 action blocks};
+\node[enc] (cnn) at (7.45,3.37) {CNN};
+\node[block=tea,fill=teaf,minimum width=1.95cm,minimum height=1.80cm] (tf) at (9.45,2.83) {Transformer};
+\draw[flow] (6.72,3.37) -- (cnn.west);
+\draw[flow] (cnn.east) -- (cnn.east -| tf.west);
+\draw[flow] (6.50,2.15) -- (6.50,2.15 -| tf.west);
+% (b) sampling row
+\noise{5.42}{.88}
+\node[lab] at (5.42,.36) {noise};
+\draw[flow,draw=tea] (5.72,.88) to[out=8,in=188] (6.72,1.04);
+\draw[flow,draw=tea] (6.86,1.04) to[out=-8,in=172] (7.86,.78);
+\draw[flow,draw=tea] (8.00,.78) to[out=6,in=180] (9.02,.905);
+\foreach \x/\y in {6.79/1.04,7.93/.78}{\filldraw[fill=white,draw=tea,line width=.6pt] (\x,\y) circle (.06);}
+\chunk{9.13}{.83}{5}{.15}{act}
+\node[lab] at (9.59,.36) {5 controls};
+\node[lab,text=tea] at (7.36,.36) {3 Euler steps};
+\draw[flow,draw=tea] (tf.south) -- (9.45,1.42) -- (7.36,1.42) -- (7.36,1.12);
+\node[lab,text=tea,anchor=south] at (8.40,1.44) {velocity};
+% ---------------- (c) student
+\node[block=stu,fill=stuf,minimum width=1.95cm,minimum height=1.80cm] (st) at (12.72,2.83) {Same\\network};
+\draw[soft,draw=stu] (tf.east) -- node[lab,text=stu,above,yshift=.5pt] {initialise} (st.west);
+\imle{14.95}{3.08}
+\node[lab,anchor=north] at (14.95,2.26) {match the nearest of 20\\samples outside radius $\epsilon$};
+\node[lab,text=stu,anchor=south] at (14.95,3.86) {RS-IMLE + distillation};
+\node[lab] at (11.98,.88) {$z=0$};
+\draw[flow,draw=stu,line width=.9pt] (12.36,.88) -- (14.20,.88);
+\node[lab,text=stu,anchor=south] at (13.28,.92) {one pass};
+\chunk{14.32}{.805}{5}{.15}{act}
+\node[lab] at (14.78,.36) {5 controls};
+\draw[flow,draw=stu] (st.south) -- (12.72,1.42) -- (13.28,1.42) -- (13.28,1.22);
+\node[chip,anchor=west] at (11.62,.30) {3.35 ms per block};
+\end{tikzpicture}
+\end{document}

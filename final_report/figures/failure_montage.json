@@ -1,0 +1,56 @@
+[
+  {
+    "video": "/home/mj/wm_project/training_ws/gen/full_tower_correction/runs/nominal-all-stages-v1/evaluation/raw/parent/637250117-physical-n4-jitter.mp4",
+    "video_sha256": "d2e837f894fe4ae155f07273aab8bfc079b884484b4fd92c10c0d71a2b4b9e49",
+    "score": "/home/mj/wm_project/training_ws/gen/full_tower_correction/runs/nominal-all-stages-v1/evaluation/scores/parent/637250117-physical-n4-jitter.json",
+    "frame_index": 359,
+    "control": 1795,
+    "count": 2,
+    "full_success": false
+  },
+  {
+    "video": "/home/mj/wm_project/training_ws/gen/full_tower_correction/runs/nominal-all-stages-v1/evaluation/raw/rgb/637250117-physical-n4-jitter.mp4",
+    "video_sha256": "7d9b6481057cd366c009378d4af00da326e5ebbd3085b3b81cc992da1caaad5b",
+    "score": "/home/mj/wm_project/training_ws/gen/full_tower_correction/runs/nominal-all-stages-v1/evaluation/scores/rgb/637250117-physical-n4-jitter.json",
+    "frame_index": 359,
+    "control": 1795,
+    "count": 2,
+    "full_success": false
+  },
+  {
+    "video": "/home/mj/wm_project/training_ws/gen/full_tower_correction/runs/nominal-all-stages-v1/evaluation/raw/smwm/637250117-physical-n4-jitter.mp4",
+    "video_sha256": "f96992e6af0ca52779e61bf4b347fcb92d240830c31faedc00c75afb083c312e",
+    "score": "/home/mj/wm_project/training_ws/gen/full_tower_correction/runs/nominal-all-stages-v1/evaluation/scores/smwm/637250117-physical-n4-jitter.json",
+    "frame_index": 294,
+    "control": 1468,
+    "count": 4,
+    "full_success": true
+  },
+  {
+    "video": "/home/mj/wm_project/training_ws/gen/full_tower_correction/runs/nominal-all-stages-v1/evaluation/raw/parent/637250380-physical-n4-jitter.mp4",
+    "video_sha256": "a55c9737a460129e50cc78673fa484b600f4fca3f03538dcef2c54f8d7416515",
+    "score": "/home/mj/wm_project/training_ws/gen/full_tower_correction/runs/nominal-all-stages-v1/evaluation/scores/parent/637250380-physical-n4-jitter.json",
+    "frame_index": 359,
+    "control": 1795,
+    "count": 1,
+    "full_success": false
+  },
+  {
+    "video": "/home/mj/wm_project/training_ws/gen/full_tower_correction/runs/nominal-all-stages-v1/evaluation/raw/rgb/637250380-physical-n4-jitter.mp4",
+    "video_sha256": "2941bfafb24dcdec194bc45dceeee75dfb7ad170b632c3203d8935c659bc2a55",
+    "score": "/home/mj/wm_project/training_ws/gen/full_tower_correction/runs/nominal-all-stages-v1/evaluation/scores/rgb/637250380-physical-n4-jitter.json",
+    "frame_index": 299,
+    "control": 1495,
+    "count": 4,
+    "full_success": true
+  },
+  {
+    "video": "/home/mj/wm_project/training_ws/gen/full_tower_correction/runs/nominal-all-stages-v1/evaluation/raw/smwm/637250380-physical-n4-jitter.mp4",
+    "video_sha256": "5d14865b88a4c4794c691ace720abdcba896993b4da1dcba5f9e2148e293686b",
+    "score": "/home/mj/wm_project/training_ws/gen/full_tower_correction/runs/nominal-all-stages-v1/evaluation/scores/smwm/637250380-physical-n4-jitter.json",
+    "frame_index": 295,
+    "control": 1473,
+    "count": 4,
+    "full_success": true
+  }
+]

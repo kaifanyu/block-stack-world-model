@@ -1,0 +1,123 @@
+{
+ "purpose": "Compute ratio: mean agent_s per episode of each released policy over the provided planner, same GPU and worker count.",
+ "date": "2026-12-11",
+ "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU (12 GB), driver 580.196.07",
+ "torch": "2.11.0+cu130",
+ "mujoco": "3.13.0",
+ "workers": 6,
+ "scenes": "validation split, --start-seed 100000 --scenes 30 (the first 30 of the official 300)",
+ "sample_seed": 0,
+ "horizon": 1795,
+ "sessions": {
+  "planner": "09:42-09:54, GPU otherwise idle",
+  "rs_imle_after_planner": "09:54-09:55, directly after the planner run",
+  "policies": "13:35-13:44, GPU otherwise idle"
+ },
+ "inputs": {
+  "staff_policy": {
+   "repo": "YongYong/cis6280-stack-world-models-v2",
+   "path": "policy/df-smwm-c1-sigma04/policy.pt",
+   "sha256": "8e1e0cea81ab55d0b2223ea28fa70c429227522f2543b98c43f3ae05048788f3"
+  },
+  "staff_goals": {
+   "repo": "YongYong/cis6280-stack-datasets-v2",
+   "path": "goals/scripted-val300-every80/goals.npz",
+   "sha256": "806baf20fe85e4e48a071e97625624ac704a4cb5c1b1a2a98f6384ab134fa965"
+  },
+  "world_model": {
+   "path": "checkpoints/SMWM/model.pt",
+   "sha256": "26590118c9cb38e6af88248a3379c6622c89160d605d68e7d48f586527e821aa"
+  }
+ },
+ "evaluator": "scripts/evaluate_official.py of https://github.com/Evan715823/block-stack-world-model (branch sprint-yifan); each report records its commit in \"code\" (1a47a23 for the morning runs, b006c64 for the afternoon runs; the script is identical in both). The planner uses assignment/training/planning/evaluate.py of the same checkout, unchanged from the course starter code.",
+ "note": "agent_s is rounded to 0.1 s per episode by the evaluator and is wall time with six workers sharing one GPU.",
+ "reports": {
+  "act-jepa.json": {
+   "sha256": "9429f48541494561b9458599cee6b8a6f6f82387988046861f8a6dd87b8755c5",
+   "episodes": 30,
+   "mean_agent_s": 18.067,
+   "mean_max_placed": 3.8,
+   "code": "b006c64cc7f333626bd202548dc6fe41e4aa0e7c",
+   "config": {
+    "model": "act-jepa"
+   },
+   "sample_seed": 0,
+   "ratio_to_planner": 0.131
+  },
+  "planner.json": {
+   "sha256": "1859965fb7e255e6364e8cd98ed82e1231472114aeb9fb33ebf03622d77be8c5",
+   "episodes": 30,
+   "mean_agent_s": 137.957,
+   "mean_max_placed": 1.4,
+   "code": "1a47a2394e110e950d6fdb437242c9cf2094a410",
+   "config": {
+    "candidates": 16,
+    "generate": 16,
+    "execute": 1,
+    "tau": 0.25
+   },
+   "sample_seed": 0,
+   "ratio_to_planner": 1.0
+  },
+  "rgb-fm.json": {
+   "sha256": "155a942ee672639d56d725d8e5cf8fe0cee7272b4928a65f743fb5f7920d2920",
+   "episodes": 30,
+   "mean_agent_s": 3.873,
+   "mean_max_placed": 3.6,
+   "code": "b006c64cc7f333626bd202548dc6fe41e4aa0e7c",
+   "config": {
+    "model": "rgb-fm"
+   },
+   "sample_seed": 0,
+   "ratio_to_planner": 0.0281
+  },
+  "rs-imle.after-planner.json": {
+   "sha256": "b7b6278e6d513b6d0c72dcc9b910d2692fe6dc1368c480584fac2db6f50271a6",
+   "episodes": 30,
+   "mean_agent_s": 1.857,
+   "mean_max_placed": 3.667,
+   "code": "1a47a2394e110e950d6fdb437242c9cf2094a410",
+   "config": {
+    "model": "rs-imle"
+   },
+   "sample_seed": 0,
+   "ratio_to_planner": 0.0135
+  },
+  "rs-imle.json": {
+   "sha256": "66923f12cb9d5dba1f5716e912ddd20d79b0ff062898f9957a45112879a4a403",
+   "episodes": 30,
+   "mean_agent_s": 1.493,
+   "mean_max_placed": 3.7,
+   "code": "b006c64cc7f333626bd202548dc6fe41e4aa0e7c",
+   "config": {
+    "model": "rs-imle"
+   },
+   "sample_seed": 0,
+   "ratio_to_planner": 0.0108
+  },
+  "smwm-fm.json": {
+   "sha256": "1aad609822fe6f88afb06ce48b5e6529daf3721cbdd766309c72637bd3727f71",
+   "episodes": 30,
+   "mean_agent_s": 22.32,
+   "mean_max_placed": 3.7,
+   "code": "b006c64cc7f333626bd202548dc6fe41e4aa0e7c",
+   "config": {
+    "model": "smwm-fm"
+   },
+   "sample_seed": 0,
+   "ratio_to_planner": 0.1618
+  },
+  "td-mpc.json": {
+   "sha256": "d38468634b437d246605c0f7022cd3ff777dfda6e5cf2c21deca6c15be99f21f",
+   "episodes": 30,
+   "mean_agent_s": 17.703,
+   "mean_max_placed": 3.867,
+   "code": "b006c64cc7f333626bd202548dc6fe41e4aa0e7c",
+   "config": {
+    "model": "td-mpc"
+   },
+   "sample_seed": 0,
+   "ratio_to_planner": 0.1283
+  }
+ }
+}

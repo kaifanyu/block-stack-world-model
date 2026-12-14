@@ -4,6 +4,13 @@ Control a simulated dexterous hand to stack four boxes into a stable tower. This
 release builds on `smwm-clean` and includes flow-matching (FM), ACT-JEPA-style,
 TD-MPC2-style, and RS-IMLE policies, with training and evaluation in one checkout.
 
+## Final report
+
+The [final report folder](final_report/README.md) contains the
+[review PDF](final_report/report_draft.pdf), LaTeX sources, figures, and supporting
+evidence. See [SKILL.md](final_report/SKILL.md) for the collaborator writing workflow.
+Build the paper with `make -C final_report report`.
+
 <p align="center"><img src="docs/env_demo.gif" width="480" alt="Four-box stacking from two cameras" /></p>
 
 **Recommended RGB policy: RS-IMLE + distillation, 176/200 development successes.**

@@ -1,0 +1,72 @@
+\documentclass[tikz,border=1.5pt]{standalone}
+\input{common}
+\tikzset{
+  statnum/.style={font=\fs{7.8}\bfseries,text=ink,inner sep=0pt},
+  statcap/.style={font=\fs{5.8},text=sub,inner sep=0pt},
+  times/.style={font=\fs{6.2}\bfseries,inner sep=1.2pt},
+}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+% ---------------- background bands
+\fill[panel,rounded corners=4pt] (0,1.02) rectangle (9.28,5.05);
+\fill[teaf!55,rounded corners=4pt] (9.62,3.28) rectangle (16.5,5.05);
+\fill[stuf!60,rounded corners=4pt] (9.62,1.02) rectangle (16.5,2.79);
+\fill[privf!55,rounded corners=4pt] (0,0) rectangle (16.5,.80);
+% ---------------- inputs
+\node[ttl] at (.24,4.72) {Policy input};
+\stack{.24}{2.70}{1.52}{t0000_front}{t0000_side}
+\incap{.24}{2.70}{front}
+\incap{1.76}{2.70}{side}
+\node[lab,anchor=north west] at (.22,2.64) {two $128{\times}128$ camera views, three observation times};
+\chunk{.25}{1.62}{8}{.20}{act!55}
+\node[lab,anchor=north west] at (.22,1.56) {own last 8 action blocks, 5 controls each};
+% ---------------- shared network
+\node[ttl] at (4.62,4.72) {Shared network};
+\node[enc,minimum height=.95cm,minimum width=1.5cm] (cnn) at (5.38,3.46) {CNN\\[-1.5pt]{\fs{6}\mdseries encoder}};
+\node[block=ink!65,fill=white,minimum width=2.0cm,minimum height=3.30cm] (tf) at (7.90,2.87) {Transformer\\[2pt]{\fs{6}\mdseries 8 layers, width 512}\\[5pt]{\fs{6.4}\mdseries predicts the}\\[-1pt]{\fs{6.4}\mdseries flow velocity}};
+\draw[flow] (3.56,3.46) -- (cnn.west);
+\draw[flow] (cnn.east) -- (cnn.east -| tf.west);
+\draw[flow] (2.44,1.72) -- (2.44,1.72 -| tf.west);
+% ---------------- teacher lane
+\node[ttl,text=tea] at (9.86,4.72) {Teacher};
+\node[lab,anchor=west] at (11.08,4.71) {flow matching, 100{,}000 updates};
+\noise{10.36}{4.00}
+\draw[flow,draw=tea] (10.66,4.00) to[out=8,in=188] (11.30,4.15);
+\draw[flow,draw=tea] (11.44,4.15) to[out=-8,in=172] (12.08,3.88);
+\draw[flow,draw=tea] (12.22,3.88) to[out=6,in=180] (12.86,4.005);
+\foreach \x/\y in {11.37/4.15,12.15/3.88}{\filldraw[fill=white,draw=tea,line width=.6pt] (\x,\y) circle (.06);}
+\chunk{12.98}{3.92}{5}{.17}{act}
+\node[lab] at (10.36,3.56) {noise};
+\node[lab,text=tea] at (11.76,3.56) {3 Euler steps};
+\node[lab] at (13.50,3.56) {5 controls};
+\node[statnum] at (14.92,4.12) {168/200};
+\node[statcap] at (14.92,3.84) {successes};
+\node[statnum] at (15.98,4.12) {7.59};
+\node[statcap] at (15.98,3.84) {ms/block};
+\draw[line width=.4pt,draw=tea!45] (14.30,3.70) -- (14.30,4.28);
+% ---------------- student lane
+\node[ttl,text=stu] at (9.86,2.47) {Student};
+\node[lab,anchor=west] at (11.08,2.46) {RS-IMLE + distillation, 60{,}000 updates};
+\node[lab] at (10.36,1.74) {$z=0$};
+\draw[flow,draw=stu,line width=.95pt] (10.74,1.74) -- (12.86,1.74);
+\chunk{12.98}{1.655}{5}{.17}{act}
+\node[lab,text=stu] at (11.76,1.32) {one pass};
+\node[lab] at (13.50,1.32) {5 controls};
+\node[statnum] at (14.92,1.86) {176/200};
+\node[statcap] at (14.92,1.58) {successes};
+\node[statnum] at (15.98,1.86) {3.35};
+\node[statcap] at (15.98,1.58) {ms/block};
+\draw[line width=.4pt,draw=stu!45] (14.30,1.44) -- (14.30,2.02);
+% ---------------- network to lanes
+\draw[flow,draw=tea] (tf.east |- 0,4.00) -- node[times,text=tea,above] {$\times 3$} (9.60,4.00);
+\draw[flow,draw=stu] (tf.east |- 0,1.74) -- node[times,text=stu,above] {$\times 1$} (9.60,1.74);
+\draw[soft,draw=stu] (11.76,3.30) -- node[lab,text=stu,right,xshift=2pt] {initialize + distill} (11.76,2.77);
+% ---------------- training-only strip
+\node[ttl,text=priv] at (.24,.40) {Training only};
+\node[chip,draw=priv!45,anchor=west] (c1) at (2.62,.40) {scripted controller reads simulator state};
+\node[chip,draw=priv!45,anchor=west] (c2) at (8.02,.40) {5{,}000 demonstrations, no action noise};
+\node[chip,draw=priv!45,anchor=west] (c3) at (13.36,.40) {supervise both networks};
+\draw[flow,draw=priv] (c1.east) -- (c2.west);
+\draw[flow,draw=priv] (c2.east) -- (c3.west);
+\end{tikzpicture}
+\end{document}

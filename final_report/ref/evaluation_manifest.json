@@ -1,0 +1,31 @@
+{
+  "status": "Active evaluation; no scores imported. Source scripts copied read-only.",
+  "run_directory": "/home/mj/wm_project/evaluation_final/runs/val300-20261208-215140",
+  "files": [
+    {
+      "source": "/home/mj/wm_project/evaluation_final/README.txt",
+      "copy": "ref/evaluation_final/README.txt",
+      "sha256": "91fac78ab53c6638051887a245e90ba2f59f53636cbd8c0ebb0f1cf1b27290c0"
+    },
+    {
+      "source": "/home/mj/wm_project/evaluation_final/evaluate_official.py",
+      "copy": "ref/evaluation_final/evaluate_official.py",
+      "sha256": "69a450b7d3211c89880723bac02403dc0d9a9f3eac3c44e9059115d8b4b7a372"
+    },
+    {
+      "source": "/home/mj/wm_project/evaluation_final/evaluate_privileged_diagnostic.py",
+      "copy": "ref/evaluation_final/evaluate_privileged_diagnostic.py",
+      "sha256": "3383e70111fcffc6c77609b4dad3a1bbf79788705ddfd9f90d26df0718f827af"
+    },
+    {
+      "source": "/home/mj/wm_project/evaluation_final/run_all.sh",
+      "copy": "ref/evaluation_final/run_all.sh",
+      "sha256": "98d98579978486d51ed6a24c327cbdffe11219b7e1fadf71515211f642b43cf5"
+    },
+    {
+      "source": "/home/mj/wm_project/evaluation_final/summarize.py",
+      "copy": "ref/evaluation_final/summarize.py",
+      "sha256": "1dd9a152b6b8c5495d310ae03f2006c4368600a93fd74f34549d401be94de6a9"
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "release": "acb0cae2f530be7a84ec09cf478f95394f387fdd",
+  "panel": "panel.json",
+  "role": "development",
+  "base_seeds": [
+    6200014,
+    6200065
+  ],
+  "horizon_controls": 1795,
+  "success_hold_controls": 10,
+  "sample_seeds": [
+    0
+  ],
+  "policies": {
+    "RS-IMLE": {
+      "overall": {
+        "successes": 1,
+        "episodes": 30
+      },
+      "nominal_four": {
+        "successes": 1,
+        "episodes": 2
+      },
+      "shifted": {
+        "successes": 0,
+        "episodes": 28
+      },
+      "shifted_placed_at_least_one": 0,
+      "by_condition": {
+        "physical-n2-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-nominal": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-nominal": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-nominal": {
+          "successes": 1,
+          "episodes": 2
+        },
+        "physical-n4-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        }
+      },
+      "successful_episodes": [
+        "6200014-physical-n4-nominal"
+      ]
+    },
+    "ACT-JEPA": {
+      "overall": {
+        "successes": 2,
+        "episodes": 30
+      },
+      "nominal_four": {
+        "successes": 2,
+        "episodes": 2
+      },
+      "shifted": {
+        "successes": 0,
+        "episodes": 28
+      },
+      "shifted_placed_at_least_one": 4,
+      "by_condition": {
+        "physical-n2-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-nominal": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-nominal": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-nominal": {
+          "successes": 2,
+          "episodes": 2
+        },
+        "physical-n4-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        }
+      },
+      "successful_episodes": [
+        "6200014-physical-n4-nominal",
+        "6200065-physical-n4-nominal"
+      ]
+    },
+    "TD-MPC": {
+      "overall": {
+        "successes": 2,
+        "episodes": 30
+      },
+      "nominal_four": {
+        "successes": 2,
+        "episodes": 2
+      },
+      "shifted": {
+        "successes": 0,
+        "episodes": 28
+      },
+      "shifted_placed_at_least_one": 3,
+      "by_condition": {
+        "physical-n2-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-nominal": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-nominal": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-nominal": {
+          "successes": 2,
+          "episodes": 2
+        },
+        "physical-n4-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        }
+      },
+      "successful_episodes": [
+        "6200014-physical-n4-nominal",
+        "6200065-physical-n4-nominal"
+      ]
+    },
+    "SMWM FM Policy": {
+      "overall": {
+        "successes": 1,
+        "episodes": 30
+      },
+      "nominal_four": {
+        "successes": 1,
+        "episodes": 2
+      },
+      "shifted": {
+        "successes": 0,
+        "episodes": 28
+      },
+      "shifted_placed_at_least_one": 4,
+      "by_condition": {
+        "physical-n2-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-nominal": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-nominal": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-nominal": {
+          "successes": 1,
+          "episodes": 2
+        },
+        "physical-n4-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        }
+      },
+      "successful_episodes": [
+        "6200065-physical-n4-nominal"
+      ]
+    }
+  },
+  "smwm": {
+    "trajectories": 15,
+    "split": "val",
+    "windows": 3493,
+    "horizon_controls": 20,
+    "latent_mse": 0.003802098954717318,
+    "persistence_mse": 0.04939629013339678
+  }
+}

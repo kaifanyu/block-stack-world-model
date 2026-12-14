@@ -1,0 +1,33 @@
+OOD ANALYSIS AUDIT
+Scope: final_report/sections/analysis.tex and real-video montage. No training, simulator, active evaluation, or GPU workload executed.
+Skills applied: research-paper-writing; academic-plotting (data/layout conventions). Figure consists of unaltered recorded terminal frames, not generative imagery.
+
+Mini-outline / paragraph roles:
+1. Selected-student failures: evidence (peak versus held success), interpretation (retention and stalls).
+2. Count/layout stress tests: evidence (six-policy zeros), scope (two independent base scenes), replication (second small panel).
+3. Second-pick diagnostic: intervention and evidence, oracle boundary, model-score limitation.
+4. Autonomous correction: method and design assumptions, milestone evidence, qualitative cases.
+5. Interpretation: limited gains and remaining bottlenecks.
+
+Terminology: RS-IMLE is selected student; SMWM-FM is diagnostic/correction parent; SMWM-feature correction uses frozen encoder features; frozen-SMWM ranking uses predicted future features. These are distinct mechanisms.
+
+Claim: 176/200 RS-IMLE success, 184 peaks, 24 failures, 17 net tower losses, 776-control median stall | Evidence: kai_tarined/block-stack-world-model/results/rs-imle/selection.json | supported.
+Claim: every tested policy 0/28 shifted pilot; nominal 2/2 except TD-MPC 1/2 | Evidence: training_ws/gen/runs/all-methods-two-per-condition-20261117/summary/summary.json | supported, only two base scenes.
+Claim: four-policy rerun 0/28, RS-IMLE zero placements | Evidence: training_ws/gen/runs/kai-release-20261125/summary.json | supported, separate two-base panel.
+Claim: oracle second placements 2/12, 7/12, 5/12 | Evidence: training_ws/gen/jitter_second_pick/runs/release-dev12-video/summary.json and README.md | supported, simulator-geometry intervention.
+Claim: ranking XY means 38.0,38.6,28.9,35.6 mm | Evidence: training_ws/gen/jitter_second_pick/runs/frozen-smwm-dev12/summary.json | supported (nine occupied-slot audits).
+Claim: autonomous jitter full 0/100,2/100,4/100; nominal 23/100,32/100,25/100 | Evidence: full_tower_correction/.../evaluation/summary.json | independently recomputed from all 600 per-episode score JSONs; exact agreement.
+Claim: seed 637250117 endpoints 2,2,4 at controls 1795,1795,1468; seed 637250380 endpoints 1,4,4 at 1795,1495,1473 | Evidence: six score JSONs, frame indices trace length minus one, corresponding raw video terminal frames | supported and visually inspected.
+Important correction: scene 637250380 parent previously described as holding two; it reached two earlier but ends at one. Revised prose distinguishes this.
+
+Montage:
+figures/failure_montage.py regenerates PDF/PNG and JSON provenance using installed ffmpeg and matplotlib; no scene alteration or synthetic frames.
+figures/failure_montage.json records source video SHA-256, original score path, frame index, control and terminal count.
+Original per-arm videos are 256x128 (two 128x128 cameras), 6 fps playback, one frame per policy observation and terminal state. Frame/control pairing taken from traces, never inferred from encoded timestamps.
+
+Self-review:
+Contribution: empirical diagnostic and limited correction result; no broad robustness claim.
+Clarity: single paragraph roles, separated panels and controllers, concise ~1,100-word section.
+Experimental strength: paired milestone counts independently checked; descriptive claims only.
+Evaluation completeness: official results handled by parent; no claims about running 300-scene run.
+Method soundness: oracle geometry disclosed, learned correction inputs and fixed-camera assumptions stated.

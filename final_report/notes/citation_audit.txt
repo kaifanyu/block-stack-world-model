@@ -1,0 +1,55 @@
+BIBLIOGRAPHY VERIFICATION — 2026-12-08
+Scope: six focused scientific sources; no skill-library promotional citations.
+All entries extracted programmatically from fetched BibTeX exports. Source responses and extraction script retained in ref/literature/. No entries generated from memory. No external services received project manuscript content.
+
+lipman2023flow
+Title: Flow Matching for Generative Modeling. ICLR 2023.
+Export: https://mlanthology.org/iclr/2023/lipman2023iclr-flow/
+Primary check: https://arxiv.org/abs/2210.02747 and indexed ICLR PDF https://openreview.net/pdf?id=PqvMRDCJT9t
+Correction: export says Matthew Le; primary arXiv citation_author and paper say Matt Le, used in final entry.
+Supports: vector-field regression along conditional probability paths. No borrowed performance claims.
+ICLR proceedings do not require volume/page fields here; no conference DOI invented.
+
+vashist2024rsimle
+Title: Rejection Sampling IMLE: Designing Priors for Better Few-Shot Image Synthesis. ECCV 2024, pp. 441–456.
+Export: https://api.crossref.org/works/10.1007/978-3-031-72664-4_25/transform/application/x-bibtex
+Primary checks: https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/3195_ECCV_2024_paper.php and https://serchirag.github.io/rs-imle/
+Published record: https://link.springer.com/chapter/10.1007/978-3-031-72664-4_25
+Normalized Crossref's inbook to inproceedings for the ECCV conference paper; retained original fields.
+Supports: rejection of generated samples too close to data in training. Local conditional/student adaptation explicitly distinguished.
+
+rana2025imle
+Title: IMLE Policy: Fast and Sample Efficient Visuomotor Policy Learning via Implicit Maximum Likelihood Estimation. RSS 2025.
+Publisher export: https://roboticsproceedings.org/rss21/p158.html
+Second source: https://imle-policy.github.io/ and https://arxiv.org/abs/2502.12371
+DOI: 10.15607/RSS.2025.XXI.158
+Supports: conditional visuomotor IMLE, rejection threshold and one-step generator. No imported numerical performance claims.
+No page range specified by the publisher export; DOI identifies article 158.
+
+vujinovic2026actjepa
+Published title: ACT-JEPA: Novel Joint-Embedding Predictive Architecture for Efficient Policy Representation Learning.
+IEEE Access 14, 78895–78906 (2026), DOI 10.1109/ACCESS.2026.3696039.
+Export: https://api.crossref.org/works/10.1109/ACCESS.2026.3696039/transform/application/x-bibtex
+Checks: https://dblp.org/rec/journals/access/VujinovicK26.html and https://arxiv.org/html/2501.14622v5
+Supports: joint action/latent observation sequence learning, encoder/action-decoder-only inference (paper Fig. 1 and Sec. 3.2).
+Uses published 2026 title/venue rather than superseded 2025 preprint metadata. Local frozen-target/action-conditioned/FM implementation explicitly described as adaptation.
+
+hansen2024tdmpc2
+Title: TD-MPC2: Scalable, Robust World Models for Continuous Control. ICLR 2024.
+Author export: https://nicklashansen.github.io/td-mpc2/
+Checks: https://arxiv.org/abs/2310.16828 and https://proceedings.iclr.cc/paper_files/paper/2024/hash/cf73d57b6dcda32b293df7c2d5341f49-Abstract-Conference.html
+Author site export uses misc with booktitle; normalized to inproceedings. Primary author identity Nicklas preserved (ICLR landing page abbreviates to Nick).
+Supports: latent model-based planning and reward/value combination. Local FM/IQL departures made explicit.
+No conference DOI/page range invented.
+
+kostrikov2022iql
+Title: Offline Reinforcement Learning with Implicit Q-Learning. ICLR 2022.
+Export: https://mlanthology.org/iclr/2022/kostrikov2022iclr-offline/
+Checks: https://arxiv.org/abs/2110.06169, https://dblp.uni-trier.de/rec/conf/iclr/KostrikovNL22.html and indexed paper text.
+OpenReview ID 68n2s9ZJWF8 extracted/confirmed from export page's link.
+Supports: expectile value fitting using observed actions. Report does not claim local policy extraction exactly follows IQL.
+No conference DOI/page range invented.
+
+Verification limits:
+OpenReview API returned 403 and live pages presented browser verification. Used indexed primary paper content, author sites, Crossref, RSS, ECVA, arXiv, ICLR proceedings and independent bibliography pages instead. Failed bot-challenge responses were not used as metadata. Full primary papers were not downloaded because concise claims were supported by available abstracts/HTML sections.
+The six source-derived entries have balanced braces and unique keys. Parent should enable bibliography and run BibTeX as part of final document compile.

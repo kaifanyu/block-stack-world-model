@@ -1,0 +1,35 @@
+LATEST REVIEW REVISION: Group 22; eight-page main text. Table 1 includes mean agent_s per episode and full-tower success; seed scores moved to Appendix C. Added protocol/evidence map, clarified Experiment A and nominal-scene differences, enlarged correction plot with endpoint counts, and completed Codex disclosure from author input. Baseline planner timing, GPU model provenance, final frozen commit, and some historical commands remain unavailable.
+
+LATEST: 8-page main report; references begin on page 9. Author order: Kaifan Yu, Mingjian Li, Yifei Tang, Yifan Hu. Draft banner removed. Data-preparation workflow and noise-labeled SMWM encoder diagnosis added.
+
+CURRENT DELIVERABLE: report_draft.pdf (13 pages, four figures, six verified references).
+LaTeX source: main.tex + sections/. Build: make report.
+See draft_review.txt for the final checks and remaining author items.
+
+LATEST WRITING PASS
+Use make report to compile LaTeX + BibTeX. report_draft.pdf is the current review copy.
+Completed official scores and latency are included. evaluation_final remains read-only to report work.
+Active run: /home/mj/wm_project/evaluation_final/runs/val300-20261208-215140.
+Parallel method, OOD, and citation audits accompany this revision.
+
+CURRENT DRAFT
+report_draft.pdf: report with completed 300-scene official results and mean decision latency.
+main.tex and sections/: current editable draft.
+figures/gen_fig_results.py: reproducible plots from copied JSON summaries.
+Scope now additionally includes training_ws/gen, explicitly authorized by the user.
+
+REPORT WORKSPACE
+
+preparation.tex / preparation.pdf: requirements, narrative, length, evidence and visual plan.
+main.tex / sections/: editable report scaffold, not a completed draft.
+ref/: source copies, extracted requirements/slides, selected repository evidence and SHA-256 manifest.
+figures/: reserved for verified figures and plots.
+
+Official 300-scene validation with seeds 0, 2, 3 is complete; all 4,500 visual-policy episodes were validated. Preserve per-seed JSON, exact command/config, checkpoint and commit hashes, hardware/runtime settings, and baseline timing on the same GPU. Ranking ablations remain a separate evidence item.
+
+Build from this directory:
+  pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build preparation.tex
+  pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build main.tex
+Run twice to settle cross-references. Do not treat scaffold output as the final report.
+
+Initial preparation scope: specified repository and presentation only. Current draft also uses the explicitly authorized training_ws/gen folder. Other experiment directories and Git history were not inspected. No evaluation or training was run.

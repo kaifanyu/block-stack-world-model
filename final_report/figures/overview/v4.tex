@@ -1,0 +1,40 @@
+\documentclass[tikz,border=1.5pt]{standalone}
+\input{common}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+% ---------------- inputs
+\stack{.02}{1.72}{1.12}{t0000_front}{t0000_side}
+\node[lab,anchor=north west] at (0,1.66) {2 camera views, 3 times};
+\chunk{.03}{.72}{8}{.17}{act!55}
+\node[lab,anchor=north west] at (0,.66) {last 8 action blocks};
+% ---------------- network
+\node[enc,minimum height=.8cm,minimum width=1.3cm] (cnn) at (3.75,2.28) {CNN};
+\node[block=ink!70,fill=panel,minimum width=2.1cm,minimum height=2.25cm] (tf) at (6.05,1.72) {Transformer\\[2pt]{\fs{6.2}\mdseries predicts velocity}};
+\draw[flow] (2.48,2.28) -- (cnn.west);
+\draw[flow] (cnn.east) -- (cnn.east -| tf.west);
+\draw[flow] (1.86,.805) -- (1.86,.805 -| tf.west);
+% ---------------- teacher row
+\fill[teaf!60,rounded corners=4pt] (7.75,1.80) rectangle (16.5,3.30);
+\node[name tag,text=tea,anchor=west] at (7.95,3.02) {Teacher};
+\node[lab,anchor=west] at (9.22,3.01) {flow matching on 5{,}000 scripted demonstrations};
+\noise{8.42}{2.32}
+\draw[flow,draw=tea] (8.72,2.32) to[out=8,in=188] (9.72,2.47);
+\draw[flow,draw=tea] (9.86,2.47) to[out=-8,in=172] (10.86,2.20);
+\draw[flow,draw=tea] (11.00,2.20) to[out=6,in=180] (12.00,2.335);
+\foreach \x/\y in {9.79/2.47,10.93/2.20}{\filldraw[fill=white,draw=tea,line width=.6pt] (\x,\y) circle (.06);}
+\chunk{12.12}{2.25}{5}{.17}{act}
+\node[lab,text=tea,anchor=west] at (13.45,2.47) {3 Euler steps};
+\node[lab,anchor=west] at (13.45,2.16) {7.59 ms per block};
+% ---------------- student row
+\fill[stuf!65,rounded corners=4pt] (7.75,.12) rectangle (16.5,1.62);
+\node[name tag,text=stu,anchor=west] at (7.95,1.34) {Student};
+\node[lab,anchor=west] at (9.22,1.33) {RS-IMLE matching + distillation from the teacher};
+\node[lab] at (8.42,.64) {$z=0$};
+\draw[flow,draw=stu,line width=.95pt] (8.80,.64) -- (12.00,.64);
+\chunk{12.12}{.555}{5}{.17}{act}
+\node[lab,text=stu,anchor=west] at (13.45,.79) {one pass};
+\node[lab,anchor=west] at (13.45,.48) {3.35 ms per block};
+\draw[flow,draw=tea] (tf.east |- 0,2.32) -- (7.72,2.32);
+\draw[flow,draw=stu] (tf.east |- 0,.90) -- (7.72,.90);
+\end{tikzpicture}
+\end{document}

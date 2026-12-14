@@ -1,0 +1,40 @@
+\documentclass[tikz,border=1.5pt]{standalone}
+\input{common}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+% ---------------- filmstrip: one episode
+\foreach \i/\f/\c in {0/t0000_front/start,1/carry1_front/first pick,2/placed1_front/1 box,3/placed2_front/2 boxes,4/placed3_front/3 boxes,5/final_front/4 boxes}{
+  \shot{\i*2.79}{2.60}{2.55}{\f}
+  \incap{\i*2.79}{2.60}{\c}}
+\draw[flow] (0,2.42) -- (16.5,2.42);
+\node[lab,anchor=north west] at (-.02,2.36) {one episode: stack four boxes in the green goal zone within 1{,}795 controls (10 Hz)};
+% ---------------- pipeline row
+\node[block=priv,fill=privf,minimum width=3.05cm,minimum height=1.02cm] (ctrl) at (1.53,.86) {Scripted controller\\[1pt]{\fs{6.2}\mdseries reads simulator state}};
+\node[block=hair,fill=white,minimum width=2.25cm,minimum height=1.02cm] (demo) at (4.78,.86) {5{,}000 demos\\[1pt]{\fs{6.2}\mdseries no action noise}};
+\node[block=tea,fill=teaf,minimum width=3.45cm,minimum height=1.02cm,text depth=.52cm] (tea) at (8.45,.86) {Flow-matching teacher};
+\node[block=stu,fill=stuf,minimum width=3.45cm,minimum height=1.02cm,text depth=.52cm] (stu) at (12.75,.86) {One-pass student};
+\draw[flow] (ctrl.east) -- (demo.west);
+\draw[flow] (demo.east) -- (tea.west);
+\draw[soft,draw=stu] (tea.east) -- node[lab,text=stu,above,yshift=.5pt] {distil} (stu.west);
+% teacher glyph
+\noise{7.20}{.66}
+\draw[flow,draw=tea,line width=.6pt] (7.44,.66) to[out=8,in=188] (7.98,.76);
+\draw[flow,draw=tea,line width=.6pt] (8.08,.76) to[out=-8,in=172] (8.62,.58);
+\draw[flow,draw=tea,line width=.6pt] (8.72,.58) to[out=6,in=180] (9.22,.665);
+\foreach \x/\y in {8.03/.76,8.67/.58}{\filldraw[fill=white,draw=tea,line width=.5pt] (\x,\y) circle (.045);}
+\chunk{9.30}{.605}{5}{.115}{act}
+% student glyph
+\node[lab] at (11.52,.66) {$z{=}0$};
+\draw[flow,draw=stu,line width=.85pt] (11.86,.66) -- (13.50,.66);
+\chunk{13.60}{.605}{5}{.115}{act}
+% outputs
+\node[lab,anchor=west,text=ink] at (14.72,1.06) {\textbf{3.810} boxes};
+\node[lab,anchor=west] at (14.72,.72) {82.1\% full towers};
+\node[lab,anchor=west] at (14.72,.42) {3.35 ms per block};
+\draw[flow] (stu.east) -- (14.66,.86);
+% training-only bracket
+\draw[line width=.5pt,draw=priv,dash pattern=on 2pt off 1.5pt,rounded corners=3pt] (-.08,.22) rectangle (10.30,1.50);
+\node[lab,text=priv,anchor=south west] at (-.02,1.52) {training};
+\node[lab,text=stu,anchor=south west] at (11.02,1.52) {deployed: two cameras in, five controls out};
+\end{tikzpicture}
+\end{document}

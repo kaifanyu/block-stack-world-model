@@ -1,0 +1,17 @@
+2026-12-09 full-report clarity review
+Scope: abstract, all main sections, captions, appendix, and displayed figure labels.
+Terminology: source -> box/box position; parent -> original policy; arm -> controller/method; panel -> scenes; teacher-initialized -> after a scripted first placement. Nominal/jitter, action blocks, FM, OOD, and world-model features are explained in context.
+Narrative: training question -> data and methods -> official evaluation -> development comparisons -> failures and correction -> bounded conclusion.
+Claim/evidence checks:
+- Official scores and timing: Table 1 unchanged, backed by ref/official_results.json.
+- Encoder effects: matched comparisons retained; removed speculative claim about the mechanism.
+- Ranking: negative findings restricted to tested TD-MPC and SMWM-FM settings.
+- OOD: box-layout terms made concrete; few-scene coverage and correction scope retained.
+- Numerical objectives: all three equations unchanged, verified against pre-edit source.
+Self-review:
+- Contribution: one-pass policy training and comparisons remain explicit.
+- Clarity: compressed jargon replaced, long sentences split, figure labels aligned.
+- Experimental strength: no added experiments or causal claims.
+- Completeness: held-out evaluation and author AI-use disclosure still outstanding.
+- Method soundness: access to simulator state distinguished from camera-only control.
+Layout: 8 main pages, references page 9, appendices pages 10-13. AI-use statement moved to appendix. All 13 pages rendered and visually inspected; no build warnings or overflowing boxes.

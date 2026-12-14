@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,tabularx,enumitem,amsmath}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=*}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\title{Block Stack World Model\\\large Report preparation and evidence plan}
+\author{Kaifan Yu \and Yifei Tang \and Yifan Hu \and Mingjian Li}
+\date{December 8, 2026}
+\begin{document}
+\maketitle
+\textbf{Status: preparation only.} The user will run the official 300-scene validation. Those results remain pending and will be incorporated when available. No new training or evaluation was run during preparation.
+
+\section{Requirements and responsibilities}
+The latest announcement in \texttt{wm\_project\_info.docx} supersedes the earlier no-held-out-test rule. This is a \textbf{Training-track} project because the policies were trained or replaced.
+\begin{itemize}
+\item Submit the PDF report, code link, and frozen code commit by \textbf{December 14}. The code deadline remains fixed even if the report is late.
+\item \textbf{User-owned validation:} run \textbf{300 validation scenes with seeds 0, 2, and 3}. Preserve the official scenes, horizon, target count, and metric. The referenced Stage 5 command specifies horizon 1795 and target count 4.
+\item Report \texttt{mean\_max\_placed}, the average peak goal-zone stack size, averaged over the three seed reports. Include supplied baseline scores \textbf{1.27 and 1.41} beside these official results.
+\item Include exact configuration and compute ratio: mean \texttt{agent\_s} per episode divided by the baseline planner's mean on the same GPU. Eligibility requires a ratio at most \textbf{3}.
+\item Experiment A: compare with and without world-model ranking of candidates. If the submitted policy does not use a world model, rank its candidates with the provided model.
+\item Experiment B: provide evidence for every training stage changed. Analyze failures and unsuccessful approaches.
+\item Include clear figures, a code link, a command behind each number, and an AI-use statement specifying tools, tasks, and how they were used.
+\item On \textbf{December 15}, the professor will release the command and goals for 100 held-out scenes. Run frozen code with seeds 0, 2, and 3 and submit JSON files by \textbf{December 17}. These scenes differ from the code's test split.
+\end{itemize}
+Performance points use held-out mean boxes minus the held-out baseline planner score, with Training-track factor $F=1$: $\operatorname{round}(\operatorname{clip}_{[0,20]}(10+10\Delta))$. The compute cap and top-three bonuses of 10, 6, and 3 still apply.
+
+\textbf{Validation handoff.} Retain each seed's original evaluator JSON, the exact command and agent config, checkpoint hash, code commit, GPU model, and runtime settings. Include same-GPU baseline-planner timing to establish the compute ratio. The report will incorporate these records without substituting the smaller development-panel scores. The user's commitment to run validation does not imply that ranking ablations or baseline timing have already been completed.
+
+\section{Narrative and length}
+\textbf{Working title:} Learning Efficient Visual Policies for Four-Box Stacking.
+
+\textbf{Proposed central claim:} A visual imitation pipeline using modified scripted demonstrations and a jointly trained image encoder supports a one-pass RS-IMLE student with teacher distillation. The selected student achieves 88\% four-box success on the project's development panel. Official mean-box scores and compute eligibility remain pending.
+
+\textbf{Hypothesis:} demonstration quality, trainable visual features, and action-generation cost are practical bottlenecks in the task. Treat this as a hypothesis; existing comparisons do not isolate every factor causally. Confirm the preferred emphasis before full prose drafting.
+
+The professor specifies no page limit or template. Provisionally use a readable single-column article with \textbf{8--10 main-text pages}, approximately 3,500--4,500 words with figures, plus references and 2--3 appendix pages. Finalize content before optimizing length. Avoid a separate cover page.
+
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\toprule
+Section & Purpose & Pages\\
+\midrule
+Abstract and introduction & Task, hypothesis, contributions & 1.0\\
+Task and related work & Interface and relevant method families & 1.0\\
+Method & Demonstrations, RGB teacher, student, disclosures & 2.0\\
+Experimental protocol & Official/development panels; metrics and compute & 1.0\\
+Results and ablations & Official table, ranking, stage evidence & 2.0\\
+Analysis and limitations & Failures, unsuccessful approaches, confounds & 1.0\\
+Conclusion and AI use & Supported takeaway and tool disclosure & 0.5\\
+\bottomrule
+\end{tabularx}
+
+\section{Current evidence and claim boundaries}
+The selected-policy JSON files report \textbf{100 validation scenes with seeds 0 and 1}, totaling 200 development episodes. The metric below is hands-free four-box success, separate from the official 900-episode mean-box evaluation.
+
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Policy & Successes & Success & Interpretation\\
+\midrule
+RS-IMLE + distillation & 176/200 & 88.0\% & Selected visual student\\
+RGB flow matching & 168/200 & 84.0\% & Selected three-step sampler\\
+ACT-JEPA-style & 157/200 & 78.5\% & Action branch only\\
+TD-MPC2-style & 150/200 & 75.0\% & Policy prior\\
+SMWM-initialized FM & 145/200 & 72.5\% & Joint encoder fine-tuning\\
+Privileged FM & 160/200 & 80.0\% & Simulator-state diagnostic\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Supported descriptive comparisons.} The RGB teacher achieves 161/200 with ten flow steps and 168/200 with the selected three-step sampler. The student achieves 176/200 with sampling noise zero and 148/200 with noise one. TD-MPC stage 1 and stage 2 priors achieve 130/200 and 150/200. Stage 2 model-return planning and Q-only ranking achieve 136/200 and 140/200. Sources are \texttt{results/candidates.json}, the selected-policy JSONs, and the release README.
+
+\textbf{Boundaries.} Label ACT-JEPA and TD-MPC2 as local adaptations. Disclose the privileged policy separately from camera-only inference. The deck's encoder comparison changes sampling noise, so it cannot isolate an encoder effect. Repeated panel selection limits generalization claims. Early dataset statistics and the 101-failure breakdown in the slides need underlying-record verification within the permitted scope. The 15 ms comparison latency and 24 ms demo latency describe different contexts; neither establishes the official compute ratio.
+
+\section{Remaining evidence for the report}
+\begin{description}[style=nextline]
+\item[Official validation: assigned to the user; awaiting outputs.]
+The release wrapper selects the smaller development panel. The official evaluator currently constructs latent-policy or goal-planning agents; the selected RGB student needs compatible agent integration. Preserve the official metric and benchmark behavior. Record a command ID for every reported number.
+\item[Experiment A: still to establish for the submitted student.]
+Compare identical candidate generation with ranking enabled and disabled, controlling candidate count, noise, and execution length. Specify how the otherwise deterministic student produces candidates. Existing TD-MPC planner comparisons are supporting analysis, but do not establish RS-IMLE ranking with the provided model.
+\item[Experiment B: partly supported.]
+Use existing encoder, sampler, teacher/student, and TD-MPC stage evidence. Identify a matched comparison for each claimed benefit from data replacement or loss terms, or explicitly state that the factor was not isolated. Teacher/student results do not isolate rejection sampling from distillation.
+\item[Failure analysis and uncertainty.]
+Selected JSONs contain stage-conditioned and recovery summaries. Choose traceable current-policy episode frames for failure examples. Do not apply the earlier privileged-policy breakdown to the final student. Account for repeated seeds on each scene when estimating uncertainty; aggregate summaries alone cannot establish paired significance.
+\item[Citations and AI use.]
+Verify a compact bibliography for flow matching, implicit maximum-likelihood/rejection sampling, latent world models, and the adapted baselines before adding BibTeX. No external papers have yet been fetched. This preparation used Codex for source inspection, requirements extraction, evidence organization, and LaTeX scaffolding. Obtain the team's earlier AI-use history before finalizing the disclosure.
+\end{description}
+
+\section{Visual plan and workflow}
+\begin{enumerate}
+\item \textbf{Task/method figure:} two views, three observation times, eight executed-action blocks, RGB teacher, and one-pass student. Distinguish training-only labels and teacher losses from inference inputs.
+\item \textbf{Official table:} per-seed mean boxes, average, agent seconds, compute ratio, and command ID, beside the two supplied baselines. Keep unavailable results visibly pending.
+\item \textbf{Stage comparisons:} encoder adaptation, teacher sampler, and teacher/student panels. Label data and noise differences explicitly.
+\item \textbf{Ranking/compute plot:} mean boxes versus measured compute ratio, with ranking on/off and the three-times cap, after the required records exist.
+\item \textbf{Failure montage:} actual successful placement, grasp failure, and collapse frames, with episode IDs and times. Do not use generated evidence images.
+\end{enumerate}
+Use vector plots, readable labels, and self-contained captions. Apply academic-plotting when producing figures, statistical-analysis when analyzing uncertainty, citation-management when building the bibliography, and peer-review after a substantial draft. The local writing preferences select ml-paper-writing and research-paper-writing for narrative and prose.
+
+The reference folder contains requirements, presentation, extracted text, small repository evidence, and SHA-256 provenance. The inspected clean checkout is commit\par {\small\texttt{dcaeef333aa530495c094435247309a15d3b4a8b}}; this records the source snapshot, not the final code freeze. Code: \url{https://github.com/kaifanyu/block-stack-world-model}.
+
+No older experiment folders, other worktrees, or Git history were inspected. Historical paths inside JSON are provenance only. No datasets or checkpoints were copied. Next: settle emphasis, verify implementation details, draft methods and results around available evidence, incorporate user-run official validation, create figures, review claims and wording, then compile and inspect the final layout.
+\end{document}

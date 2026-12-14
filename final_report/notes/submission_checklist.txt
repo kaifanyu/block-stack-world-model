@@ -1,0 +1,32 @@
+REMAINING SUBMISSION ITEMS
+
+- Submit the PDF and frozen code link by Dec 14. Section 8 identifies the selected RUA Code Policy (RGBv3, CUDA, epoch 18) and frozen commit 9cbcce764efffeecabae9973bc58494a8e1b012b.
+- Run that version on the 100 held-out scenes with the staff command released Dec 15, seeds 0, 2 and 3. Submit the original evaluator JSONs by Dec 17. The 30-scene compute ratios only estimate the cap.
+- No matched run isolates the data collection change. Experiment A ranks RS-IMLE with the provided world model. RGBv3 has no ranking ablation of its own.
+- Complete missing historical command records; Appendix K maps existing evidence and configurations.
+- The RS-IMLE ranking script (scripts/evaluate_ranked.py) is on branch sprint-yifan of the fork github.com/Evan715823/block-stack-world-model, not yet in the project repository; Appendix D cites the fork.
+
+RUA revision 2026-12-13. Main text pp. 1–10. Section 3.5 and Figure 2 describe the visual control loop. Appendix L documents the controller settings and a worked example from scene 6200730. Include figures/rua_control.tex with the report sources. Section 8 now records the selected policy and frozen revision.
+
+Timing revision 2026-12-13. The author confirmed that the Dec 8 validation runs used this same RTX 5090. Their logs identify GPU 0 and six workers. The RUA and planner hardware records are in ref/rgbv3/{cuda6,compute30}/gpu.csv. Table 1 now pairs all six official seed-0 reports with the same 30-scene planner report. The laptop reference measurements are archived. Table 2's separate ranking ablation used the RTX 5070 Ti. The baseline scores in Table 1 are from course staff.
+
+Rubric revision 2026-12-13. Main text pp. 1–9 includes per-seed official scores and ratios (Table 1), ranking (Table 2), stage comparisons (Table 3), code-policy changes (Table 4), commands and AI use (Section 8). The original 15 JSONs were copied byte-for-byte from evaluation_final/runs/val300-20261208-215140 into ref/official_validation. Alongside ref/rgbv3/cuda6, all 18 hashes match ref/official_results.json. Matched six-worker RGBv3 timing on RTX 5090 under ref/rgbv3/compute30 yielded 0.120/60.167 = 0.001994. Earlier notes below describe historical versions.
+
+Merged 2026-12-13. The RGBv3 code, evaluation adapter, validation reports and OOD evidence accompany Yifan's ranking, timing and failure studies. The merged paper adds Table 3 for the code-policy history, which shifts the Experiment B table to Table 9. Appendix K maps the studies and Appendix L documents RGBv3. The dated entries below describe the original revisions.
+
+Completed 2026-12-12: Section 6.1 failure analysis redone on the 900 unranked episodes of the official validation scenes (157 failures: 83 peak at three boxes, 44 reach four without holding, 30 stop at two or fewer; 102 end below their peak; 29 scenes fail in all three runs; no box width or material predicts failure, adjusted p >= 0.53). New Appendix E, scripts/failure_breakdown.py, ref/experiment_a_rsimle/failure_breakdown.json. The development-episode figures (24 failures, 17 net losses, 776 controls) moved to Appendix E. Appendix letters after D shifted by one; the Experiment B table is now Table 8. Wording trimmed to keep eight pages: compute-ratio paragraph (Section 4), additional-rollout paragraph (Section 5.3); the pointer to the failure montage moved from Implications to the image-correction paragraph (Section 6.2).
+
+Completed 2026-12-11: Experiment A for RS-IMLE with the provided world model, 300 official validation scenes, three seeds, four arms (no ranking 3.824, random among eight 3.713, SMWM ranking with the planner's subgoal rule 3.461, SMWM ranking with time-indexed subgoals 3.699 mean boxes); reports, hashes and paired comparisons in ref/experiment_a_rsimle/.
+
+Completed 2026-12-11: compute ratio for all five policies against the provided planner (137.96 s mean agent_s), one RTX 5070 Ti laptop GPU, six workers, first 30 validation scenes, seed 0; reports and hashes in ref/compute_ratio/. This is not the machine of the official 300-scene runs, whose GPU model is still unrecorded.
+
+Completed: official validation metrics and mean agent_s, protocol overview, Group 22 identification, and author-confirmed Codex use for implementation, literature search, and paper refinement.
+
+- Explicitly identify the final submission model and checkpoint after author selection; the joint report compares six visual policies and leaves the selection open.
+
+Experiment B revision complete: stage-to-evidence table and bounded interpretations; clean-data effect remains unisolated.
+
+Revision of 2026-12-11 (branch report-yifan):
+- report_draft.pdf on this branch was built with Tectonic 0.17 (XeTeX engine), not pdflatex. Rebuild with `make -C final_report report` before submission and re-check that the main text ends on page 8.
+- Section 3.1 now states that the supplied 20K dataset was recorded from a behavior-cloning teacher with full simulator state, as the course README says (the earlier draft said scripted controller).
+- Figure 1 is now a method overview (figures/method_overview.pdf); the former Figure 1 (demonstration preparation) moved to Appendix A. The camera frames in Figure 1 come from one scripted demonstration (validation scene 103002) rendered at 480 px.

@@ -1,0 +1,45 @@
+\section{Reproduction and AI Use}\label{sec:reproduction}
+\noindent\textbf{Training-track submission.} We select the \textbf{RUA Code Policy} (RGBv3, CUDA) for held-out evaluation. It achieves the highest mean peak count and the lowest decision latency in Table~\ref{tab:official}. We use the epoch 18 checkpoint \path{agent_policy/segment.pt} without world-model ranking. Appendix~\ref{app:rgbv3} gives the validation command for \path{final_report/scripts/evaluate_rgbv3_cuda.py}.
+
+\medskip
+\noindent\textbf{Code} \url{https://github.com/kaifanyu/block-stack-world-model}\\
+\textbf{Frozen commit} \href{https://github.com/kaifanyu/block-stack-world-model/tree/9cbcce764efffeecabae9973bc58494a8e1b012b}{\texttt{9cbcce764efffeecabae9973bc58494a8e1b012b}}
+
+\paragraph{Official validation.}
+From the repository root, use the released checkpoints and set \texttt{STAFF\_ROOT} to the course repository. Add \verb|--dry-run| to print the six validation commands.
+\begin{small}
+\begin{verbatim}
+python final_report/scripts/validation.py outputs/validation
+bash final_report/scripts/time_rgbv3.sh timing30
+\end{verbatim}
+\end{small}
+\noindent The launcher uses these evaluation options with the settings in \path{checkpoints.json}.
+\begin{small}
+\begin{verbatim}
+--split val --start-seed 100000 --scenes 300 --sample-seeds 0 2 3
+--horizon 1795 --target-count 4 --resolution 128 --gpus 0 --workers 6
+\end{verbatim}
+\end{small}
+\noindent The second command times the planner and RUA Code Policy on 30 scenes at seed 0. The planner generates 16 blocks for each of 16 candidates, executes one block and advances subgoals at $\tau=0.25$.
+
+\paragraph{Recovering the results.}
+Run these commands for the 18 validation reports, compute ratios and ablations, and student failures, respectively.
+\begin{small}
+\begin{verbatim}
+make -C final_report aggregate
+python final_report/scripts/report_numbers.py
+python final_report/scripts/failure_breakdown.py
+\end{verbatim}
+\end{small}
+\noindent The second script also prints the four ranking commands for the \href{https://github.com/Evan715823/block-stack-world-model/tree/bf55ea7}{Experiment A fork}. Some early development and layout runs retain summaries without launch commands.
+
+\paragraph{Development.}
+\path{docs/TRAINING.md} covers the learned policies. To evaluate RS-IMLE and train the U-Net, run
+\begin{small}
+\begin{verbatim}
+python scripts/evaluate_policy.py rs-imle --out outputs/dev \
+  --device cuda:0 --egl-device 0 --workers 6
+python -m agent_policy.synthetic outputs/rgbv3/images
+python -m agent_policy.train outputs/rgbv3/images outputs/rgbv3/training
+\end{verbatim}
+\end{small}

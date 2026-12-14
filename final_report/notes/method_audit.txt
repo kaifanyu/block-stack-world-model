@@ -1,0 +1,43 @@
+METHOD SECTION AUDIT
+Scope: only the supplied block-stack-world-model checkout, its current code, and release JSON/configuration. No older experiment folders, active evaluation, training, or checkpoint tensors were opened/run.
+
+Outline and paragraph roles:
+1. Overview (opening): teacher -> one-pass student and comparison scope.
+2. Demonstrations (method/disclosure): 5K + 100, failed trajectories retained, scripted privilege, clean versus executed actions, training-only auxiliary targets.
+3. RGB teacher (method): context and architecture, FM interpolation and target velocity, sampler, encoder variants.
+4. Student (method/advantage): one-pass map, 20-candidate rejection matching, same-noise distillation, deterministic inference.
+5. World-model variants (method): ACT-JEPA-style and TD-MPC2-style objectives/training; privileged comparison.
+
+Claim/evidence map:
+5,000 train / 100 validation, retained failures -> README.md, docs/TRAINING.md, scripts/pack_better_scripted.py (sampling='all valid collected outcomes; no success filter') -> supported in release documentation and packer.
+Common 55 mm OPENING and visible ordering -> scripts/collect_better_scripted.py defaults, assignment/training/data/scripted.py lines 24-54 -> supported code behavior. Important nuance: common_grip_edge defaults to None; default closing profile remains width_and_material_calibration. Avoid the deck's stronger 'same grip' phrasing. Actual per-run teacher_parameters are not included in compact release evidence, so text describes the documented collector/default, not a newly audited full dataset.
+No added execution noise -> scripts/collect_better_scripted.py::run_teacher records actual and clean as copies of the same emitted action -> supported.
+52-D auxiliary labels -> collector observation() and packer: four boxes x (size3 + material3 + pose7) -> supported.
+Normalization training only -> scripts/pack_better_scripted.py lines 162-177, standard deviations floored at .01 -> supported.
+Three frames/eight prior blocks/512 width/8 layers/8 heads/horizon16 -> results/rgb-fm/training.json and distill_policy.py -> supported.
+FM interpolation x_t=(1-t)a+t eps, velocity eps-a, masked MSE -> assignment/training/training/distill_policy.py::loss_components -> supported. Code samples independent time for every future block. Equation expresses per-example masked loss; implementation sums valid block errors across minibatch.
+Backward integration, shifted grid 2u/(1+u) -> distill_policy.py::sample and RGB selected settings -> supported.
+One-pass g=z-v(c,z,1), matching beyond epsilon, exclude all-rejected rows, same-noise distillation and zero fraction -> train_fast_student.py::one_pass, imle_search, imle_distill_loss -> supported.
+Rejection radius .0063429 -> README.md recorded value -> supported by release documentation, not independently read from checkpoint. Auto-radius procedure is 10th percentile of nearest candidate distances in four initial batches.
+100K teacher / 60K student -> completion fields in results/rgb-fm/training.json and results/rs-imle/training.json -> supported. Do not misread historical args.stop_after=200 in teacher record as finished step count.
+ACT-JEPA offsets, predictor, loss weights -> results/act-jepa/training.json + README.md -> supported.
+TD-MPC latent, rollout, Q/value and stages -> results/td-mpc/training.json + README.md -> supported.
+Privileged state dimension/history -> results/privilege-fm/training.json + README.md -> supported.
+
+Optional appendix implementation details (omit if already elsewhere):
+RGB image encoder: four 3x3 stride-2 convolution layers with widths 32,64,96,128; each followed by GroupNorm(8) and SiLU. Uint8 inputs are mapped to [-1,1]. Adaptive average pooling preserves a 4x8 grid, followed by a linear projection and LayerNorm to 192 features.
+Teacher: microbatch64 x accumulation4=256; lr3e-4, weight decay.01, 2K warmup, EMA.999, seed0, history dropout.3, input clip5, AdamW betas(.9,.95), cosine decay.
+Student: batch256, lr1e-4, weight decay.01, 500 warmup, EMA.999, seed0; blocks1, K20, matching and distillation weights1, teacher steps10, zero-noise fraction.25. Encoder and action network both remain trainable. The source contains a separate shortcut branch; its consistency arguments must not be attributed to imle-distill.
+SMWM fine-tuning: encoder lr3e-5 with policy lr3e-4. Raw CNN teacher uses its own from-scratch encoder.
+ACT-JEPA: L_FM+.1 L_visual+1.0 L_latent+.1 L_count, predictor depth4, smooth-L1 feature loss and count cross-entropy.
+TD-MPC: SimNorm group8, five Q heads, gamma.99, expectile.7, rollout6, rho.5, consistency coefficient20, reward.1, value.1, BC1, auxiliary.1. Prior uses FM. Added 1,500 teacher-policy rollouts are split 500 each at noise0,.5,1.
+Privileged FM: 100K updates, batch1024, noise1/ten steps at selected evaluation. Late lowering/release/retreat examples for boxes3/4 receive sampling weight3.
+
+Suggested schematic: two-row diagram. Training row: scripted demonstrations -> RGB FM teacher -> matching + same-noise teacher-distillation -> one-pass student. Inference row: two cameras x three observation times + eight executed-action blocks -> student -> five controls -> environment -> new observation. Put simulator-derived auxiliary labels on training row only. Avoid labeling 16 predicted blocks as 16 executed blocks.
+
+Self-review:
+Contribution: descriptions are system-specific; no unsupported novelty claim.
+Clarity: FM sign convention and noise-to-action direction explicit; common opening distinguished from closing calibration.
+Experimental strength: no method result claim or causal component attribution introduced.
+Evaluation completeness: no official numbers introduced.
+Method soundness: candidate eligibility, detached search, first-block objective, and zero-noise inference verified. Remaining radius provenance is documentation rather than checkpoint inspection.

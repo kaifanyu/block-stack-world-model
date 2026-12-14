@@ -1,0 +1,92 @@
+[
+  {
+    "model": "rs-imle",
+    "successes": 176,
+    "episodes": 200,
+    "success_rate": 0.88,
+    "scenes": 100,
+    "sample_seeds": [
+      0,
+      1
+    ],
+    "flow_steps": 1,
+    "noise_scale": 0.0,
+    "source": "repository/results/rs-imle/selection.json",
+    "use": "Development only; not official mean_max_placed"
+  },
+  {
+    "model": "rgb-fm",
+    "successes": 168,
+    "episodes": 200,
+    "success_rate": 0.84,
+    "scenes": 100,
+    "sample_seeds": [
+      0,
+      1
+    ],
+    "flow_steps": 3,
+    "noise_scale": 0.0,
+    "source": "repository/results/rgb-fm/selection.json",
+    "use": "Development only; not official mean_max_placed"
+  },
+  {
+    "model": "smwm-fm",
+    "successes": 145,
+    "episodes": 200,
+    "success_rate": 0.725,
+    "scenes": 100,
+    "sample_seeds": [
+      0,
+      1
+    ],
+    "flow_steps": 10,
+    "noise_scale": 0.0,
+    "source": "repository/results/smwm-fm/selection.json",
+    "use": "Development only; not official mean_max_placed"
+  },
+  {
+    "model": "act-jepa",
+    "successes": 157,
+    "episodes": 200,
+    "success_rate": 0.785,
+    "scenes": 100,
+    "sample_seeds": [
+      0,
+      1
+    ],
+    "flow_steps": null,
+    "noise_scale": null,
+    "source": "repository/results/act-jepa/selection.json",
+    "use": "Development only; not official mean_max_placed"
+  },
+  {
+    "model": "td-mpc",
+    "successes": 150,
+    "episodes": 200,
+    "success_rate": 0.75,
+    "scenes": 100,
+    "sample_seeds": [
+      0,
+      1
+    ],
+    "flow_steps": null,
+    "noise_scale": null,
+    "source": "repository/results/td-mpc/selection.json",
+    "use": "Development only; not official mean_max_placed"
+  },
+  {
+    "model": "privilege-fm",
+    "successes": 160,
+    "episodes": 200,
+    "success_rate": 0.8,
+    "scenes": 100,
+    "sample_seeds": [
+      0,
+      1
+    ],
+    "flow_steps": 10,
+    "noise_scale": 1.0,
+    "source": "repository/results/privilege-fm/selection.json",
+    "use": "Development only; not official mean_max_placed"
+  }
+]

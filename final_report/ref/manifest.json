@@ -1,0 +1,139 @@
+{
+  "repository_commit": "dcaeef333aa530495c094435247309a15d3b4a8b",
+  "repository_url": "https://github.com/kaifanyu/block-stack-world-model",
+  "scope": "Only supplied repository, requirements, and presentation. No historical paths followed.",
+  "files": [
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/README.md",
+      "copy": "ref/repository/README.md",
+      "sha256": "d7c4edb5e6d43d068c05304d347077d503097536ed1c12513338844f39606c02",
+      "bytes": 10449
+    },
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/THIRD_PARTY.md",
+      "copy": "ref/repository/THIRD_PARTY.md",
+      "sha256": "0283447f65eb564468e2c65985c45382d64c238c3cfe4568137605ce592ecb8d",
+      "bytes": 845
+    },
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/checkpoints.json",
+      "copy": "ref/repository/checkpoints.json",
+      "sha256": "f3ffa06a0f7a8d2e1e4e6dec9cf114b2ad2c7c181c48e049d19f3a8860703806",
+      "bytes": 5496
+    },
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/configs/development_panel.json",
+      "copy": "ref/repository/configs/development_panel.json",
+      "sha256": "03633bf039aab86c30b124363508bd8039fbb8733f30e666a08dc37ec256512a",
+      "bytes": 1832
+    },
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/results/README.md",
+      "copy": "ref/repository/results/README.md",
+      "sha256": "879ee39b0eccdc813596385d0dd276bc249612c62df84739c7789fdd9c7b0006",
+      "bytes": 829
+    },
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/results/candidates.json",
+      "copy": "ref/repository/results/candidates.json",
+      "sha256": "34ccbbfe167253a5d753509d008119d48d7dc67a1bb5a75ab34045af923af465",
+      "bytes": 12937
+    },
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/assignment/training/planning/evaluate.py",
+      "copy": "ref/repository/assignment/training/planning/evaluate.py",
+      "sha256": "b4b0a581a48e37fdb529263c69b8d196589de5f3acd8030db1e4cdc61f6d2dd2",
+      "bytes": 11142
+    },
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/assignment/training/README.md",
+      "copy": "ref/repository/assignment/training/README.md",
+      "sha256": "4ea96257ff57d14f6827e636fc807b9024a36847ca8c22d2553be7f1b529d4e0",
+      "bytes": 10517
+    },
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/docs/TRAINING.md",
+      "copy": "ref/repository/docs/TRAINING.md",
+      "sha256": "619b3ebcc0dba135e4278548df7358bd1d9a3654fae14edd7433592742f08147",
+      "bytes": 6577
+    },
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/docs/RUN_CODE_MAP.md",
+      "copy": "ref/repository/docs/RUN_CODE_MAP.md",
+      "sha256": "259d584aff9431c7ad12e9568dbf663784d286c33b85fd4ca503e1f99008620c",
+      "bytes": 1187
+    },
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/results/rgb-fm/training.json",
+      "copy": "ref/repository/results/rgb-fm/training.json",
+      "sha256": "aa4cf43a62d79302c9ca29ab3ed8b36b73abf770f394305b6e6c986b7ee4edd7",
+      "bytes": 2696
+    },
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/results/rgb-fm/selection.json",
+      "copy": "ref/repository/results/rgb-fm/selection.json",
+      "sha256": "8b8e5fbf1b0c8378f3d0407d106e46c97551c96d104d166df67747f6f8c33ebd",
+      "bytes": 12969
+    },
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/results/smwm-fm/training.json",
+      "copy": "ref/repository/results/smwm-fm/training.json",
+      "sha256": "3b97da2526d21ab6681b8b8e1a0887e7d2082106e6fa6e45bf4c8b179dc0b9e4",
+      "bytes": 2884
+    },
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/results/smwm-fm/selection.json",
+      "copy": "ref/repository/results/smwm-fm/selection.json",
+      "sha256": "ea686f77c6123fd31567835b33269265e349de7064912dc8ded7620e8e78ae70",
+      "bytes": 12494
+    },
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/results/privilege-fm/training.json",
+      "copy": "ref/repository/results/privilege-fm/training.json",
+      "sha256": "be2a4bbd31393fb9b825a3bfb63db8605ce75fc0360d7f04df7c0e490e9587f8",
+      "bytes": 2660
+    },
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/results/privilege-fm/selection.json",
+      "copy": "ref/repository/results/privilege-fm/selection.json",
+      "sha256": "e6f4376b9b0de3879576090b718a47e0d3c112a24b050b75da349c51f85ee73d",
+      "bytes": 12695
+    },
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/results/rs-imle/training.json",
+      "copy": "ref/repository/results/rs-imle/training.json",
+      "sha256": "86aa724e5f34ffdebda13a25cfc33562e65dd3929258aba09bc60b00b39088a7",
+      "bytes": 2262
+    },
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/results/rs-imle/selection.json",
+      "copy": "ref/repository/results/rs-imle/selection.json",
+      "sha256": "ffd59313547c791ff6b15cff4dea08e7285f3bda664f25a1969b9fcf758a5365",
+      "bytes": 13120
+    },
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/results/act-jepa/training.json",
+      "copy": "ref/repository/results/act-jepa/training.json",
+      "sha256": "20c0634d897e625e8eceb9624881d024231dcd36fabe9eb49740701f530756ac",
+      "bytes": 2064
+    },
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/results/act-jepa/selection.json",
+      "copy": "ref/repository/results/act-jepa/selection.json",
+      "sha256": "6f9ea3c89a2f882bdd7fa735a2f75020bd51ac07cf910902a7f8477e41ab0aee",
+      "bytes": 11511
+    },
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/results/td-mpc/training.json",
+      "copy": "ref/repository/results/td-mpc/training.json",
+      "sha256": "7e77e70f51d176e3f14707fc373f8fc78fe142c794b9f44e1e822bf8f4909b48",
+      "bytes": 1950
+    },
+    {
+      "source": "/home/mj/wm_project/kai_tarined/block-stack-world-model/results/td-mpc/selection.json",
+      "copy": "ref/repository/results/td-mpc/selection.json",
+      "sha256": "a59e3add6bc60946fb63e73c923177c237932a3e48c6b37c5def0ce6caa3cf43",
+      "bytes": 11472
+    }
+  ]
+}

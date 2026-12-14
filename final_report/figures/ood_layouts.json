@@ -1,0 +1,67 @@
+[
+  {
+    "layout": "nominal",
+    "source": "training_ws/gen/runs/kai-release-20261125/recordings/rs-imle/videos/physical-n4-nominal/6200014-physical-n4-nominal-sample0.mp4",
+    "sha256": "970a0828c43975799ce27adb56e71b4496c4a739d7fa64bfecdc4637f517bf81",
+    "frame_index": 0,
+    "crop": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "base_seed": 6200014
+  },
+  {
+    "layout": "jitter",
+    "source": "training_ws/gen/runs/kai-release-20261125/recordings/rs-imle/videos/physical-n4-jitter/6200014-physical-n4-jitter-sample0.mp4",
+    "sha256": "a7754502d968ca2230a0963d9e4c8714cd6979851d698b50ff6e380384707b30",
+    "frame_index": 0,
+    "crop": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "base_seed": 6200014
+  },
+  {
+    "layout": "cluster",
+    "source": "training_ws/gen/runs/kai-release-20261125/recordings/rs-imle/videos/physical-n4-cluster/6200014-physical-n4-cluster-sample0.mp4",
+    "sha256": "25063910c6f453cde7781d7a5db7bfa02fa45f32e6e0b053d7ff376fa7c4a424",
+    "frame_index": 0,
+    "crop": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "base_seed": 6200014
+  },
+  {
+    "layout": "one-sided",
+    "source": "training_ws/gen/runs/kai-release-20261125/recordings/rs-imle/videos/physical-n4-one-sided/6200014-physical-n4-one-sided-sample0.mp4",
+    "sha256": "8f1ddb14dbc61530c4e16a2eaea8a0e49a29b38131fe8da31999fd193ffad427",
+    "frame_index": 0,
+    "crop": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "base_seed": 6200014
+  },
+  {
+    "layout": "free",
+    "source": "training_ws/gen/runs/kai-release-20261125/recordings/rs-imle/videos/physical-n4-free/6200014-physical-n4-free-sample0.mp4",
+    "sha256": "802e1b4a82da952134858aa88e3cd44f880afc7555c40702d1bff5ebf1dae984",
+    "frame_index": 0,
+    "crop": [
+      0,
+      0,
+      128,
+      128
+    ],
+    "base_seed": 6200014
+  }
+]

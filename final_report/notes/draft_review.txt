@@ -1,0 +1,17 @@
+2026-12-09 results update: validated 15 seed reports (300 episodes each), identical scene panels, official means and timing aggregates. Recomputed call-weighted latency; provenance and hashes in ref/official_results.json, reproducible via scripts/aggregate_official.py. Updated Table 1, abstract, interpretation, conclusion, and appendix. ACT-JEPA leads peak count; RS-IMLE leads full success and measured latency. Baseline planner timing remains missing; no ratio claimed. Main text 8 pages; clean compile and visual checks of results and final main page.
+
+LATEST REVISION: main text exactly 8 pages (main-end label), references separate. Introduction/related work shortened; data preparation and SMWM encoder diagnosis expanded using current code and slides. No new evaluation performed. Encoder plot reads exact candidate records; noise settings explicit. Latest full report compiled and visually checked.
+
+WRITING-PASS REVIEW — 2026-12-08
+
+Scope: user-authorized report drafting with three parallel agents for methods, OOD evidence/visuals, and citations. Current report: 13 pages including bibliography and two appendix pages, four figures, six verified references. Official scores intentionally blank. evaluation_final was read only; no processes restarted, run scripts executed, or evaluation outputs modified.
+
+Contribution: implemented visual-policy system and empirical diagnostics. No unsupported claim of algorithmic novelty or universal superiority.
+Writing clarity: FM equations checked against code. Common scripted opening distinguished from calibrated closing. RS-IMLE, SMWM-FM, latent-ranking, and feature-correction mechanisms kept distinct.
+Experimental strength: development selection disclosed. OOD pilot has two base scenes; correction models have one initialization. No new statistical-significance claim. Correction milestones independently matched all 600 episode records.
+Evaluation completeness: official 300 scenes x seeds 0,2,3 in progress at evaluation_final/runs/val300-20261208-215140. Same-GPU baseline timing and complete RS-IMLE ranking ablation remain pending/unreported. Existing Exp A negative evidence accurately scoped.
+Method soundness: first-block student loss, rejection rule, same-noise distillation, FM sign/direction, and normalization checked. Simulator-geometry correction explicitly diagnostic.
+
+Verification: pdflatex + BibTeX + two final pdflatex passes succeeded. No overfull boxes, undefined references/citations, or LaTeX warnings in final log. All pages visually inspected; final bibliography/appendix pages rechecked after layout changes. Real-video montage provenance retained. All six bibliography entries source-extracted and verified, with limitations recorded in citation_audit.txt.
+
+Remaining author tasks: official results and baseline timing; full prior AI-use disclosure; final frozen commit; complete historical command records where absent. See submission_checklist.txt. No claim that these missing items are finished.

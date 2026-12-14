@@ -1,0 +1,74 @@
+
+word/document.xml
+
+Final Project Starter Code and Resources Are Now Available #33
+Hi everyone,
+The starter code and resources for the final project are now available! Thanks for your patience.
+GitHub Repository
+(opens in new tab)
+The repository includes the robotic hand simulator, pretrained models, links to the datasets, and instructions for two tracks:
+Planning: Keep the pretrained world model and policy fixed, and develop a better planner that uses model predictions to choose actions.
+Training: Explore improvements to the world model or policy using the provided training pipeline and datasets. Pretrained checkpoints are available so you can start at the stage you want to investigate.
+Training a new model is not required. You can focus entirely on planning.
+To get started, read the project overview
+(opens in new tab)
+ and try the planning Colab notebook
+(opens in new tab)
+.
+The current code measures the maximum number of boxes in a connected stack within the goal zone during an episode. Final competition rules and evaluation details will be announced separately.Final Project: Grading Rubric and Evaluation Rules #64
+Enxin Song
+Last week
+Hi everyone, here is how the final project will be graded. This post also covers the items the planning README said would be announced separately.
+Evaluation. There is no held-out test set. You run the official evaluate.py yourself and report the numbers. Use the 300 validation scenes with seeds 0, 2 and 3: the Stage 5 commands in the training README, with --scenes 300 --sample-seeds 0 2 3. You may change how evaluate.py builds your agent. Do not change the scenes, seeds, horizon, target count or metric. We will not rerun submissions. We will read the code of the top three teams on each track and of any team whose numbers don't add up. Using a world model is recommended but not required.
+Submission. Submit a PDF report and a link to your code by December 14.
+Rubric (100 points)
+Problem and hypothesis (10)
+Method (20): Precise enough to reimplement. Report any privileged state, scripted controllers or extra data you used.
+Official results (10): All 300 scenes with seeds 0, 2 and 3, next to both baselines (1.27 and 1.41). Include your config and compute ratio.
+Experiment A (10):
+Planning: ablate each change to the planner.
+Training: compare with and without world-model ranking of candidates. If you don't use a world model, rank your candidates with the provided one.
+Experiment B (10):
+Planning: a score vs. compute curve.
+Training: evidence for each stage you changed.
+Analysis (10): Failure cases and what didn't work.
+Writing (10): Clear figures, a code link and the command behind each number. Also an AI-use statement: which AI tools you used, for which parts, and how.
+Performance (20): See below.
+A Planning team that changes the frozen world model, policy or goals.npz is graded as a Training team.
+Performance. Points = 10 + 10 × Δ / F, clipped to 0–20 and rounded. Δ is your Mean boxes minus 1.41. F is 0.3 for Planning and 1.0 for Training. A config counts only if its mean agent_s per episode is at most 3× the baseline planner's on the same GPU. You can find agent_s in the JSON that evaluate.py writes. On each track, the top three teams by Mean boxes within this limit get a bonus of +10, +6 and +3. To be eligible for the bonus, include the JSON files that evaluate.py wrote for your reported runs with your code.
+Integrity. We trust your numbers. A disclosed issue costs only the points it affects. A hidden one costs all credit for the results that depend on it. Test-time shortcuts earn no Performance or bonus points, even if disclosed. Examples are a simulator inside the agent, reading simulator state, rebuilding the scene from the episode seed, and hard-coding by scene.
+Late reports. Reports are accepted up to 2 days late, with 10 points off per day.
+Please post questions as follow-ups in this thread.
+Comment
+Sort by Newest
+Daniel Mika1w
+last week, Nov 30, 2026, 11:09 PM
+Out of curiosity. Hardcoding by validation scene obv would be cheating the task. But can we generate deterministic code-as-policy agent using the training scenes and then run it on validation scenes (without any scene specific modification at inference time). Would that be fully legal in this setting? To me it makes sense, but want to make sure
+Reply
+Enxin Song1w
+last week, Nov 30, 2026, 11:14 PM
+Yes, that's allowed, as long as your agent uses only the two camera frames at test time (no simulator state, no episode seed) and nothing in it depends on specific scenes. Since it replaces the provided policy, it is graded as a Training-track project. For experiment A, you can rank several variants of your controller with the provided world model. Please describe how you built it in the report, and list any AI tools you used in the AI-use statement. Also see the new update post: Performance is now measured on held-out scenes, so a method that generalizes beyond the scenes you developed on is exactly what we want.
+1
+Reply
+Janhavi Chaurasia1w
+last week, Nov 29, 2026, 9:51 AM
+Hi, just wanted to confirm one detail about the final project performance rubric. Is Mean boxes calculated using mean_max_placed from the official evaluate.py, as defined in the assignment benchmark README, rather than the mean final_count across episodes?
+Reply
+Enxin Song1w
+last week, Nov 30, 2026, 11:03 AM
+Hi Janhavi, yes. Mean boxes is mean_max_placed from the official evaluate.py, as the README defines it. It takes the peak number of boxes stacked in the goal zone in each episode and averages that over episodes. final_count is the stack size at the last step, which drops whenever a stack falls, and it is not used for grading. evaluate.py writes one report per policy seed, so please report the average of mean_max_placed over seeds 0, 2 and 3.
+Reply
+Final Project Update: Held-Out Evaluation #69
+Enxin Song
+Hi everyone, one change to the grading rules posted earlier: Performance points and the top-three bonus will be computed on held-out scenes, not on the 300 validation scenes.
+Validation scenes: Keep using the 300 validation scenes for development, and include those results in your report under Official results.
+Code freeze: Submit your final code (a commit hash or the notebook file) with your report by December 14, even if your report is late. We grade only that version.
+Held-out run: On December 15 we will post the evaluate.py command for 100 held-out scenes, along with their goals.npz and the baseline planner's score on them. Run your frozen code on these scenes with seeds 0, 2 and 3, and submit the JSON files by December 17.
+Performance: Δ is your held-out Mean boxes minus the baseline planner's held-out score. The rest of the formula, the compute cap and the +10/+6/+3 bonus stay the same. We will rerun the top three teams on each track on the held-out scenes.
+The held-out scenes are not the test split in the code.
+Comment
+
+External links:
+https://edstem.org/us/courses/104588/discussion/8454696
+https://edstem.org/us/courses/104588/discussion/8560833
+https://edstem.org/us/courses/104588/discussion/8569421

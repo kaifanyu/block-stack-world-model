@@ -1,0 +1,10 @@
+EXPERIMENT B REVISION — 2026-12-09
+
+Synced from /home/mj/wm_project/final_report after the author requested the stage-evidence revision.
+Updated sections/results.tex, sections/appendix.tex, and report_draft.pdf.
+
+Stage evidence: history 78 -> 63; adapter 78 -> 51; fine-tuning 78 -> 118 at noise 1 and 83 -> 145 versus adapter at noise 0; teacher sampler 161 -> 168; combined student training 168 -> 176; student noise 148 -> 176; TD-MPC rollout training 130 -> 150; ACT-JEPA rollout training 157 -> 149. All counts are successes out of 200 development episodes.
+Sources: ref/repository/results/candidates.json and the existing per-method records.
+Sampler comparison changes step count and time grid together. Student comparison supports the combined RS-IMLE + distillation stage; individual loss contributions remain unisolated. The modified demonstration data lack a matched old-data/new-data policy comparison.
+
+No new experiments, scores, or model-selection decision were introduced. Experiment A is unchanged. Repository-specific Makefile, SKILL.md, ignore rules, and REPORT_WORKSPACE support are preserved. Historical review notes remain archived context.

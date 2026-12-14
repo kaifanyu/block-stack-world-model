@@ -1,0 +1,19 @@
+{
+  "schema": "generalization-scenes-v1",
+  "counts": [2, 3, 4],
+  "tracks": ["physical", "partial"],
+  "source_bounds": [[-0.39, -0.07], [-0.26, 0.26]],
+  "table_bounds": [[-0.4, 0.4], [-0.3, 0.3]],
+  "table_margin": 0.005,
+  "minimum_clearance": 0.01,
+  "max_attempts": 10000,
+  "layouts": {
+    "nominal": {},
+    "jitter": {"half_width": 0.04},
+    "cluster": {"clearance": 0.02, "radius": 0.14},
+    "one-sided": {},
+    "free": {}
+  },
+  "settling": "released reset: 150 physics steps; no additional policy controls",
+  "validity_note": "Geometric source envelope only; runtime wrist/grasp bounds and reset stability checked separately. Scripted success is not an admission criterion."
+}

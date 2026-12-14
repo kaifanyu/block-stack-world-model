@@ -1,0 +1,222 @@
+
+ppt/slides/slide1.xml
+
+CIS 6280  ·  FINAL PROJECT
+Block Stack World Model
+Kaifan Yu, Yifei Tang, Yifan Hu, Mingjian Li
+
+ppt/slides/slide2.xml
+
+THE TASK
+The task: stack four boxes from pixels
+Front and side cameras. The policy sees each view at 128 × 128 px.
+25 numbers per control
+22 finger joints plus 3 wrist stages
+Decides every 0.5 s
+Each decision is a block of 5 controls, then it looks again
+Sees only two cameras
+Visual policies get no simulator state at test time
+Success: a 4-box tower
+Held hands-free for 10 controls, within about 3 minutes
+All success rates in this deck: 200 development episodes (100 validation scenes × 2 seeds).
+‹#›
+
+ppt/slides/slide3.xml
+
+1
+STEP 1  ·  THE DATA
+The provided data: big, but noisy
+20K
+trajectories rolled out by the provided BC teacher policy
+15,990
+train
+1,991
+validation
+2,019
+test
+Collected by a BC teacher
+A learned BC policy with full simulator-state access drove every episode; alone it succeeds only 39%.
+Noisy action labels
+Gaussian noise (σ 0.005 to 0.2) was added in 90% of episodes; the noisy executed actions became the labels.
+Mostly failed episodes
+Only 23.2% of rollouts built the full tower; the rest stopped at a partial stack or never got stable.
+Starting point: the provided camera-only flow-matching policy built a full tower 0.5% of the time.
+‹#›
+
+ppt/slides/slide4.xml
+
+2
+STEP 2  ·  PRIVILEGED POLICY
+Privileged policy: see the simulator state
+Filtered the 20K episodes down to 18K and attached privileged simulator information to every step.
+The policy reads a 190-D state: joint positions, velocities and targets, hand-to-goal offset, tower height, time left, and every box's pose and physics.
+190-D state
++ past action blocks
+Flow-matching
+transformer
+Next action block
+(5 × 25)
+10 flow-matching integration steps per decision.
+‹#›
+
+ppt/slides/slide5.xml
+
+3
+STEP 3  ·  VISUAL POLICY
+Visual policy: frozen SMWM encoder
+Camera images
+2 views × last 3 or 8 frames
+SMWM encoder
+(frozen, 192-D latent)
+Flow-matching
+action transformer
+Next action block
+(5 × 25)
+Last 8 executed
+action blocks
+39%
+3 frames + 8 past blocks (78 / 200)
+31.5%
+8 frames + 8 past blocks (63 / 200)
+Adding history follows the privileged policy's lesson, but more frames did not help (39% → 31.5%).
+No simulator state at test time. 10 flow steps, sampling noise 1 (the flow sampler's starting-noise scale). Orange = trained, slate = frozen.
+‹#›
+
+ppt/slides/slide6.xml
+
+4
+STEP 4  ·  CUSTOM CNN
+Swap the encoder: a CNN trained from scratch
+Same inputs for both: two camera views × last 3 frames, plus the last 8 executed action blocks.
+Frozen SMWM encoder
+Custom CNN
+(trained from scratch)
+39%
+80.5%
+78 / 200 · sampling noise 1
+161 / 200 · sampling noise 0
+84% with a 3-step sampler
+History is learnable
+With the right encoder, the same 3 frames + 8 past blocks reach 80.5%.
+Encoder is the main issue
+History inputs were fine; the frozen SMWM features seem to be the limit.
+Settings differ: the CNN policy's best run used sampling noise 0; the frozen-SMWM runs used noise 1.
+‹#›
+
+ppt/slides/slide7.xml
+
+5
+STEP 5  ·  FIX THE SMWM ENCODER
+SMWM encoder: fine-tune vs adapter
+If the encoder is the problem, can SMWM's encoder be fixed instead of replaced? Orange = trained, slate = frozen.
+Fine-tune
+SMWM encoder
+(trainable)
+FM policy
+Start from SMWM's pretrained encoder and keep training it with the policy, at one tenth of the policy's learning rate (3e-5 vs 3e-4).
+72.5%
+noise 0 · 145 / 200
+59%
+noise 1 · 118 / 200
+Adapter
+SMWM encoder
+(frozen)
+Adapter
+FM policy
+Freeze the encoder. Train only a small MLP (192 → 512 → 192) that reshapes its latent before the policy.
+41.5%
+noise 0 · 83 / 200
+25.5%
+noise 1 · 51 / 200
+At noise 1: frozen 39%, adapter 25.5%, fine-tune 59%. Only fine-tuning beat frozen; neither reached the CNN.
+‹#›
+
+ppt/slides/slide8.xml
+
+6
+STEP 6  ·  BETTER DATA
+Better data: same grip, re-recorded 5K
+Why an earlier privileged policy failed
+101 of 200 episodes failed. Share of those failures:
+52%
+Tower fell while placing or releasing
+53 episodes
+34%
+Box lifted, but never placed on the tower
+34 episodes
+10%
+Grasp attempted, but box never lifted
+10 episodes
+4%
+Other / unclassified
+4 episodes
+These pointed back at the demonstrations: the original scripted controller misbehaved on the 3rd and 4th grabs.
+The fix: a re-tuned scripted controller
+One grip for every box: fingers open as if each box were 55 mm
+Visible pick order: by height, then table position (not hidden mass)
+No execution noise added to the recorded actions
+4,896
+success trajectories
+104
+failed trajectories
++100
+validation trajectories
+Every final policy in this deck was trained on this set.
+‹#›
+
+ppt/slides/slide9.xml
+
+7
+STEP 7  ·  THREE VARIANTS
+Three variants: ACT-JEPA, TD-MPC, RS-IMLE
+ACT-JEPA
+HOW IT WORKS
+Action head trained alongside a latent predictor that forecasts frozen SMWM features 1 to 16 blocks ahead, plus the tower count. The forecasts are extra training signal; at run time only the action head runs (10 flow steps).
+HOW IT WAS BUILT
+From scratch: 100K updates on the 5K demonstrations.
+78.5%  ·  166 ms
+TD-MPC
+HOW IT WORKS
+Learns latent dynamics, a tower-count reward and Q-values (5 heads, IQL). It can plan by scoring candidate action chunks, but its plain policy prior scored best.
+HOW IT WAS BUILT
+100K updates on demos, then 50K more adding 1,500 rollouts of the CNN policy.
+75%  ·  158 ms
+RS-IMLE
+HOW IT WORKS
+A one-pass generator. Per state it draws 20 noise samples, drops near-duplicates, and pulls the closest to the expert action, while also matching the 10-step teacher. Run time: one network pass.
+HOW IT WAS BUILT
+Warm-started from the custom CNN policy: 60K updates.
+88%  ·  15 ms
+‹#›
+
+ppt/slides/slide10.xml
+
+RESULTS
+RS-IMLE wins on success and speed
+‹#›
+
+ppt/slides/slide11.xml
+
+SIDE BY SIDE
+RS-IMLE vs ACT-JEPA, side by side
+Real robot time at 7.5× speed. The hand holds still while each policy thinks. Measured on an RTX 4060.
+24 ms
+RS-IMLE, per decision
+192 ms
+ACT-JEPA, per decision
+2:32 vs 3:23
+robot time to finish the tower
+7 s vs 56 s
+of that spent thinking
+‹#›
+
+ppt/slides/slide12.xml
+
+BLOCK STACK WORLD MODEL
+Thank you
+Questions?
+20K noisy demos → privileged policy → frozen SMWM → custom CNN →
+SMWM fine-tune → better data → RS-IMLE: 88% at 15 ms
+
+External links:
+http://drive.google.com/file/d/1i2lUzpEOXlE6X4iS-nLkKdjoozFalWcN/view

@@ -1,0 +1,475 @@
+{
+  "created": "2026-11-17T20:15:45.616370+00:00",
+  "source": "/home/mj/wm_project/training_ws/gen/runs/all-methods-two-per-condition-20261117",
+  "date": "2026-11-17",
+  "base_scenes": [
+    6200003,
+    6200005
+  ],
+  "definition": "Full supported tower within 1795 controls; release hold rule.",
+  "note": "Two development base scenes reused across all conditions. Descriptive pilot only.",
+  "adapter_note": "Privilege FM uses original-slot zero padding for N=2/3; these are adapter diagnostics.",
+  "conditions": [
+    "physical-n2-nominal",
+    "physical-n2-jitter",
+    "physical-n2-cluster",
+    "physical-n2-one-sided",
+    "physical-n2-free",
+    "physical-n3-nominal",
+    "physical-n3-jitter",
+    "physical-n3-cluster",
+    "physical-n3-one-sided",
+    "physical-n3-free",
+    "physical-n4-nominal",
+    "physical-n4-jitter",
+    "physical-n4-cluster",
+    "physical-n4-one-sided",
+    "physical-n4-free"
+  ],
+  "methods": [
+    {
+      "id": "rs-imle",
+      "label": "RS-IMLE",
+      "baseline": {
+        "successes": 2,
+        "episodes": 2
+      },
+      "ood": {
+        "successes": 0,
+        "episodes": 28
+      },
+      "cells": {
+        "physical-n2-nominal": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-nominal": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-nominal": {
+          "successes": 2,
+          "episodes": 2
+        },
+        "physical-n4-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-free": {
+          "successes": 0,
+          "episodes": 2
+        }
+      }
+    },
+    {
+      "id": "rgb-fm",
+      "label": "RGB FM",
+      "baseline": {
+        "successes": 2,
+        "episodes": 2
+      },
+      "ood": {
+        "successes": 0,
+        "episodes": 28
+      },
+      "cells": {
+        "physical-n2-nominal": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-nominal": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-nominal": {
+          "successes": 2,
+          "episodes": 2
+        },
+        "physical-n4-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-free": {
+          "successes": 0,
+          "episodes": 2
+        }
+      }
+    },
+    {
+      "id": "smwm-fm",
+      "label": "SMWM FM",
+      "baseline": {
+        "successes": 2,
+        "episodes": 2
+      },
+      "ood": {
+        "successes": 0,
+        "episodes": 28
+      },
+      "cells": {
+        "physical-n2-nominal": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-nominal": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-nominal": {
+          "successes": 2,
+          "episodes": 2
+        },
+        "physical-n4-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-free": {
+          "successes": 0,
+          "episodes": 2
+        }
+      }
+    },
+    {
+      "id": "act-jepa",
+      "label": "ACT-JEPA",
+      "baseline": {
+        "successes": 2,
+        "episodes": 2
+      },
+      "ood": {
+        "successes": 0,
+        "episodes": 28
+      },
+      "cells": {
+        "physical-n2-nominal": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-nominal": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-nominal": {
+          "successes": 2,
+          "episodes": 2
+        },
+        "physical-n4-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-free": {
+          "successes": 0,
+          "episodes": 2
+        }
+      }
+    },
+    {
+      "id": "td-mpc",
+      "label": "TD-MPC",
+      "baseline": {
+        "successes": 1,
+        "episodes": 2
+      },
+      "ood": {
+        "successes": 0,
+        "episodes": 28
+      },
+      "cells": {
+        "physical-n2-nominal": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-nominal": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-nominal": {
+          "successes": 1,
+          "episodes": 2
+        },
+        "physical-n4-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-free": {
+          "successes": 0,
+          "episodes": 2
+        }
+      }
+    },
+    {
+      "id": "privilege-fm-adapter-original",
+      "label": "Privilege FM*",
+      "baseline": {
+        "successes": 2,
+        "episodes": 2
+      },
+      "ood": {
+        "successes": 0,
+        "episodes": 28
+      },
+      "cells": {
+        "physical-n2-nominal": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n2-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-nominal": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n3-free": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-nominal": {
+          "successes": 2,
+          "episodes": 2
+        },
+        "physical-n4-jitter": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-cluster": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-one-sided": {
+          "successes": 0,
+          "episodes": 2
+        },
+        "physical-n4-free": {
+          "successes": 0,
+          "episodes": 2
+        }
+      }
+    }
+  ]
+}

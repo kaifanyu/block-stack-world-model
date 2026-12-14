@@ -1,0 +1,9 @@
+RGBv3 U-Net on NVIDIA GeForce RTX 5090
+RGBv3 U-Net on NVIDIA GeForce RTX 5090
+RGBv3 U-Net on NVIDIA GeForce RTX 5090
+RGBv3 U-Net on NVIDIA GeForce RTX 5090
+RGBv3 U-Net on NVIDIA GeForce RTX 5090
+RGBv3 U-Net on NVIDIA GeForce RTX 5090
+{"policy": "agent_policy/segment.pt", "config": {"device": "cuda"}, "sample_seed": 0, "episodes": 300, "success": 0.9966666666666667, "reached": {"placed>=1": 1.0, "placed>=2": 1.0, "placed>=3": 0.9966666666666667, "placed>=4": 0.9966666666666667}, "max_placed_hist": {"2": 1, "4": 299}, "grasped": 1.0, "lifted": 1.0, "mean_steps_success": 1389.876254180602, "ground_fall_episodes": 0.0, "mean_max_placed": 3.993333333333333, "wall_s": 248.1}
+{"policy": "agent_policy/segment.pt", "config": {"device": "cuda"}, "sample_seed": 2, "episodes": 300, "success": 0.9966666666666667, "reached": {"placed>=1": 1.0, "placed>=2": 1.0, "placed>=3": 0.9966666666666667, "placed>=4": 0.9966666666666667}, "max_placed_hist": {"2": 1, "4": 299}, "grasped": 1.0, "lifted": 1.0, "mean_steps_success": 1389.876254180602, "ground_fall_episodes": 0.0, "mean_max_placed": 3.993333333333333, "wall_s": 247.6}
+{"policy": "agent_policy/segment.pt", "config": {"device": "cuda"}, "sample_seed": 3, "episodes": 300, "success": 0.9966666666666667, "reached": {"placed>=1": 1.0, "placed>=2": 1.0, "placed>=3": 0.9966666666666667, "placed>=4": 0.9966666666666667}, "max_placed_hist": {"2": 1, "4": 299}, "grasped": 1.0, "lifted": 1.0, "mean_steps_success": 1389.876254180602, "ground_fall_episodes": 0.0, "mean_max_placed": 3.993333333333333, "wall_s": 247.3}

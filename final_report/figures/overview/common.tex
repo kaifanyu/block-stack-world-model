@@ -1,0 +1,62 @@
+% Shared style for the method-overview candidates. Width 16.5 cm = \linewidth of the report.
+\usepackage[T1]{fontenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\graphicspath{{../assets/}}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric,backgrounds,fit}
+\definecolor{ink}{HTML}{1F2933}
+\definecolor{sub}{HTML}{5B6773}
+\definecolor{hair}{HTML}{C9D1D9}
+\definecolor{panel}{HTML}{F6F7F9}
+\definecolor{vis}{HTML}{3D6FA5}      \definecolor{visf}{HTML}{E4ECF6}
+\definecolor{tea}{HTML}{22897C}      \definecolor{teaf}{HTML}{DDF0EC}
+\definecolor{stu}{HTML}{D9603B}      \definecolor{stuf}{HTML}{FBE6DE}
+\definecolor{act}{HTML}{E9973F}      \definecolor{actf}{HTML}{FBEBD6}
+\definecolor{noi}{HTML}{8D99A6}
+\definecolor{priv}{HTML}{7A5AA6}     \definecolor{privf}{HTML}{EEE8F6}
+\newcommand{\fs}[1]{\fontsize{#1}{\dimexpr#1pt*6/5\relax}\selectfont}
+\tikzset{
+  >={Stealth[length=4.2pt,width=3.6pt]},
+  flow/.style={->,line width=.7pt,draw=sub,shorten >=1pt,shorten <=1pt},
+  soft/.style={->,line width=.6pt,draw=sub,dash pattern=on 2.2pt off 1.6pt},
+  lab/.style={font=\fs{6.6},text=sub,inner sep=1pt,align=center},
+  name tag/.style={font=\fs{7.2}\bfseries,text=ink,inner sep=1pt,align=center},
+  ttl/.style={font=\fs{8}\bfseries,text=ink,anchor=west,inner sep=0pt},
+  chip/.style={font=\fs{6.4},text=ink,fill=white,draw=hair,line width=.4pt,rounded corners=2.2pt,inner xsep=3.2pt,inner ysep=2pt},
+  block/.style={draw=#1,line width=.6pt,rounded corners=2.4pt,font=\fs{7}\bfseries,text=ink,align=center,inner sep=3pt},
+  enc/.style={trapezium,trapezium angle=72,shape border rotate=270,draw=vis,fill=visf,line width=.6pt,
+              minimum height=.62cm,minimum width=1.05cm,inner sep=1.5pt,font=\fs{6.8}\bfseries,text=ink,rounded corners=1pt,align=center},
+}
+% \shot{x}{y}{w}{file}: square frame with rounded corners at lower-left (x,y)
+\newcommand{\shot}[4]{%
+  \begin{scope}\clip[rounded corners=2pt] (#1,#2) rectangle ++(#3,#3);
+    \node[anchor=south west,inner sep=0pt] at (#1,#2) {\includegraphics[width=#3cm]{#4}};\end{scope}
+  \draw[rounded corners=2pt,line width=.45pt,draw=ink!55] (#1,#2) rectangle ++(#3,#3);}
+% \tile{x}{y}{w}{front}{side}: the policy's two-view input, two squares side by side
+\newcommand{\tile}[5]{%
+  \begin{scope}\clip[rounded corners=2pt] (#1,#2) rectangle ++(2*#3,#3);
+    \node[anchor=south west,inner sep=0pt] at (#1,#2) {\includegraphics[width=#3cm]{#4}};
+    \node[anchor=south west,inner sep=0pt] at (#1+#3,#2) {\includegraphics[width=#3cm]{#5}};\end{scope}
+  \draw[rounded corners=2pt,line width=.45pt,draw=ink!55] (#1,#2) rectangle ++(2*#3,#3);
+  \draw[line width=.35pt,draw=white] (#1+#3,#2) -- ++(0,#3);}
+% \chunk{x}{y}{n}{size}{color}: n action tokens in a row
+\newcommand{\chunk}[5]{\foreach \i in {1,...,#3}{\fill[rounded corners=.7pt,#5] (#1+\i*#4*1.28-#4*1.28,#2) rectangle ++(#4,#4);}}
+% \noise{x}{y}: a small cloud of noise samples centred at (x,y)
+\newcommand{\noise}[2]{\foreach \dx/\dy in {0/0,.13/.09,-.12/.07,.05/-.13,-.08/-.10,.17/-.04,-.17/-.02,.02/.16,.10/.19,-.06/.20,.19/.12,-.15/.15}{\fill[noi] (#1+\dx,#2+\dy) circle (.028);}}
+% \stack{x}{y}{w}{front}{side}: two-view input with two cards behind it (three observation times)
+\newcommand{\stack}[5]{%
+  \foreach \o in {.16,.08}{\filldraw[rounded corners=2pt,line width=.4pt,draw=ink!45,fill=ink!18] (#1+\o,#2+\o) rectangle ++(2*#3,#3);}
+  \tile{#1}{#2}{#3}{#4}{#5}}
+% \chev{x}{y}: small chevron between panels
+\newcommand{\chev}[2]{\fill[hair!60!sub] (#1-.07,#2+.13) -- (#1+.07,#2) -- (#1-.07,#2-.13) -- cycle;}
+% \imle{x}{y}: RS-IMLE picture, candidates around a target with rejection radius
+\newcommand{\imle}[2]{%
+  \draw[line width=.4pt,draw=sub,dash pattern=on 1.4pt off 1.2pt] (#1,#2) circle (.26);
+  \foreach \dx/\dy in {.62/.30,-.55/.42,.20/-.60,-.70/-.25,.78/-.22,-.18/.66,.10/.12,-.12/-.08}{\fill[noi] (#1+\dx,#2+\dy) circle (.036);}
+  \draw[line width=.6pt,draw=stu] (#1,#2) -- (#1+.42,#2+.26);
+  \fill[stu] (#1+.42,#2+.26) circle (.05);
+  \node[star,star points=5,star point ratio=2.2,fill=ink,inner sep=1.05pt] at (#1,#2) {};}
+% \cap{x}{y}{text}: caption inside the lower-left corner of a frame whose lower-left is (x,y)
+\newcommand{\incap}[3]{\node[anchor=south west,font=\fs{6.2}\bfseries,text=white,inner sep=2.2pt] at (#1,#2) {#3};}
