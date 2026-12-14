@@ -1,10 +1,10 @@
 # Final report
 
-Start with [report_draft.pdf](report_draft.pdf), the current review copy of
+Start with [report_draft.pdf](report_draft.pdf), the current PDF of
 *Learning Efficient Visual Policies for Four-Box Stacking* (Group 22).
 Edit [main.tex](main.tex) and [sections/](sections/). Read [SKILL.md](SKILL.md)
 for the writing workflow and [submission checklist](notes/submission_checklist.txt)
-for unresolved submission items. The folder name does not imply submission approval.
+for submission deadlines and remaining evaluation tasks.
 
 ## Current revision
 
@@ -21,8 +21,10 @@ scores are separate from these timing estimates. The older laptop timing
 records in ref/compute_ratio/ are retained for provenance. Experiment A's
 ranking runs use the laptop and are reported separately in Table 2.
 
-Section 8 follows the conclusion and includes the code link,
-reproduction commands, AI-use statement and placeholders for the team decision.
+Section 8 identifies the **RUA Code Policy (RGBv3, CUDA)** as Group 22’s Training-track submission.
+The [frozen code](https://github.com/kaifanyu/block-stack-world-model/tree/9cbcce764efffeecabae9973bc58494a8e1b012b)
+uses `agent_policy/segment.pt` and `final_report/scripts/evaluate_rgbv3_cuda.py`.
+The PDF records the code hash separately from subsequent report-only edits.
 
 Experiment A covers three ranking comparisons. For RS-IMLE, Table 2 and
 Appendix D report 3.824 mean boxes without ranking, 3.713 with random selection,
@@ -129,5 +131,4 @@ Build caches, old rendered review pages, and the duplicate requirements document
 omitted. Paper text, bibliography, evidence, and supplied figure assets were preserved.
 The Makefile and three regeneration helpers were adapted for portable paths.
 
-Before submission, replace both placeholders in sections/reproduction.tex.
 See the checklist for the remaining submission items and historical command gaps.
