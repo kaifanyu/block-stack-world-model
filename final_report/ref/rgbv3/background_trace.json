@@ -1,0 +1,5194 @@
+[
+  {
+    "id": "free-6200730",
+    "scene_seed": 6200730,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-258.9,-200.7) mm, fit 0.88",
+          "55.0x85.0 at (-345.2,-211.5) mm, fit 0.90",
+          "50.0x55.0 at (-267.7,32.1) mm, fit 0.92",
+          "60.0x55.0 at (-338.4,196.0) mm, fit 0.93"
+        ],
+        "default": "3",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-338.4,196.0) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          164.2,
+          5.0
+        ],
+        "fit": 0.912349038552987
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-345.4,-211.6) mm, fit 0.90",
+          "55.0x85.0 at (-258.8,-200.4) mm, fit 0.89",
+          "50.0x55.0 at (-267.7,32.3) mm, fit 0.92"
+        ],
+        "default": "2",
+        "top_mm": 55,
+        "goal_mm": [
+          163.2,
+          3.8
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-267.7,32.3) mm, fit 0.92",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          168.8,
+          12.4
+        ],
+        "fit": 0.9344612254817892
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-345.4,-211.5) mm, fit 0.90",
+          "55.0x85.0 at (-258.6,-200.2) mm, fit 0.89"
+        ],
+        "default": "0",
+        "top_mm": 110,
+        "goal_mm": [
+          166.6,
+          9.3
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-345.4,-211.5) mm, fit 0.90",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          174.4,
+          8.8
+        ],
+        "fit": 0.9051217023756752
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-239.9,-199.5) mm, fit 0.95"
+        ],
+        "default": "0",
+        "top_mm": 195,
+        "goal_mm": [
+          170.8,
+          6.6
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-239.9,-199.5) mm, fit 0.95",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200730",
+    "scene_seed": 6200730,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-345.3,-211.7) mm, fit 0.89",
+          "52.6x85.0 at (-259.3,-200.1) mm, fit 0.76",
+          "50.0x63.5 at (-267.5,32.4) mm, fit 0.89",
+          "60.0x55.0 at (-338.2,194.6) mm, fit 0.92"
+        ],
+        "default": "3",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-338.2,194.6) mm, fit 0.92",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          171.4,
+          13.6
+        ],
+        "fit": -0.5985495296712225
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6200747",
+    "scene_seed": 6200747,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-326.0,-213.2) mm, fit 0.94",
+          "50.0x85.0 at (-242.0,-101.7) mm, fit 0.93",
+          "60.0x55.0 at (-244.8,86.5) mm, fit 0.93",
+          "55.0x55.0 at (-110.5,-126.4) mm, fit 0.93"
+        ],
+        "default": "2",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-244.8,86.5) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          168.4,
+          3.7
+        ],
+        "fit": 0.9075176265937992
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x55.0 at (-110.6,-126.4) mm, fit 0.93",
+          "55.0x85.0 at (-326.0,-212.9) mm, fit 0.94",
+          "50.0x85.0 at (-242.1,-101.9) mm, fit 0.93"
+        ],
+        "default": "1",
+        "top_mm": 55,
+        "goal_mm": [
+          166.3,
+          2.8
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-326.0,-212.9) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          164.8,
+          2.9
+        ],
+        "fit": 0.9456779084729275
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-241.9,-101.9) mm, fit 0.95",
+          "55.0x55.0 at (-110.7,-126.5) mm, fit 0.93"
+        ],
+        "default": "0",
+        "top_mm": 140,
+        "goal_mm": [
+          163.6,
+          2.2
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x85.0 at (-241.9,-101.9) mm, fit 0.95",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          173.8,
+          8.6
+        ],
+        "fit": 0.9485199963300077
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x55.0 at (-110.5,-126.2) mm, fit 0.93"
+        ],
+        "default": "0",
+        "top_mm": 225,
+        "goal_mm": [
+          170.3,
+          6.4
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x55.0 at (-110.5,-126.2) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200747",
+    "scene_seed": 6200747,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-242.2,-101.3) mm, fit 0.93",
+          "55.0x85.0 at (-326.1,-213.7) mm, fit 0.94",
+          "50.0x55.0 at (-108.8,-126.1) mm, fit 0.80",
+          "60.0x76.1 at (-245.6,87.4) mm, fit 0.81"
+        ],
+        "default": "3",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x76.1 at (-245.6,87.4) mm, fit 0.81",
+        "visible": false,
+        "default": "recover"
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-242.2,-101.1) mm, fit 0.92",
+          "55.0x85.0 at (-326.1,-213.0) mm, fit 0.94",
+          "50.0x50.4 at (-108.2,-125.9) mm, fit 0.75",
+          "64.0x80.8 at (-287.7,84.8) mm, fit 0.75"
+        ],
+        "default": "3",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "64.0x80.8 at (-287.7,84.8) mm, fit 0.75",
+        "visible": false,
+        "default": "recover"
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-242.4,-101.4) mm, fit 0.91",
+          "55.0x85.0 at (-326.1,-212.9) mm, fit 0.94",
+          "50.0x51.9 at (-108.7,-126.2) mm, fit 0.85",
+          "64.0x65.9 at (-330.0,81.3) mm, fit 0.75"
+        ],
+        "default": "3",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "64.0x65.9 at (-330.0,81.3) mm, fit 0.75",
+        "visible": false,
+        "default": "recover"
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-242.3,-101.6) mm, fit 0.91",
+          "55.0x85.0 at (-326.1,-212.9) mm, fit 0.94",
+          "50.0x52.1 at (-108.8,-126.2) mm, fit 0.86",
+          "60.0x62.3 at (-352.5,81.3) mm, fit 0.81",
+          "50.0x65.2 at (-247.7,129.5) mm, fit 0.49"
+        ],
+        "default": "1",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-326.1,-212.9) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          156.4,
+          -2.0
+        ],
+        "fit": -0.5600075794975583
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6200770",
+    "scene_seed": 6200770,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-210.8,-107.2) mm, fit 0.93",
+          "50.0x85.0 at (-357.8,-75.2) mm, fit 0.94",
+          "60.0x85.0 at (-325.9,117.1) mm, fit 0.94",
+          "55.0x55.0 at (-185.9,236.8) mm, fit 0.92"
+        ],
+        "default": "2",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-325.9,117.1) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          175.2,
+          12.9
+        ],
+        "fit": 0.9501231998793569
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-210.6,-107.0) mm, fit 0.93",
+          "50.0x85.0 at (-357.9,-75.8) mm, fit 0.95",
+          "55.0x55.0 at (-185.8,236.7) mm, fit 0.92"
+        ],
+        "default": "2",
+        "top_mm": 85,
+        "goal_mm": [
+          171.4,
+          9.7
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x55.0 at (-185.8,236.7) mm, fit 0.92",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          178.5,
+          13.9
+        ],
+        "fit": 0.9046827014731099
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-210.8,-107.0) mm, fit 0.93",
+          "50.0x85.0 at (-358.0,-75.4) mm, fit 0.94"
+        ],
+        "default": "1",
+        "top_mm": 140,
+        "goal_mm": [
+          173.8,
+          10.5
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x85.0 at (-358.0,-75.4) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          178.8,
+          15.0
+        ],
+        "fit": 0.911491562177305
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-210.6,-106.9) mm, fit 0.93"
+        ],
+        "default": "0",
+        "top_mm": 225,
+        "goal_mm": [
+          174.1,
+          11.2
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-210.6,-106.9) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200770",
+    "scene_seed": 6200770,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x85.0 at (-325.9,117.2) mm, fit 0.93",
+          "50.0x85.0 at (-357.5,-76.2) mm, fit 0.94",
+          "50.0x55.0 at (-210.3,-107.0) mm, fit 0.92",
+          "55.0x55.0 at (-185.9,236.2) mm, fit 0.89"
+        ],
+        "default": "0",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-325.9,117.2) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          162.2,
+          1.2
+        ],
+        "fit": -0.8229823315536232
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6200774",
+    "scene_seed": 6200774,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x55.0 at (-139.6,-50.5) mm, fit 0.94",
+          "55.0x85.0 at (-342.7,-235.0) mm, fit 0.95",
+          "60.0x85.0 at (-327.4,32.3) mm, fit 0.95",
+          "50.0x55.0 at (-299.5,247.4) mm, fit 0.91"
+        ],
+        "default": "2",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-327.4,32.3) mm, fit 0.95",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          168.3,
+          2.9
+        ],
+        "fit": 0.9337350411887466
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-342.9,-235.2) mm, fit 0.95",
+          "60.0x55.0 at (-139.5,-50.4) mm, fit 0.94",
+          "50.0x55.0 at (-299.5,247.4) mm, fit 0.91"
+        ],
+        "default": "1",
+        "top_mm": 85,
+        "goal_mm": [
+          166.2,
+          2.2
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-139.5,-50.4) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          177.1,
+          9.3
+        ],
+        "fit": 0.9377738997706786
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-342.9,-235.2) mm, fit 0.95",
+          "50.0x55.0 at (-299.5,247.3) mm, fit 0.91"
+        ],
+        "default": "1",
+        "top_mm": 140,
+        "goal_mm": [
+          172.8,
+          6.9
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-299.5,247.3) mm, fit 0.91",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          179.6,
+          12.3
+        ],
+        "fit": 0.9437807711005776
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-342.9,-235.2) mm, fit 0.95"
+        ],
+        "default": "0",
+        "top_mm": 195,
+        "goal_mm": [
+          174.7,
+          9.3
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-342.9,-235.2) mm, fit 0.95",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200774",
+    "scene_seed": 6200774,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "58.6x55.0 at (-139.6,-50.3) mm, fit 0.93",
+          "55.0x85.0 at (-342.5,-234.8) mm, fit 0.95",
+          "50.0x55.0 at (-299.0,247.2) mm, fit 0.87",
+          "60.0x85.0 at (-326.9,32.7) mm, fit 0.94"
+        ],
+        "default": "3",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-326.9,32.7) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          168.1,
+          3.7
+        ],
+        "fit": 0.008469376654626421
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6200799",
+    "scene_seed": 6200799,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x55.0 at (-121.3,91.0) mm, fit 0.88",
+          "60.0x85.0 at (-221.4,-23.6) mm, fit 0.91",
+          "50.0x55.0 at (-330.6,-59.2) mm, fit 0.93",
+          "60.0x85.0 at (-318.7,-211.6) mm, fit 0.96"
+        ],
+        "default": "3",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-318.7,-211.6) mm, fit 0.96",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          169.4,
+          2.6
+        ],
+        "fit": 0.9341436954378342
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x55.0 at (-121.4,91.0) mm, fit 0.86",
+          "50.0x55.0 at (-330.8,-58.8) mm, fit 0.93",
+          "60.0x85.0 at (-221.4,-23.5) mm, fit 0.91"
+        ],
+        "default": "0",
+        "top_mm": 85,
+        "goal_mm": [
+          167.0,
+          1.9
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x55.0 at (-121.4,91.0) mm, fit 0.86",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          172.7,
+          2.5
+        ],
+        "fit": 0.9112807285614759
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-330.9,-58.9) mm, fit 0.93",
+          "60.0x85.0 at (-221.3,-23.6) mm, fit 0.94"
+        ],
+        "default": "0",
+        "top_mm": 140,
+        "goal_mm": [
+          169.5,
+          1.9
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-330.9,-58.9) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          177.3,
+          3.6
+        ],
+        "fit": 0.9166472210313145
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x85.0 at (-221.3,-23.7) mm, fit 0.94"
+        ],
+        "default": "0",
+        "top_mm": 195,
+        "goal_mm": [
+          173.0,
+          2.7
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-221.3,-23.7) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200799",
+    "scene_seed": 6200799,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-330.8,-58.5) mm, fit 0.92",
+          "60.0x85.0 at (-318.8,-211.2) mm, fit 0.95",
+          "57.9x82.2 at (-222.5,-23.4) mm, fit 0.81"
+        ],
+        "default": "1",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-318.8,-211.2) mm, fit 0.95",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          165.4,
+          0.3
+        ],
+        "fit": -0.6414419952222395
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6200800",
+    "scene_seed": 6200800,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-356.8,-177.4) mm, fit 0.95",
+          "60.0x55.0 at (-285.1,9.4) mm, fit 0.94",
+          "55.0x85.0 at (-131.7,2.9) mm, fit 0.58",
+          "55.0x85.0 at (-107.5,69.9) mm, fit 0.52"
+        ],
+        "default": "1",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-285.1,9.4) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          170.0,
+          10.6
+        ],
+        "fit": 0.9209922994923037
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-356.8,-177.5) mm, fit 0.95",
+          "55.0x85.0 at (-131.7,2.9) mm, fit 0.58",
+          "55.0x85.0 at (-107.5,70.0) mm, fit 0.53"
+        ],
+        "default": "0",
+        "top_mm": 55,
+        "goal_mm": [
+          167.5,
+          7.9
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-356.8,-177.5) mm, fit 0.95",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          175.4,
+          13.3
+        ],
+        "fit": 0.943384653815873
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-131.7,2.9) mm, fit 0.58",
+          "55.0x85.0 at (-107.5,70.1) mm, fit 0.53"
+        ],
+        "default": "0",
+        "top_mm": 110,
+        "goal_mm": [
+          171.5,
+          10.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-131.7,2.9) mm, fit 0.58",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          179.0,
+          3.7
+        ],
+        "fit": 0.8883343538194687
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "46.0x85.0 at (-82.2,87.7) mm, fit 0.90"
+        ],
+        "default": "0",
+        "top_mm": 195,
+        "goal_mm": [
+          174.2,
+          2.8
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "46.0x85.0 at (-82.2,87.7) mm, fit 0.90",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200800",
+    "scene_seed": 6200800,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-356.1,-177.3) mm, fit 0.94",
+          "55.0x85.0 at (-132.4,3.0) mm, fit 0.62",
+          "60.0x55.0 at (-284.7,9.8) mm, fit 0.93",
+          "50.0x82.0 at (-107.7,73.0) mm, fit 0.49"
+        ],
+        "default": "2",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-284.7,9.8) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          177.1,
+          16.7
+        ],
+        "fit": -0.17245344080562272
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6200802",
+    "scene_seed": 6200802,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x85.0 at (-112.7,-166.1) mm, fit 0.91",
+          "60.0x55.0 at (-178.2,-49.0) mm, fit 0.88",
+          "50.0x55.0 at (-99.1,177.4) mm, fit 0.92",
+          "55.0x85.0 at (-344.1,181.0) mm, fit 0.94"
+        ],
+        "default": "0",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-112.7,-166.1) mm, fit 0.91",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          169.5,
+          2.6
+        ],
+        "fit": 0.9330430259054069
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x55.0 at (-178.4,-48.6) mm, fit 0.93",
+          "50.0x55.0 at (-99.1,177.4) mm, fit 0.92",
+          "55.0x85.0 at (-344.1,181.1) mm, fit 0.94"
+        ],
+        "default": "0",
+        "top_mm": 85,
+        "goal_mm": [
+          167.2,
+          1.9
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-178.4,-48.6) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          178.6,
+          10.3
+        ],
+        "fit": 0.9399292790998561
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-99.1,177.3) mm, fit 0.92",
+          "55.0x85.0 at (-344.1,181.0) mm, fit 0.94"
+        ],
+        "default": "0",
+        "top_mm": 140,
+        "goal_mm": [
+          174.0,
+          7.7
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-99.1,177.3) mm, fit 0.92",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          178.8,
+          12.1
+        ],
+        "fit": 0.9206473984614345
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-344.1,181.0) mm, fit 0.94"
+        ],
+        "default": "0",
+        "top_mm": 195,
+        "goal_mm": [
+          174.1,
+          9.1
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-344.1,181.0) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200802",
+    "scene_seed": 6200802,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-343.7,181.0) mm, fit 0.93",
+          "50.0x55.0 at (-98.4,179.5) mm, fit 0.89",
+          "56.7x85.0 at (-112.4,-163.7) mm, fit 0.37",
+          "58.6x59.8 at (-178.7,-49.1) mm, fit 0.57"
+        ],
+        "default": "1",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-98.4,179.5) mm, fit 0.89",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          165.6,
+          6.8
+        ],
+        "fit": -0.3642011632390835
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6200804",
+    "scene_seed": 6200804,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-188.3,-176.6) mm, fit 0.94",
+          "60.0x55.0 at (-304.8,-229.3) mm, fit 0.93",
+          "60.0x85.0 at (-237.4,149.2) mm, fit 0.94",
+          "50.0x55.0 at (-352.2,-137.6) mm, fit 0.92"
+        ],
+        "default": "2",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-237.4,149.2) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          168.6,
+          3.0
+        ],
+        "fit": 0.929084601056725
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-188.3,-176.5) mm, fit 0.94",
+          "60.0x55.0 at (-304.9,-229.7) mm, fit 0.93",
+          "50.0x55.0 at (-352.2,-137.7) mm, fit 0.92"
+        ],
+        "default": "2",
+        "top_mm": 85,
+        "goal_mm": [
+          166.5,
+          2.2
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-352.2,-137.7) mm, fit 0.92",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          172.8,
+          10.3
+        ],
+        "fit": 0.9219365783967646
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-188.2,-176.5) mm, fit 0.94",
+          "60.0x55.0 at (-305.0,-229.6) mm, fit 0.95"
+        ],
+        "default": "1",
+        "top_mm": 140,
+        "goal_mm": [
+          169.6,
+          7.7
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-305.0,-229.6) mm, fit 0.95",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          173.3,
+          7.0
+        ],
+        "fit": 0.9154706610844625
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-188.6,-176.7) mm, fit 0.94"
+        ],
+        "default": "0",
+        "top_mm": 195,
+        "goal_mm": [
+          170.0,
+          5.3
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-188.6,-176.7) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200804",
+    "scene_seed": 6200804,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "53.4x85.0 at (-189.1,-176.4) mm, fit 0.88",
+          "60.0x55.0 at (-304.8,-229.6) mm, fit 0.93",
+          "50.0x55.0 at (-352.1,-137.8) mm, fit 0.91",
+          "60.0x85.0 at (-236.8,149.2) mm, fit 0.89",
+          "46.0x68.9 at (-106.1,157.7) mm, fit 0.38"
+        ],
+        "default": "3",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-236.8,149.2) mm, fit 0.89",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          169.9,
+          5.0
+        ],
+        "fit": -0.08965186293149571
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6200806",
+    "scene_seed": 6200806,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x55.0 at (-86.5,-177.1) mm, fit 0.89",
+          "60.0x85.0 at (-70.3,-86.6) mm, fit 0.88",
+          "50.0x85.0 at (-99.7,119.6) mm, fit 0.84",
+          "60.0x55.0 at (-174.9,65.6) mm, fit 0.82"
+        ],
+        "default": "3",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-174.9,65.6) mm, fit 0.82",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          165.4,
+          2.0
+        ],
+        "fit": 0.9314569628315214
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x55.0 at (-86.6,-177.2) mm, fit 0.89",
+          "50.0x85.0 at (-98.9,120.1) mm, fit 0.92",
+          "60.0x85.0 at (-70.4,-86.4) mm, fit 0.90"
+        ],
+        "default": "1",
+        "top_mm": 55,
+        "goal_mm": [
+          164.1,
+          1.5
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x85.0 at (-98.9,120.1) mm, fit 0.92",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          171.2,
+          2.5
+        ],
+        "fit": 0.9509235646659593
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x85.0 at (-70.4,-86.4) mm, fit 0.90",
+          "55.0x55.0 at (-86.5,-177.2) mm, fit 0.89"
+        ],
+        "default": "0",
+        "top_mm": 140,
+        "goal_mm": [
+          168.4,
+          1.9
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-70.4,-86.4) mm, fit 0.90",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          178.3,
+          5.0
+        ],
+        "fit": 0.9484568522159814
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x55.0 at (-86.2,-176.9) mm, fit 0.93"
+        ],
+        "default": "0",
+        "top_mm": 225,
+        "goal_mm": [
+          173.7,
+          3.7
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x55.0 at (-86.2,-176.9) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200806",
+    "scene_seed": 6200806,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "52.5x85.0 at (-99.2,121.7) mm, fit 0.82",
+          "55.0x79.2 at (-71.1,-85.1) mm, fit 0.57",
+          "48.6x55.0 at (-88.0,-180.4) mm, fit 0.36",
+          "55.0x52.1 at (-177.0,68.1) mm, fit 0.38"
+        ],
+        "default": "3",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x52.1 at (-177.0,68.1) mm, fit 0.38",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          166.5,
+          5.2
+        ],
+        "fit": -0.49256285619173845
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6200840",
+    "scene_seed": 6200840,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-349.6,-173.3) mm, fit 0.95",
+          "60.0x85.0 at (-132.5,-182.2) mm, fit 0.90",
+          "60.0x55.0 at (-192.8,75.2) mm, fit 0.94",
+          "55.0x55.0 at (-256.7,-138.3) mm, fit 0.87"
+        ],
+        "default": "2",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-192.8,75.2) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          164.5,
+          5.0
+        ],
+        "fit": 0.9134749464747762
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-349.5,-173.0) mm, fit 0.95",
+          "60.0x85.0 at (-132.5,-182.0) mm, fit 0.90",
+          "55.0x55.0 at (-256.7,-138.3) mm, fit 0.87"
+        ],
+        "default": "0",
+        "top_mm": 55,
+        "goal_mm": [
+          163.4,
+          3.8
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x85.0 at (-349.5,-173.0) mm, fit 0.95",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          171.6,
+          5.9
+        ],
+        "fit": 0.9418510857171486
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x85.0 at (-132.5,-182.1) mm, fit 0.90",
+          "55.0x55.0 at (-256.5,-138.2) mm, fit 0.87"
+        ],
+        "default": "1",
+        "top_mm": 140,
+        "goal_mm": [
+          168.7,
+          4.5
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x55.0 at (-256.5,-138.2) mm, fit 0.87",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          170.4,
+          0.1
+        ],
+        "fit": 0.960591617878086
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x85.0 at (-132.5,-182.0) mm, fit 0.95"
+        ],
+        "default": "0",
+        "top_mm": 195,
+        "goal_mm": [
+          167.8,
+          0.1
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-132.5,-182.0) mm, fit 0.95",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200840",
+    "scene_seed": 6200840,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-349.7,-173.5) mm, fit 0.95",
+          "60.0x85.0 at (-132.8,-181.8) mm, fit 0.88",
+          "60.0x58.2 at (-192.9,73.9) mm, fit 0.90",
+          "55.0x55.0 at (-255.9,-138.0) mm, fit 0.84"
+        ],
+        "default": "2",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x58.2 at (-192.9,73.9) mm, fit 0.90",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          166.6,
+          0.1
+        ],
+        "fit": -0.18472666980885358
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6200864",
+    "scene_seed": 6200864,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-117.0,-232.6) mm, fit 0.94",
+          "55.0x85.0 at (-342.5,79.6) mm, fit 0.94",
+          "60.0x85.0 at (-298.5,-172.2) mm, fit 0.95",
+          "50.0x55.0 at (-146.1,185.4) mm, fit 0.91"
+        ],
+        "default": "2",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-298.5,-172.2) mm, fit 0.95",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          173.8,
+          8.4
+        ],
+        "fit": 0.9384360601930496
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-116.9,-232.4) mm, fit 0.94",
+          "55.0x85.0 at (-342.5,79.7) mm, fit 0.94",
+          "50.0x55.0 at (-146.1,185.4) mm, fit 0.91"
+        ],
+        "default": "0",
+        "top_mm": 85,
+        "goal_mm": [
+          170.3,
+          6.3
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-116.9,-232.4) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          180.1,
+          11.2
+        ],
+        "fit": 0.9382857094074828
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-342.5,79.8) mm, fit 0.94",
+          "50.0x55.0 at (-146.1,185.4) mm, fit 0.91"
+        ],
+        "default": "1",
+        "top_mm": 140,
+        "goal_mm": [
+          175.1,
+          8.4
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-146.1,185.4) mm, fit 0.91",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          181.6,
+          13.2
+        ],
+        "fit": 0.9366598418186488
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-342.5,79.8) mm, fit 0.94"
+        ],
+        "default": "0",
+        "top_mm": 195,
+        "goal_mm": [
+          176.2,
+          9.9
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-342.5,79.8) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200864",
+    "scene_seed": 6200864,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-342.2,79.4) mm, fit 0.93",
+          "47.5x55.0 at (-117.2,-232.6) mm, fit 0.83",
+          "60.0x85.0 at (-298.2,-171.6) mm, fit 0.95",
+          "50.0x55.0 at (-146.6,185.3) mm, fit 0.89"
+        ],
+        "default": "2",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-298.2,-171.6) mm, fit 0.95",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          171.8,
+          7.3
+        ],
+        "fit": 0.2797639068467815
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6200865",
+    "scene_seed": 6200865,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x55.0 at (-292.3,-30.3) mm, fit 0.95",
+          "60.0x55.0 at (-99.6,-86.7) mm, fit 0.93",
+          "55.0x85.0 at (-276.6,130.0) mm, fit 0.63",
+          "50.0x85.0 at (-252.3,217.9) mm, fit 0.57"
+        ],
+        "default": "0",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-292.3,-30.3) mm, fit 0.95",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          176.5,
+          10.3
+        ],
+        "fit": 0.916902297890003
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x55.0 at (-99.7,-86.6) mm, fit 0.93",
+          "55.0x85.0 at (-276.6,130.0) mm, fit 0.64",
+          "50.0x85.0 at (-252.3,217.9) mm, fit 0.57"
+        ],
+        "default": "0",
+        "top_mm": 55,
+        "goal_mm": [
+          172.4,
+          7.7
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-99.7,-86.6) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          178.7,
+          12.0
+        ],
+        "fit": 0.9360238035871881
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-276.6,129.9) mm, fit 0.63",
+          "50.0x85.0 at (-252.3,217.9) mm, fit 0.57"
+        ],
+        "default": "0",
+        "top_mm": 110,
+        "goal_mm": [
+          174.0,
+          9.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-276.6,129.9) mm, fit 0.63",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          171.6,
+          8.8
+        ],
+        "fit": 0.9188257851373135
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-251.7,218.6) mm, fit 0.93"
+        ],
+        "default": "0",
+        "top_mm": 195,
+        "goal_mm": [
+          168.7,
+          6.6
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x85.0 at (-251.7,218.6) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200865",
+    "scene_seed": 6200865,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "56.6x85.0 at (-275.8,130.1) mm, fit 0.63",
+          "60.0x55.0 at (-291.8,-30.1) mm, fit 0.94",
+          "52.7x55.0 at (-97.4,-86.5) mm, fit 0.28",
+          "50.0x85.0 at (-252.2,217.5) mm, fit 0.56"
+        ],
+        "default": "1",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-291.8,-30.1) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          168.1,
+          10.2
+        ],
+        "fit": -0.6231065001036316
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6200882",
+    "scene_seed": 6200882,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x55.0 at (-175.4,-172.5) mm, fit 0.94",
+          "55.0x85.0 at (-313.6,178.8) mm, fit 0.92",
+          "55.0x85.0 at (-347.5,-72.0) mm, fit 0.95",
+          "50.0x55.0 at (-218.2,56.6) mm, fit 0.92"
+        ],
+        "default": "0",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-175.4,-172.5) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          171.2,
+          5.4
+        ],
+        "fit": 0.9089464832521021
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-313.6,178.8) mm, fit 0.93",
+          "55.0x85.0 at (-347.7,-72.0) mm, fit 0.95",
+          "50.0x55.0 at (-218.3,57.0) mm, fit 0.91"
+        ],
+        "default": "2",
+        "top_mm": 55,
+        "goal_mm": [
+          168.4,
+          4.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-218.3,57.0) mm, fit 0.91",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          175.2,
+          13.5
+        ],
+        "fit": 0.9328159799025594
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-347.7,-72.1) mm, fit 0.95",
+          "55.0x85.0 at (-313.7,179.2) mm, fit 0.94"
+        ],
+        "default": "0",
+        "top_mm": 110,
+        "goal_mm": [
+          171.4,
+          10.1
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-347.7,-72.1) mm, fit 0.95",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          175.3,
+          11.5
+        ],
+        "fit": 0.8847854391379084
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-313.6,179.2) mm, fit 0.94"
+        ],
+        "default": "0",
+        "top_mm": 195,
+        "goal_mm": [
+          171.5,
+          8.7
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-313.6,179.2) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200882",
+    "scene_seed": 6200882,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-347.2,-71.6) mm, fit 0.94",
+          "55.0x85.0 at (-313.5,179.1) mm, fit 0.92",
+          "58.1x55.0 at (-175.2,-172.4) mm, fit 0.93",
+          "46.8x55.0 at (-217.3,61.0) mm, fit 0.64"
+        ],
+        "default": "2",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "58.1x55.0 at (-175.2,-172.4) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          172.3,
+          6.2
+        ],
+        "fit": 0.06953509558010812
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6200912",
+    "scene_seed": 6200912,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x55.0 at (-119.2,-184.5) mm, fit 0.94",
+          "55.0x85.0 at (-265.4,227.6) mm, fit 0.93",
+          "50.0x55.0 at (-75.7,147.6) mm, fit 0.72",
+          "60.0x85.0 at (-86.4,234.0) mm, fit 0.80"
+        ],
+        "default": "3",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-86.4,234.0) mm, fit 0.80",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          171.0,
+          4.4
+        ],
+        "fit": 0.9377838703814546
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x55.0 at (-119.3,-184.6) mm, fit 0.94",
+          "50.0x55.0 at (-76.0,146.6) mm, fit 0.92",
+          "55.0x85.0 at (-265.4,227.5) mm, fit 0.93"
+        ],
+        "default": "0",
+        "top_mm": 85,
+        "goal_mm": [
+          168.3,
+          3.3
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x55.0 at (-119.3,-184.6) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          171.4,
+          4.2
+        ],
+        "fit": 0.9494091644419298
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-265.4,227.4) mm, fit 0.93",
+          "50.0x55.0 at (-76.1,146.5) mm, fit 0.91"
+        ],
+        "default": "1",
+        "top_mm": 140,
+        "goal_mm": [
+          168.5,
+          3.1
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-76.1,146.5) mm, fit 0.91",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          173.5,
+          7.5
+        ],
+        "fit": 0.9559794068787117
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-265.4,227.3) mm, fit 0.93"
+        ],
+        "default": "0",
+        "top_mm": 195,
+        "goal_mm": [
+          170.1,
+          5.6
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-265.4,227.3) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200912",
+    "scene_seed": 6200912,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-265.3,227.6) mm, fit 0.93",
+          "53.3x55.0 at (-118.9,-184.1) mm, fit 0.91",
+          "60.0x85.0 at (-86.0,234.7) mm, fit 0.78",
+          "50.0x55.0 at (-74.7,147.6) mm, fit 0.72"
+        ],
+        "default": "2",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-86.0,234.7) mm, fit 0.78",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          162.2,
+          1.1
+        ],
+        "fit": -0.8541394942316313
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6200930",
+    "scene_seed": 6200930,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-79.2,-70.2) mm, fit 0.92",
+          "55.0x55.0 at (-114.3,-238.9) mm, fit 0.92",
+          "60.0x85.0 at (-99.3,55.4) mm, fit 0.91",
+          "60.0x55.0 at (-197.9,-144.4) mm, fit 0.92"
+        ],
+        "default": "2",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-99.3,55.4) mm, fit 0.91",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          176.5,
+          6.9
+        ],
+        "fit": 0.9328375219810596
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-79.3,-70.5) mm, fit 0.93",
+          "55.0x55.0 at (-114.2,-239.0) mm, fit 0.92",
+          "60.0x55.0 at (-198.0,-143.8) mm, fit 0.92"
+        ],
+        "default": "2",
+        "top_mm": 85,
+        "goal_mm": [
+          172.4,
+          5.1
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-198.0,-143.8) mm, fit 0.92",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          178.3,
+          8.9
+        ],
+        "fit": 0.9229458254044143
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-79.3,-70.4) mm, fit 0.93",
+          "55.0x55.0 at (-114.1,-238.9) mm, fit 0.93"
+        ],
+        "default": "1",
+        "top_mm": 140,
+        "goal_mm": [
+          173.8,
+          6.7
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x55.0 at (-114.1,-238.9) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          178.4,
+          9.9
+        ],
+        "fit": 0.923653304403128
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-79.3,-70.5) mm, fit 0.93"
+        ],
+        "default": "0",
+        "top_mm": 195,
+        "goal_mm": [
+          173.8,
+          7.5
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x85.0 at (-79.3,-70.5) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200930",
+    "scene_seed": 6200930,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "57.6x85.0 at (-98.6,56.0) mm, fit 0.84",
+          "47.3x80.4 at (-80.1,-70.3) mm, fit 0.78",
+          "60.0x55.0 at (-197.8,-144.1) mm, fit 0.87",
+          "52.4x55.0 at (-114.3,-239.6) mm, fit 0.89"
+        ],
+        "default": "0",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "57.6x85.0 at (-98.6,56.0) mm, fit 0.84",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          176.0,
+          8.5
+        ],
+        "fit": -0.4968512328820024
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6200935",
+    "scene_seed": 6200935,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-80.5,-27.4) mm, fit 0.91",
+          "60.0x85.0 at (-89.8,89.7) mm, fit 0.92",
+          "50.0x85.0 at (-237.4,-121.6) mm, fit 0.94",
+          "53.4x55.0 at (-341.0,233.6) mm, fit 0.92"
+        ],
+        "default": "1",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-89.8,89.7) mm, fit 0.92",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          170.2,
+          2.1
+        ],
+        "fit": 0.9322229881477819
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-80.3,-27.6) mm, fit 0.92",
+          "53.5x55.0 at (-341.0,233.7) mm, fit 0.92",
+          "50.0x85.0 at (-237.5,-121.4) mm, fit 0.94"
+        ],
+        "default": "1",
+        "top_mm": 85,
+        "goal_mm": [
+          167.6,
+          1.5
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "53.5x55.0 at (-341.0,233.7) mm, fit 0.92",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          172.0,
+          9.5
+        ],
+        "fit": 0.9652858563984614
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-80.3,-27.6) mm, fit 0.92",
+          "50.0x85.0 at (-237.5,-121.5) mm, fit 0.94"
+        ],
+        "default": "1",
+        "top_mm": 140,
+        "goal_mm": [
+          169.0,
+          7.2
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x85.0 at (-237.5,-121.5) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          177.8,
+          12.7
+        ],
+        "fit": 0.9641449192920285
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-80.5,-27.7) mm, fit 0.92"
+        ],
+        "default": "0",
+        "top_mm": 225,
+        "goal_mm": [
+          173.3,
+          9.5
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-80.5,-27.7) mm, fit 0.92",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200935",
+    "scene_seed": 6200935,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-237.5,-122.0) mm, fit 0.94",
+          "53.5x55.0 at (-341.1,233.2) mm, fit 0.91",
+          "57.8x85.0 at (-90.2,90.3) mm, fit 0.87",
+          "46.6x55.0 at (-80.0,-28.8) mm, fit 0.60"
+        ],
+        "default": "2",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "57.8x85.0 at (-90.2,90.3) mm, fit 0.87",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          173.6,
+          9.1
+        ],
+        "fit": 0.3867497397429077
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6200949",
+    "scene_seed": 6200949,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x55.0 at (-128.8,-133.2) mm, fit 0.93",
+          "50.0x85.0 at (-293.2,-16.1) mm, fit 0.83",
+          "55.0x55.0 at (-247.1,108.3) mm, fit 0.66",
+          "55.0x85.0 at (-325.6,134.9) mm, fit 0.87"
+        ],
+        "default": "0",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-128.8,-133.2) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          171.2,
+          4.5
+        ],
+        "fit": 0.909486007155785
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-293.2,-16.0) mm, fit 0.83",
+          "55.0x55.0 at (-247.1,108.4) mm, fit 0.65",
+          "55.0x85.0 at (-325.6,135.0) mm, fit 0.87"
+        ],
+        "default": "2",
+        "top_mm": 55,
+        "goal_mm": [
+          168.4,
+          3.4
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-325.6,135.0) mm, fit 0.87",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          179.4,
+          1.7
+        ],
+        "fit": 0.8953208221822657
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-293.2,-16.0) mm, fit 0.84",
+          "55.0x55.0 at (-244.7,108.2) mm, fit 0.76"
+        ],
+        "default": "1",
+        "top_mm": 140,
+        "goal_mm": [
+          174.6,
+          1.2
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x55.0 at (-244.7,108.2) mm, fit 0.76",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          169.1,
+          1.2
+        ],
+        "fit": 0.9637909205975249
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-293.5,-16.2) mm, fit 0.94"
+        ],
+        "default": "0",
+        "top_mm": 195,
+        "goal_mm": [
+          166.9,
+          0.9
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x85.0 at (-293.5,-16.2) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200949",
+    "scene_seed": 6200949,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-293.2,-16.5) mm, fit 0.93",
+          "53.4x52.0 at (-131.4,-131.6) mm, fit 0.44",
+          "55.0x85.0 at (-325.5,135.5) mm, fit 0.94",
+          "62.2x62.3 at (-229.4,158.4) mm, fit 0.73"
+        ],
+        "default": "1",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "53.4x52.0 at (-131.4,-131.6) mm, fit 0.44",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          164.9,
+          2.9
+        ],
+        "fit": -0.39658552321922763
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6200952",
+    "scene_seed": 6200952,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x55.0 at (-284.3,-155.9) mm, fit 0.89",
+          "60.0x55.0 at (-307.8,-244.8) mm, fit 0.90",
+          "50.0x85.0 at (-354.2,6.7) mm, fit 0.94",
+          "50.0x85.0 at (-244.7,222.6) mm, fit 0.92"
+        ],
+        "default": "1",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-307.8,-244.8) mm, fit 0.90",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          174.1,
+          4.5
+        ],
+        "fit": 0.9324663573231996
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x55.0 at (-283.9,-155.0) mm, fit 0.94",
+          "50.0x85.0 at (-354.1,6.8) mm, fit 0.94",
+          "50.0x85.0 at (-244.7,222.6) mm, fit 0.92"
+        ],
+        "default": "0",
+        "top_mm": 55,
+        "goal_mm": [
+          170.6,
+          3.4
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x55.0 at (-283.9,-155.0) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          176.5,
+          9.2
+        ],
+        "fit": 0.9241036450462906
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-354.3,6.8) mm, fit 0.94",
+          "50.0x85.0 at (-244.7,222.6) mm, fit 0.92"
+        ],
+        "default": "0",
+        "top_mm": 110,
+        "goal_mm": [
+          172.4,
+          6.9
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x85.0 at (-354.3,6.8) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          182.6,
+          14.9
+        ],
+        "fit": 0.9647879672157522
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-244.7,222.5) mm, fit 0.92"
+        ],
+        "default": "0",
+        "top_mm": 195,
+        "goal_mm": [
+          176.9,
+          11.2
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x85.0 at (-244.7,222.5) mm, fit 0.92",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200952",
+    "scene_seed": 6200952,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-244.5,221.4) mm, fit 0.92",
+          "50.0x85.0 at (-354.0,6.4) mm, fit 0.93",
+          "55.0x55.0 at (-284.3,-155.8) mm, fit 0.89",
+          "60.0x55.0 at (-306.9,-243.8) mm, fit 0.89"
+        ],
+        "default": "3",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-306.9,-243.8) mm, fit 0.89",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          166.8,
+          7.6
+        ],
+        "fit": 0.12039792707964046
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6200953",
+    "scene_seed": 6200953,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x55.0 at (-224.2,-208.7) mm, fit 0.91",
+          "50.0x85.0 at (-85.6,44.8) mm, fit 0.81",
+          "55.0x85.0 at (-111.9,137.3) mm, fit 0.80",
+          "60.0x55.0 at (-320.0,-127.5) mm, fit 0.92"
+        ],
+        "default": "3",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-320.0,-127.5) mm, fit 0.92",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          158.9,
+          1.9
+        ],
+        "fit": 0.9351032519104683
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x55.0 at (-224.2,-208.5) mm, fit 0.94",
+          "50.0x85.0 at (-85.5,44.9) mm, fit 0.81",
+          "55.0x85.0 at (-111.9,137.3) mm, fit 0.80"
+        ],
+        "default": "0",
+        "top_mm": 55,
+        "goal_mm": [
+          159.2,
+          1.4
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x55.0 at (-224.2,-208.5) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          165.5,
+          9.6
+        ],
+        "fit": 0.9505836647230125
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-85.5,44.9) mm, fit 0.81",
+          "55.0x85.0 at (-111.9,137.3) mm, fit 0.80"
+        ],
+        "default": "1",
+        "top_mm": 110,
+        "goal_mm": [
+          164.1,
+          7.2
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-111.9,137.3) mm, fit 0.80",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          166.4,
+          5.3
+        ],
+        "fit": 0.9246678299605209
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-85.4,45.0) mm, fit 0.93"
+        ],
+        "default": "0",
+        "top_mm": 195,
+        "goal_mm": [
+          164.8,
+          4.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x85.0 at (-85.4,45.0) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200953",
+    "scene_seed": 6200953,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x55.0 at (-224.2,-208.2) mm, fit 0.89",
+          "52.9x85.0 at (-111.2,139.3) mm, fit 0.74",
+          "60.0x55.0 at (-319.8,-126.9) mm, fit 0.89",
+          "47.8x85.0 at (-84.2,46.6) mm, fit 0.65"
+        ],
+        "default": "2",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-319.8,-126.9) mm, fit 0.89",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          166.1,
+          7.5
+        ],
+        "fit": -0.25012069087243477
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6200971",
+    "scene_seed": 6200971,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x85.0 at (-81.2,-152.2) mm, fit 0.95",
+          "55.0x55.0 at (-274.6,219.9) mm, fit 0.87",
+          "50.0x55.0 at (-327.2,-221.9) mm, fit 0.94",
+          "60.0x85.0 at (-177.5,188.9) mm, fit 0.89"
+        ],
+        "default": "0",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-81.2,-152.2) mm, fit 0.95",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          170.4,
+          3.7
+        ],
+        "fit": 0.9391980479257741
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-327.2,-222.0) mm, fit 0.94",
+          "55.0x55.0 at (-274.6,219.9) mm, fit 0.87",
+          "60.0x85.0 at (-177.5,188.8) mm, fit 0.89"
+        ],
+        "default": "1",
+        "top_mm": 85,
+        "goal_mm": [
+          167.8,
+          2.8
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x55.0 at (-274.6,219.9) mm, fit 0.87",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          181.2,
+          15.5
+        ],
+        "fit": 0.9452578786503784
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x85.0 at (-174.3,189.5) mm, fit 0.94",
+          "50.0x55.0 at (-327.2,-221.9) mm, fit 0.94"
+        ],
+        "default": "0",
+        "top_mm": 140,
+        "goal_mm": [
+          175.9,
+          11.6
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-174.3,189.5) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          191.0,
+          14.5
+        ],
+        "fit": 0.9366405893056666
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-327.2,-222.0) mm, fit 0.94"
+        ],
+        "default": "0",
+        "top_mm": 225,
+        "goal_mm": [
+          183.3,
+          10.9
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-327.2,-222.0) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200971",
+    "scene_seed": 6200971,
+    "family": "table_only",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-327.1,-221.9) mm, fit 0.94",
+          "55.0x55.0 at (-274.4,220.8) mm, fit 0.82",
+          "60.0x85.0 at (-177.6,188.2) mm, fit 0.87",
+          "57.6x85.0 at (-81.7,-152.0) mm, fit 0.88"
+        ],
+        "default": "3",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "57.6x85.0 at (-81.7,-152.0) mm, fit 0.88",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          169.8,
+          4.5
+        ],
+        "fit": 0.5350391844948357
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x55.0 at (-274.5,220.7) mm, fit 0.82",
+          "60.0x85.0 at (-177.6,188.2) mm, fit 0.88",
+          "50.0x55.0 at (-327.2,-221.7) mm, fit 0.93"
+        ],
+        "default": "0",
+        "top_mm": 85,
+        "goal_mm": [
+          167.4,
+          3.3
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x55.0 at (-274.5,220.7) mm, fit 0.82",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          171.9,
+          3.1
+        ],
+        "fit": 0.9039024152973323
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x85.0 at (-174.1,189.7) mm, fit 0.93",
+          "50.0x55.0 at (-327.3,-221.7) mm, fit 0.93"
+        ],
+        "default": "0",
+        "top_mm": 140,
+        "goal_mm": [
+          168.9,
+          2.3
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-174.1,189.7) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          182.4,
+          1.4
+        ],
+        "fit": 0.806638522130338
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-327.2,-221.7) mm, fit 0.93"
+        ],
+        "default": "0",
+        "top_mm": 225,
+        "goal_mm": [
+          176.8,
+          1.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-327.2,-221.7) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "free-6200987",
+    "scene_seed": 6200987,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-286.2,69.3) mm, fit 0.91",
+          "50.0x55.0 at (-240.8,-190.2) mm, fit 0.93",
+          "55.0x55.0 at (-151.5,-99.7) mm, fit 0.93",
+          "60.0x85.0 at (-210.6,228.2) mm, fit 0.88"
+        ],
+        "default": "3",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-210.6,228.2) mm, fit 0.88",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          168.9,
+          2.5
+        ],
+        "fit": 0.9333468447772323
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-286.3,69.5) mm, fit 0.93",
+          "50.0x55.0 at (-240.5,-189.9) mm, fit 0.94",
+          "55.0x55.0 at (-151.5,-99.4) mm, fit 0.92"
+        ],
+        "default": "1",
+        "top_mm": 85,
+        "goal_mm": [
+          166.7,
+          1.9
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-240.5,-189.9) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          178.3,
+          10.7
+        ],
+        "fit": 0.9134077275697141
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "53.6x55.0 at (-151.3,-99.7) mm, fit 0.93",
+          "50.0x85.0 at (-286.3,69.5) mm, fit 0.93"
+        ],
+        "default": "0",
+        "top_mm": 140,
+        "goal_mm": [
+          173.7,
+          8.1
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "53.6x55.0 at (-151.3,-99.7) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          173.0,
+          6.4
+        ],
+        "fit": 0.9662563340045647
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-286.3,69.5) mm, fit 0.93"
+        ],
+        "default": "0",
+        "top_mm": 195,
+        "goal_mm": [
+          169.8,
+          4.8
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x85.0 at (-286.3,69.5) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200987",
+    "scene_seed": 6200987,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-285.6,70.6) mm, fit 0.91",
+          "50.0x55.0 at (-240.9,-189.9) mm, fit 0.94",
+          "60.0x85.0 at (-210.7,227.8) mm, fit 0.87"
+        ],
+        "default": "2",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-210.7,227.8) mm, fit 0.87",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          162.9,
+          -0.5
+        ],
+        "fit": -0.8264025200879752
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6200993",
+    "scene_seed": 6200993,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x85.0 at (-210.4,210.7) mm, fit 0.88",
+          "50.0x55.0 at (-120.4,-228.4) mm, fit 0.94",
+          "55.0x55.0 at (-324.8,50.9) mm, fit 0.93",
+          "55.0x85.0 at (-294.5,214.4) mm, fit 0.87"
+        ],
+        "default": "2",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x55.0 at (-324.8,50.9) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          166.8,
+          4.9
+        ],
+        "fit": 0.8991978581213471
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x85.0 at (-210.5,210.6) mm, fit 0.88",
+          "50.0x55.0 at (-120.4,-228.4) mm, fit 0.95",
+          "55.0x85.0 at (-294.5,214.4) mm, fit 0.87"
+        ],
+        "default": "1",
+        "top_mm": 55,
+        "goal_mm": [
+          165.1,
+          3.7
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-120.4,-228.4) mm, fit 0.95",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          174.3,
+          8.9
+        ],
+        "fit": 0.9251377772312545
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x85.0 at (-210.4,210.8) mm, fit 0.88",
+          "55.0x85.0 at (-294.5,214.4) mm, fit 0.87"
+        ],
+        "default": "1",
+        "top_mm": 110,
+        "goal_mm": [
+          170.8,
+          6.7
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-294.5,214.4) mm, fit 0.87",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          174.2,
+          5.6
+        ],
+        "fit": 0.7796324047996082
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x85.0 at (-197.6,210.0) mm, fit 0.93"
+        ],
+        "default": "0",
+        "top_mm": 195,
+        "goal_mm": [
+          170.7,
+          4.2
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-197.6,210.0) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6200993",
+    "scene_seed": 6200993,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x85.0 at (-210.6,210.4) mm, fit 0.87",
+          "55.0x55.0 at (-324.9,51.5) mm, fit 0.91",
+          "55.0x85.0 at (-293.9,214.9) mm, fit 0.87",
+          "46.7x55.0 at (-120.9,-227.4) mm, fit 0.55"
+        ],
+        "default": "1",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x55.0 at (-324.9,51.5) mm, fit 0.91",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          159.0,
+          -1.5
+        ],
+        "fit": 0.030158321082088668
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6201029",
+    "scene_seed": 6201029,
+    "family": "free",
+    "peak": 2,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-146.0,45.3) mm, fit 0.93",
+          "50.0x55.0 at (-301.6,-100.6) mm, fit 0.76",
+          "60.0x85.0 at (-321.0,-27.0) mm, fit 0.82",
+          "60.0x55.0 at (-102.3,224.9) mm, fit 0.92"
+        ],
+        "default": "2",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-321.0,-27.0) mm, fit 0.82",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "lost",
+        "payload": "60.0x85.0 at (-321.0,-27.0) mm, fit 0.82"
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-301.2,-100.6) mm, fit 0.93",
+          "60.0x55.0 at (-102.3,225.2) mm, fit 0.89",
+          "62.3x60.1 at (-77.2,7.5) mm, fit 0.78",
+          "55.0x85.0 at (-150.4,47.7) mm, fit 0.81"
+        ],
+        "default": "1",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-102.3,225.2) mm, fit 0.89",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          172.5,
+          3.1
+        ],
+        "fit": 0.9057271227320642
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-301.2,-100.6) mm, fit 0.93",
+          "62.1x61.0 at (-77.2,7.4) mm, fit 0.78",
+          "55.0x85.0 at (-150.5,47.6) mm, fit 0.82"
+        ],
+        "default": "0",
+        "top_mm": 55,
+        "goal_mm": [
+          169.3,
+          2.3
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-301.2,-100.6) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          165.4,
+          -0.0
+        ],
+        "fit": 0.865954120843509
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "62.1x61.1 at (-77.2,7.3) mm, fit 0.78",
+          "55.0x85.0 at (-150.5,47.6) mm, fit 0.82"
+        ],
+        "default": "1",
+        "top_mm": 110,
+        "goal_mm": [
+          164.0,
+          -0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-150.5,47.6) mm, fit 0.82",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "lost",
+        "payload": "55.0x85.0 at (-150.5,47.6) mm, fit 0.82"
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "64.0x63.3 at (-84.5,11.2) mm, fit 0.93"
+        ],
+        "default": "0",
+        "top_mm": 110,
+        "goal_mm": [
+          164.0,
+          -0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "64.0x63.3 at (-84.5,11.2) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "lost",
+        "payload": "64.0x63.3 at (-84.5,11.2) mm, fit 0.93"
+      },
+      {
+        "phase": "end",
+        "reason": "no visible source"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6201029",
+    "scene_seed": 6201029,
+    "family": "table_only",
+    "peak": 0,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-301.8,-99.6) mm, fit 0.75",
+          "55.0x92.0 at (-145.3,46.3) mm, fit 0.89",
+          "60.0x55.0 at (-101.8,224.6) mm, fit 0.89",
+          "60.0x85.0 at (-320.9,-26.0) mm, fit 0.80"
+        ],
+        "default": "3",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-320.9,-26.0) mm, fit 0.80",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          161.6,
+          1.2
+        ],
+        "fit": -0.9392686728076266
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6201041",
+    "scene_seed": 6201041,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-252.6,-159.9) mm, fit 0.80",
+          "60.0x85.0 at (-140.7,170.4) mm, fit 0.94",
+          "55.0x85.0 at (-184.1,-130.1) mm, fit 0.83",
+          "50.0x55.0 at (-78.1,-220.9) mm, fit 0.93"
+        ],
+        "default": "1",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-140.7,170.4) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          170.1,
+          2.2
+        ],
+        "fit": 0.9330831290111111
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-252.3,-159.7) mm, fit 0.80",
+          "50.0x55.0 at (-78.2,-220.9) mm, fit 0.93",
+          "55.0x85.0 at (-183.9,-129.8) mm, fit 0.83"
+        ],
+        "default": "0",
+        "top_mm": 85,
+        "goal_mm": [
+          167.6,
+          1.7
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-252.3,-159.7) mm, fit 0.80",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          157.6,
+          -1.4
+        ],
+        "fit": 0.858849847232493
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-161.9,-131.8) mm, fit 0.93",
+          "50.0x55.0 at (-78.3,-221.0) mm, fit 0.92"
+        ],
+        "default": "0",
+        "top_mm": 140,
+        "goal_mm": [
+          158.2,
+          -1.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-161.9,-131.8) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          164.3,
+          -1.0
+        ],
+        "fit": 0.9386105297275825
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-78.3,-221.0) mm, fit 0.93"
+        ],
+        "default": "0",
+        "top_mm": 225,
+        "goal_mm": [
+          163.2,
+          -0.7
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-78.3,-221.0) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6201041",
+    "scene_seed": 6201041,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "53.4x85.0 at (-183.7,-129.0) mm, fit 0.82",
+          "60.0x85.0 at (-140.8,169.6) mm, fit 0.93",
+          "48.3x55.0 at (-78.8,-220.5) mm, fit 0.90",
+          "50.0x55.0 at (-253.2,-160.9) mm, fit 0.80"
+        ],
+        "default": "1",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-140.8,169.6) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          162.7,
+          6.3
+        ],
+        "fit": -0.23027950731107794
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6201054",
+    "scene_seed": 6201054,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-128.9,-124.1) mm, fit 0.93",
+          "60.0x55.0 at (-249.5,109.1) mm, fit 0.93",
+          "55.0x55.0 at (-136.1,-216.8) mm, fit 0.93",
+          "55.0x85.0 at (-153.8,254.9) mm, fit 0.93"
+        ],
+        "default": "1",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-249.5,109.1) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          166.7,
+          4.3
+        ],
+        "fit": 0.9215640866876016
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-128.8,-124.1) mm, fit 0.93",
+          "55.0x55.0 at (-136.4,-216.9) mm, fit 0.92",
+          "55.0x85.0 at (-153.7,255.1) mm, fit 0.93"
+        ],
+        "default": "2",
+        "top_mm": 55,
+        "goal_mm": [
+          165.0,
+          3.2
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-153.7,255.1) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          167.3,
+          3.9
+        ],
+        "fit": 0.9152957212525041
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-128.9,-124.1) mm, fit 0.93",
+          "55.0x55.0 at (-136.2,-216.7) mm, fit 0.92"
+        ],
+        "default": "1",
+        "top_mm": 140,
+        "goal_mm": [
+          165.5,
+          2.9
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x55.0 at (-136.2,-216.7) mm, fit 0.92",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          162.7,
+          3.0
+        ],
+        "fit": 0.9495566959770397
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-128.7,-123.7) mm, fit 0.94"
+        ],
+        "default": "0",
+        "top_mm": 195,
+        "goal_mm": [
+          162.0,
+          2.2
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x85.0 at (-128.7,-123.7) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6201054",
+    "scene_seed": 6201054,
+    "family": "table_only",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-128.8,-124.1) mm, fit 0.92",
+          "53.5x55.0 at (-136.1,-217.2) mm, fit 0.90",
+          "58.4x55.0 at (-249.9,109.4) mm, fit 0.92",
+          "55.0x85.0 at (-153.9,255.1) mm, fit 0.93"
+        ],
+        "default": "2",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "58.4x55.0 at (-249.9,109.4) mm, fit 0.92",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          165.7,
+          7.3
+        ],
+        "fit": 0.830058020529973
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-128.9,-124.0) mm, fit 0.92",
+          "53.1x55.0 at (-136.3,-217.4) mm, fit 0.89",
+          "55.0x85.0 at (-153.7,255.4) mm, fit 0.93"
+        ],
+        "default": "2",
+        "top_mm": 55,
+        "goal_mm": [
+          164.3,
+          5.5
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-153.7,255.4) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          170.5,
+          3.8
+        ],
+        "fit": 0.8959778611885315
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-128.8,-124.2) mm, fit 0.92",
+          "53.6x55.0 at (-136.1,-217.2) mm, fit 0.91"
+        ],
+        "default": "1",
+        "top_mm": 140,
+        "goal_mm": [
+          167.9,
+          2.9
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "53.6x55.0 at (-136.1,-217.2) mm, fit 0.91",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          164.8,
+          -2.6
+        ],
+        "fit": 0.9673817800590861
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x85.0 at (-129.1,-123.6) mm, fit 0.92"
+        ],
+        "default": "0",
+        "top_mm": 195,
+        "goal_mm": [
+          163.6,
+          -2.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x85.0 at (-129.1,-123.6) mm, fit 0.92",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "free-6201069",
+    "scene_seed": 6201069,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-240.3,-186.7) mm, fit 0.84",
+          "58.7x55.0 at (-236.3,146.7) mm, fit 0.82",
+          "50.0x55.0 at (-337.1,-148.6) mm, fit 0.78",
+          "50.0x85.0 at (-305.7,183.7) mm, fit 0.82"
+        ],
+        "default": "2",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-337.1,-148.6) mm, fit 0.78",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          167.9,
+          7.6
+        ],
+        "fit": 0.923034601300901
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "58.7x55.0 at (-236.3,146.8) mm, fit 0.82",
+          "55.0x85.0 at (-240.5,-187.0) mm, fit 0.93",
+          "50.0x85.0 at (-305.7,183.7) mm, fit 0.82"
+        ],
+        "default": "1",
+        "top_mm": 55,
+        "goal_mm": [
+          165.9,
+          5.7
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-240.5,-187.0) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          172.7,
+          6.5
+        ],
+        "fit": 0.9407807519586828
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "58.7x55.0 at (-236.3,146.8) mm, fit 0.82",
+          "50.0x85.0 at (-305.7,183.7) mm, fit 0.82"
+        ],
+        "default": "1",
+        "top_mm": 140,
+        "goal_mm": [
+          169.5,
+          4.9
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x85.0 at (-305.7,183.7) mm, fit 0.82",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "lost",
+        "payload": "50.0x85.0 at (-305.7,183.7) mm, fit 0.82"
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x55.0 at (-236.1,149.1) mm, fit 0.93",
+          "63.2x55.0 at (-139.0,17.9) mm, fit 0.81"
+        ],
+        "default": "1",
+        "top_mm": 140,
+        "goal_mm": [
+          169.5,
+          4.9
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "63.2x55.0 at (-139.0,17.9) mm, fit 0.81",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          168.2,
+          3.3
+        ],
+        "fit": 0.8760417659533057
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x55.0 at (-236.3,149.3) mm, fit 0.93"
+        ],
+        "default": "0",
+        "top_mm": 195,
+        "goal_mm": [
+          166.2,
+          2.5
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-236.3,149.3) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6201069",
+    "scene_seed": 6201069,
+    "family": "table_only",
+    "peak": 2,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-240.9,-187.3) mm, fit 0.83",
+          "50.0x55.0 at (-336.9,-147.7) mm, fit 0.77",
+          "57.4x58.3 at (-237.3,146.7) mm, fit 0.77",
+          "50.0x85.0 at (-305.4,184.5) mm, fit 0.80"
+        ],
+        "default": "1",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-336.9,-147.7) mm, fit 0.77",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          166.4,
+          4.6
+        ],
+        "fit": 0.44581508766113326
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-240.8,-187.4) mm, fit 0.92",
+          "57.5x58.2 at (-237.3,146.8) mm, fit 0.78",
+          "50.0x85.0 at (-305.4,184.5) mm, fit 0.80"
+        ],
+        "default": "0",
+        "top_mm": 55,
+        "goal_mm": [
+          164.8,
+          3.5
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-240.8,-187.4) mm, fit 0.92",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          173.4,
+          8.6
+        ],
+        "fit": 0.9395622660712236
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "57.5x58.3 at (-237.4,146.8) mm, fit 0.77",
+          "50.0x85.0 at (-305.4,184.5) mm, fit 0.80"
+        ],
+        "default": "1",
+        "top_mm": 140,
+        "goal_mm": [
+          170.0,
+          6.4
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x85.0 at (-305.4,184.5) mm, fit 0.80",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "lost",
+        "payload": "50.0x85.0 at (-305.4,184.5) mm, fit 0.80"
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "56.4x51.2 at (-196.6,79.1) mm, fit 0.63"
+        ],
+        "default": "0",
+        "top_mm": 140,
+        "goal_mm": [
+          170.0,
+          6.4
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "56.4x51.2 at (-196.6,79.1) mm, fit 0.63",
+        "visible": false,
+        "default": "recover"
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x55.0 at (-227.6,159.5) mm, fit 0.36",
+          "50.0x79.1 at (-235.5,64.9) mm, fit 0.57"
+        ],
+        "default": "1",
+        "top_mm": 140,
+        "goal_mm": [
+          170.0,
+          6.4
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x79.1 at (-235.5,64.9) mm, fit 0.57",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "lost",
+        "payload": "50.0x79.1 at (-235.5,64.9) mm, fit 0.57"
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x55.0 at (-224.3,157.6) mm, fit 0.90"
+        ],
+        "default": "0",
+        "top_mm": 140,
+        "goal_mm": [
+          170.0,
+          6.4
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-224.3,157.6) mm, fit 0.90",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "free-6201070",
+    "scene_seed": 6201070,
+    "family": "free",
+    "peak": 3,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "61.6x85.0 at (-313.0,12.4) mm, fit 0.71",
+          "50.0x55.0 at (-166.1,181.1) mm, fit 0.89",
+          "55.0x85.0 at (-265.3,84.7) mm, fit 0.63"
+        ],
+        "default": "0",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "61.6x85.0 at (-313.0,12.4) mm, fit 0.71",
+        "visible": false,
+        "default": "recover"
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-165.9,181.0) mm, fit 0.83",
+          "53.1x85.0 at (-254.7,95.0) mm, fit 0.86",
+          "64.0x85.0 at (-351.3,10.1) mm, fit 0.61",
+          "55.0x55.0 at (-356.8,88.9) mm, fit 0.33"
+        ],
+        "default": "3",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x55.0 at (-356.8,88.9) mm, fit 0.33",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          163.7,
+          7.8
+        ],
+        "fit": 0.903576891884581
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "53.2x85.0 at (-254.7,94.9) mm, fit 0.88",
+          "50.0x55.0 at (-166.0,180.9) mm, fit 0.83",
+          "64.0x82.1 at (-359.5,-27.4) mm, fit 0.90"
+        ],
+        "default": "2",
+        "top_mm": 55,
+        "goal_mm": [
+          162.8,
+          5.9
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "64.0x82.1 at (-359.5,-27.4) mm, fit 0.90",
+        "visible": false,
+        "default": "recover"
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "53.2x85.0 at (-254.6,94.7) mm, fit 0.88",
+          "50.0x55.0 at (-166.0,180.9) mm, fit 0.83"
+        ],
+        "default": "0",
+        "top_mm": 55,
+        "goal_mm": [
+          162.8,
+          5.9
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "53.2x85.0 at (-254.6,94.7) mm, fit 0.88",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          159.5,
+          7.9
+        ],
+        "fit": 0.9832763431298285
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-165.9,180.9) mm, fit 0.92"
+        ],
+        "default": "0",
+        "top_mm": 140,
+        "goal_mm": [
+          159.7,
+          6.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-165.9,180.9) mm, fit 0.92",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          163.3,
+          7.1
+        ],
+        "fit": 0.95233807329291
+      },
+      {
+        "phase": "end",
+        "reason": "no visible source"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6201070",
+    "scene_seed": 6201070,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "62.6x82.3 at (-313.1,13.7) mm, fit 0.70",
+          "50.0x55.0 at (-165.6,182.3) mm, fit 0.81",
+          "55.0x85.0 at (-266.5,86.2) mm, fit 0.60"
+        ],
+        "default": "0",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "62.6x82.3 at (-313.1,13.7) mm, fit 0.70",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "lost",
+        "payload": "62.6x82.3 at (-313.1,13.7) mm, fit 0.70"
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "64.0x85.0 at (-356.0,11.7) mm, fit 0.94",
+          "53.4x85.0 at (-254.1,94.1) mm, fit 0.89",
+          "47.3x55.0 at (-164.4,182.0) mm, fit 0.77"
+        ],
+        "default": "0",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "64.0x85.0 at (-356.0,11.7) mm, fit 0.94",
+        "visible": false,
+        "default": "recover"
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-254.4,95.0) mm, fit 0.86",
+          "58.3x55.0 at (-354.3,94.5) mm, fit 0.88",
+          "46.8x55.0 at (-164.1,182.0) mm, fit 0.76"
+        ],
+        "default": "1",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "58.3x55.0 at (-354.3,94.5) mm, fit 0.88",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "lost",
+        "payload": "58.3x55.0 at (-354.3,94.5) mm, fit 0.88"
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "53.2x85.0 at (-253.9,93.7) mm, fit 0.87",
+          "48.0x55.0 at (-164.7,181.6) mm, fit 0.78"
+        ],
+        "default": "0",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "53.2x85.0 at (-253.9,93.7) mm, fit 0.87",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          160.1,
+          2.6
+        ],
+        "fit": 0.3723636720355974
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6201080",
+    "scene_seed": 6201080,
+    "family": "free",
+    "peak": 4,
+    "success": true,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x55.0 at (-332.7,-117.9) mm, fit 0.94",
+          "50.0x55.0 at (-218.5,-214.4) mm, fit 0.94",
+          "55.0x85.0 at (-182.5,49.3) mm, fit 0.93",
+          "55.0x85.0 at (-88.7,223.7) mm, fit 0.91"
+        ],
+        "default": "0",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-332.7,-117.9) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          177.4,
+          10.6
+        ],
+        "fit": 0.9216384954138185
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-218.4,-214.2) mm, fit 0.94",
+          "55.0x85.0 at (-182.5,49.3) mm, fit 0.93",
+          "55.0x85.0 at (-88.7,223.7) mm, fit 0.92"
+        ],
+        "default": "0",
+        "top_mm": 55,
+        "goal_mm": [
+          173.0,
+          8.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-218.4,-214.2) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          178.2,
+          12.4
+        ],
+        "fit": 0.9535137040409417
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-182.4,49.3) mm, fit 0.93",
+          "55.0x85.0 at (-88.7,223.7) mm, fit 0.92"
+        ],
+        "default": "0",
+        "top_mm": 110,
+        "goal_mm": [
+          173.7,
+          9.3
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-182.4,49.3) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          181.1,
+          9.5
+        ],
+        "fit": 0.9363596794450239
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-88.8,223.8) mm, fit 0.93"
+        ],
+        "default": "0",
+        "top_mm": 195,
+        "goal_mm": [
+          175.8,
+          7.2
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-88.8,223.8) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6201080",
+    "scene_seed": 6201080,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-88.6,223.9) mm, fit 0.91",
+          "60.0x55.0 at (-332.7,-118.1) mm, fit 0.94",
+          "50.0x55.0 at (-219.2,-214.9) mm, fit 0.93",
+          "55.0x85.0 at (-182.4,48.1) mm, fit 0.93"
+        ],
+        "default": "1",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-332.7,-118.1) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          162.8,
+          5.5
+        ],
+        "fit": 0.2473748231382186
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "free-6201082",
+    "scene_seed": 6201082,
+    "family": "free",
+    "peak": 3,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x55.0 at (-215.6,70.6) mm, fit 0.65",
+          "55.0x85.0 at (-167.5,-204.0) mm, fit 0.71",
+          "55.0x85.0 at (-212.5,145.2) mm, fit 0.68",
+          "50.0x55.0 at (-102.6,-191.5) mm, fit 0.56"
+        ],
+        "default": "1",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-167.5,-204.0) mm, fit 0.71",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          166.6,
+          3.2
+        ],
+        "fit": 0.9350513498062526
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x55.0 at (-215.5,70.8) mm, fit 0.65",
+          "50.0x55.0 at (-109.2,-198.8) mm, fit 0.94",
+          "55.0x85.0 at (-212.5,145.2) mm, fit 0.68"
+        ],
+        "default": "1",
+        "top_mm": 85,
+        "goal_mm": [
+          165.0,
+          2.4
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-109.2,-198.8) mm, fit 0.94",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          173.9,
+          9.4
+        ],
+        "fit": 0.9325115501749183
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x55.0 at (-215.5,70.8) mm, fit 0.65",
+          "55.0x85.0 at (-212.5,145.2) mm, fit 0.68"
+        ],
+        "default": "0",
+        "top_mm": 140,
+        "goal_mm": [
+          170.4,
+          7.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-215.5,70.8) mm, fit 0.65",
+        "visible": false,
+        "default": "recover"
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "61.4x55.0 at (-239.8,88.4) mm, fit 0.68",
+          "51.7x85.0 at (-193.7,151.0) mm, fit 0.68"
+        ],
+        "default": "1",
+        "top_mm": 140,
+        "goal_mm": [
+          170.4,
+          7.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "51.7x85.0 at (-193.7,151.0) mm, fit 0.68",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          168.9,
+          5.7
+        ],
+        "fit": 0.7395036408585025
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "56.9x55.0 at (-241.0,84.3) mm, fit 0.86"
+        ],
+        "default": "0",
+        "top_mm": 225,
+        "goal_mm": [
+          166.7,
+          4.3
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "56.9x55.0 at (-241.0,84.3) mm, fit 0.86",
+        "visible": false,
+        "default": "recover"
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "58.5x58.8 at (-288.8,102.7) mm, fit 0.81"
+        ],
+        "default": "0",
+        "top_mm": 225,
+        "goal_mm": [
+          166.7,
+          4.3
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "58.5x58.8 at (-288.8,102.7) mm, fit 0.81",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "lost",
+        "payload": "58.5x58.8 at (-288.8,102.7) mm, fit 0.81"
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x60.3 at (-128.6,49.3) mm, fit 0.93"
+        ],
+        "default": "0",
+        "top_mm": 225,
+        "goal_mm": [
+          166.7,
+          4.3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table_only-6201082",
+    "scene_seed": 6201082,
+    "family": "table_only",
+    "peak": 3,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-167.4,-204.1) mm, fit 0.70",
+          "55.0x85.0 at (-212.1,145.7) mm, fit 0.68",
+          "60.0x55.0 at (-215.4,70.4) mm, fit 0.65",
+          "48.2x51.3 at (-105.4,-191.2) mm, fit 0.29"
+        ],
+        "default": "0",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x85.0 at (-167.4,-204.1) mm, fit 0.70",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          170.1,
+          -3.4
+        ],
+        "fit": 0.7743998165184321
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-212.1,145.8) mm, fit 0.69",
+          "60.0x55.0 at (-215.9,69.3) mm, fit 0.67",
+          "47.3x55.0 at (-109.8,-198.7) mm, fit 0.79"
+        ],
+        "default": "2",
+        "top_mm": 85,
+        "goal_mm": [
+          167.5,
+          -2.6
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "47.3x55.0 at (-109.8,-198.7) mm, fit 0.79",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          166.5,
+          -0.1
+        ],
+        "fit": 0.7067693179907841
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-212.2,145.7) mm, fit 0.68",
+          "60.0x55.0 at (-215.6,70.0) mm, fit 0.66"
+        ],
+        "default": "1",
+        "top_mm": 140,
+        "goal_mm": [
+          164.9,
+          -0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x55.0 at (-215.6,70.0) mm, fit 0.66",
+        "visible": false,
+        "default": "recover"
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x59.2 at (-237.2,93.5) mm, fit 0.60",
+          "46.0x85.0 at (-199.3,151.8) mm, fit 0.50"
+        ],
+        "default": "1",
+        "top_mm": 140,
+        "goal_mm": [
+          164.9,
+          -0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "46.0x85.0 at (-199.3,151.8) mm, fit 0.50",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          159.6,
+          4.5
+        ],
+        "fit": 1.0435230706222007
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x60.0 at (-240.2,88.7) mm, fit 0.83"
+        ],
+        "default": "0",
+        "top_mm": 225,
+        "goal_mm": [
+          159.7,
+          3.4
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x60.0 at (-240.2,88.7) mm, fit 0.83",
+        "visible": false,
+        "default": "recover"
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "62.3x59.5 at (-283.2,105.4) mm, fit 0.63"
+        ],
+        "default": "0",
+        "top_mm": 225,
+        "goal_mm": [
+          159.7,
+          3.4
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "62.3x59.5 at (-283.2,105.4) mm, fit 0.63",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "lost",
+        "payload": "62.3x59.5 at (-283.2,105.4) mm, fit 0.63"
+      },
+      {
+        "phase": "end",
+        "reason": "no visible source"
+      }
+    ]
+  },
+  {
+    "id": "free-6201084",
+    "scene_seed": 6201084,
+    "family": "free",
+    "peak": 3,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-217.4,116.3) mm, fit 0.93",
+          "55.0x85.0 at (-161.9,-229.7) mm, fit 0.94",
+          "55.0x55.0 at (-285.1,-239.3) mm, fit 0.93",
+          "60.0x85.0 at (-99.9,184.9) mm, fit 0.94"
+        ],
+        "default": "2",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x55.0 at (-285.1,-239.3) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          158.3,
+          10.6
+        ],
+        "fit": 0.9316569755191303
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "50.0x55.0 at (-217.4,116.4) mm, fit 0.93",
+          "55.0x85.0 at (-161.9,-229.6) mm, fit 0.94",
+          "60.0x85.0 at (-99.9,184.9) mm, fit 0.93"
+        ],
+        "default": "0",
+        "top_mm": 55,
+        "goal_mm": [
+          158.7,
+          8.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "50.0x55.0 at (-217.4,116.4) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          167.7,
+          12.2
+        ],
+        "fit": 0.9162045660666568
+      },
+      {
+        "phase": "choose",
+        "candidates": [
+          "55.0x85.0 at (-161.9,-229.7) mm, fit 0.95",
+          "60.0x85.0 at (-100.0,184.9) mm, fit 0.93"
+        ],
+        "default": "1",
+        "top_mm": 110,
+        "goal_mm": [
+          165.8,
+          9.2
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "60.0x85.0 at (-100.0,184.9) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          169.3,
+          -1.6
+        ],
+        "fit": -0.5231395976614567
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  },
+  {
+    "id": "table_only-6201084",
+    "scene_seed": 6201084,
+    "family": "table_only",
+    "peak": 1,
+    "success": false,
+    "events": [
+      {
+        "phase": "choose",
+        "candidates": [
+          "60.0x85.0 at (-99.1,185.5) mm, fit 0.93",
+          "52.1x79.8 at (-163.7,-229.4) mm, fit 0.68",
+          "55.0x55.0 at (-285.0,-239.3) mm, fit 0.93",
+          "50.0x65.0 at (-217.1,117.4) mm, fit 0.88"
+        ],
+        "default": "2",
+        "top_mm": 0,
+        "goal_mm": [
+          160.0,
+          0.0
+        ]
+      },
+      {
+        "phase": "check",
+        "payload": "55.0x55.0 at (-285.0,-239.3) mm, fit 0.93",
+        "visible": true,
+        "default": "place"
+      },
+      {
+        "phase": "verify",
+        "center_mm": [
+          158.8,
+          9.3
+        ],
+        "fit": 0.024899457604791335
+      },
+      {
+        "phase": "end",
+        "reason": "unverified placement"
+      }
+    ]
+  }
+]

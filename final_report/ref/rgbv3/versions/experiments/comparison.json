@@ -1,0 +1,633 @@
+{
+  "test": {
+    "original": {
+      "n": 20,
+      "v2": {
+        "full": 17,
+        "peak": 3.95,
+        "stable": 3.8
+      },
+      "v3": {
+        "full": 17,
+        "peak": 3.95,
+        "stable": 3.95
+      },
+      "gains": [
+        "original-6200644-physical-n4-free"
+      ],
+      "regressions": [
+        "original-6200634-physical-n4-one-sided"
+      ],
+      "delta_ci95": [
+        -0.15,
+        0.15
+      ]
+    },
+    "random": {
+      "n": 20,
+      "v2": {
+        "full": 0,
+        "peak": 0.85,
+        "stable": 0.8
+      },
+      "v3": {
+        "full": 18,
+        "peak": 4.0,
+        "stable": 3.95
+      },
+      "gains": [
+        "random-6200520-physical-n4-jitter",
+        "random-6200524-physical-n4-cluster",
+        "random-6200530-physical-n4-one-sided",
+        "random-6200546-physical-n4-free",
+        "random-6200560-physical-n4-jitter",
+        "random-6200563-physical-n4-cluster",
+        "random-6200578-physical-n4-one-sided",
+        "random-6200579-physical-n4-free",
+        "random-6200594-physical-n4-jitter",
+        "random-6200606-physical-n4-cluster",
+        "random-6200634-physical-n4-one-sided",
+        "random-6200644-physical-n4-free",
+        "random-6200645-physical-n4-jitter",
+        "random-6200652-physical-n4-cluster",
+        "random-6200714-physical-n4-jitter",
+        "random-6200720-physical-n4-cluster",
+        "random-6200726-physical-n4-one-sided",
+        "random-6200728-physical-n4-free"
+      ],
+      "regressions": [],
+      "delta_ci95": [
+        0.75,
+        1.0
+      ]
+    },
+    "changed": {
+      "n": 180,
+      "v2": {
+        "full": 46,
+        "peak": 1.4555555555555555,
+        "stable": 1.4222222222222223
+      },
+      "v3": {
+        "full": 155,
+        "peak": 3.9444444444444446,
+        "stable": 3.8722222222222222
+      },
+      "gains": [
+        "random-6200520-physical-n4-jitter",
+        "palette-6200520-physical-n4-jitter",
+        "texture-6200520-physical-n4-jitter",
+        "light-6200520-physical-n4-jitter",
+        "combined-6200520-physical-n4-jitter",
+        "waves-6200520-physical-n4-jitter",
+        "random-6200524-physical-n4-cluster",
+        "palette-6200524-physical-n4-cluster",
+        "identical-6200524-physical-n4-cluster",
+        "texture-6200524-physical-n4-cluster",
+        "background-6200524-physical-n4-cluster",
+        "combined-6200524-physical-n4-cluster",
+        "waves-6200524-physical-n4-cluster",
+        "random-6200530-physical-n4-one-sided",
+        "palette-6200530-physical-n4-one-sided",
+        "identical-6200530-physical-n4-one-sided",
+        "texture-6200530-physical-n4-one-sided",
+        "combined-6200530-physical-n4-one-sided",
+        "waves-6200530-physical-n4-one-sided",
+        "random-6200546-physical-n4-free",
+        "palette-6200546-physical-n4-free",
+        "identical-6200546-physical-n4-free",
+        "texture-6200546-physical-n4-free",
+        "combined-6200546-physical-n4-free",
+        "random-6200560-physical-n4-jitter",
+        "palette-6200560-physical-n4-jitter",
+        "identical-6200560-physical-n4-jitter",
+        "texture-6200560-physical-n4-jitter",
+        "light-6200560-physical-n4-jitter",
+        "combined-6200560-physical-n4-jitter",
+        "waves-6200560-physical-n4-jitter",
+        "random-6200563-physical-n4-cluster",
+        "palette-6200563-physical-n4-cluster",
+        "identical-6200563-physical-n4-cluster",
+        "texture-6200563-physical-n4-cluster",
+        "light-6200563-physical-n4-cluster",
+        "combined-6200563-physical-n4-cluster",
+        "waves-6200563-physical-n4-cluster",
+        "random-6200578-physical-n4-one-sided",
+        "palette-6200578-physical-n4-one-sided",
+        "identical-6200578-physical-n4-one-sided",
+        "texture-6200578-physical-n4-one-sided",
+        "combined-6200578-physical-n4-one-sided",
+        "waves-6200578-physical-n4-one-sided",
+        "random-6200579-physical-n4-free",
+        "palette-6200579-physical-n4-free",
+        "identical-6200579-physical-n4-free",
+        "texture-6200579-physical-n4-free",
+        "background-6200579-physical-n4-free",
+        "combined-6200579-physical-n4-free",
+        "waves-6200579-physical-n4-free",
+        "random-6200594-physical-n4-jitter",
+        "palette-6200594-physical-n4-jitter",
+        "identical-6200594-physical-n4-jitter",
+        "texture-6200594-physical-n4-jitter",
+        "background-6200594-physical-n4-jitter",
+        "combined-6200594-physical-n4-jitter",
+        "waves-6200594-physical-n4-jitter",
+        "random-6200606-physical-n4-cluster",
+        "waves-6200606-physical-n4-cluster",
+        "random-6200634-physical-n4-one-sided",
+        "palette-6200634-physical-n4-one-sided",
+        "identical-6200634-physical-n4-one-sided",
+        "texture-6200634-physical-n4-one-sided",
+        "combined-6200634-physical-n4-one-sided",
+        "waves-6200634-physical-n4-one-sided",
+        "random-6200644-physical-n4-free",
+        "palette-6200644-physical-n4-free",
+        "texture-6200644-physical-n4-free",
+        "light-6200644-physical-n4-free",
+        "waves-6200644-physical-n4-free",
+        "random-6200645-physical-n4-jitter",
+        "palette-6200645-physical-n4-jitter",
+        "texture-6200645-physical-n4-jitter",
+        "background-6200645-physical-n4-jitter",
+        "combined-6200645-physical-n4-jitter",
+        "waves-6200645-physical-n4-jitter",
+        "random-6200652-physical-n4-cluster",
+        "palette-6200652-physical-n4-cluster",
+        "identical-6200652-physical-n4-cluster",
+        "texture-6200652-physical-n4-cluster",
+        "light-6200652-physical-n4-cluster",
+        "combined-6200652-physical-n4-cluster",
+        "waves-6200652-physical-n4-cluster",
+        "palette-6200691-physical-n4-free",
+        "identical-6200691-physical-n4-free",
+        "texture-6200691-physical-n4-free",
+        "background-6200691-physical-n4-free",
+        "size-6200691-physical-n4-free",
+        "combined-6200691-physical-n4-free",
+        "waves-6200691-physical-n4-free",
+        "random-6200714-physical-n4-jitter",
+        "palette-6200714-physical-n4-jitter",
+        "identical-6200714-physical-n4-jitter",
+        "texture-6200714-physical-n4-jitter",
+        "combined-6200714-physical-n4-jitter",
+        "waves-6200714-physical-n4-jitter",
+        "random-6200720-physical-n4-cluster",
+        "palette-6200720-physical-n4-cluster",
+        "identical-6200720-physical-n4-cluster",
+        "texture-6200720-physical-n4-cluster",
+        "combined-6200720-physical-n4-cluster",
+        "waves-6200720-physical-n4-cluster",
+        "random-6200726-physical-n4-one-sided",
+        "palette-6200726-physical-n4-one-sided",
+        "identical-6200726-physical-n4-one-sided",
+        "texture-6200726-physical-n4-one-sided",
+        "background-6200726-physical-n4-one-sided",
+        "combined-6200726-physical-n4-one-sided",
+        "random-6200728-physical-n4-free",
+        "palette-6200728-physical-n4-free",
+        "identical-6200728-physical-n4-free",
+        "texture-6200728-physical-n4-free",
+        "background-6200728-physical-n4-free",
+        "combined-6200728-physical-n4-free",
+        "waves-6200728-physical-n4-free"
+      ],
+      "regressions": [
+        "size-6200546-physical-n4-free",
+        "size-6200560-physical-n4-jitter",
+        "size-6200578-physical-n4-one-sided",
+        "identical-6200606-physical-n4-cluster",
+        "background-6200606-physical-n4-cluster",
+        "light-6200606-physical-n4-cluster",
+        "background-6200634-physical-n4-one-sided"
+      ],
+      "delta_ci95": [
+        0.48888888888888893,
+        0.6944444444444445
+      ]
+    },
+    "repainted": {
+      "n": 100,
+      "v2": {
+        "full": 4,
+        "peak": 0.58,
+        "stable": 0.57
+      },
+      "v3": {
+        "full": 89,
+        "peak": 3.96,
+        "stable": 3.9
+      },
+      "gains": [
+        "random-6200520-physical-n4-jitter",
+        "palette-6200520-physical-n4-jitter",
+        "texture-6200520-physical-n4-jitter",
+        "waves-6200520-physical-n4-jitter",
+        "random-6200524-physical-n4-cluster",
+        "palette-6200524-physical-n4-cluster",
+        "identical-6200524-physical-n4-cluster",
+        "texture-6200524-physical-n4-cluster",
+        "waves-6200524-physical-n4-cluster",
+        "random-6200530-physical-n4-one-sided",
+        "palette-6200530-physical-n4-one-sided",
+        "identical-6200530-physical-n4-one-sided",
+        "texture-6200530-physical-n4-one-sided",
+        "waves-6200530-physical-n4-one-sided",
+        "random-6200546-physical-n4-free",
+        "palette-6200546-physical-n4-free",
+        "identical-6200546-physical-n4-free",
+        "texture-6200546-physical-n4-free",
+        "random-6200560-physical-n4-jitter",
+        "palette-6200560-physical-n4-jitter",
+        "identical-6200560-physical-n4-jitter",
+        "texture-6200560-physical-n4-jitter",
+        "waves-6200560-physical-n4-jitter",
+        "random-6200563-physical-n4-cluster",
+        "palette-6200563-physical-n4-cluster",
+        "identical-6200563-physical-n4-cluster",
+        "texture-6200563-physical-n4-cluster",
+        "waves-6200563-physical-n4-cluster",
+        "random-6200578-physical-n4-one-sided",
+        "palette-6200578-physical-n4-one-sided",
+        "identical-6200578-physical-n4-one-sided",
+        "texture-6200578-physical-n4-one-sided",
+        "waves-6200578-physical-n4-one-sided",
+        "random-6200579-physical-n4-free",
+        "palette-6200579-physical-n4-free",
+        "identical-6200579-physical-n4-free",
+        "texture-6200579-physical-n4-free",
+        "waves-6200579-physical-n4-free",
+        "random-6200594-physical-n4-jitter",
+        "palette-6200594-physical-n4-jitter",
+        "identical-6200594-physical-n4-jitter",
+        "texture-6200594-physical-n4-jitter",
+        "waves-6200594-physical-n4-jitter",
+        "random-6200606-physical-n4-cluster",
+        "waves-6200606-physical-n4-cluster",
+        "random-6200634-physical-n4-one-sided",
+        "palette-6200634-physical-n4-one-sided",
+        "identical-6200634-physical-n4-one-sided",
+        "texture-6200634-physical-n4-one-sided",
+        "waves-6200634-physical-n4-one-sided",
+        "random-6200644-physical-n4-free",
+        "palette-6200644-physical-n4-free",
+        "texture-6200644-physical-n4-free",
+        "waves-6200644-physical-n4-free",
+        "random-6200645-physical-n4-jitter",
+        "palette-6200645-physical-n4-jitter",
+        "texture-6200645-physical-n4-jitter",
+        "waves-6200645-physical-n4-jitter",
+        "random-6200652-physical-n4-cluster",
+        "palette-6200652-physical-n4-cluster",
+        "identical-6200652-physical-n4-cluster",
+        "texture-6200652-physical-n4-cluster",
+        "waves-6200652-physical-n4-cluster",
+        "palette-6200691-physical-n4-free",
+        "identical-6200691-physical-n4-free",
+        "texture-6200691-physical-n4-free",
+        "waves-6200691-physical-n4-free",
+        "random-6200714-physical-n4-jitter",
+        "palette-6200714-physical-n4-jitter",
+        "identical-6200714-physical-n4-jitter",
+        "texture-6200714-physical-n4-jitter",
+        "waves-6200714-physical-n4-jitter",
+        "random-6200720-physical-n4-cluster",
+        "palette-6200720-physical-n4-cluster",
+        "identical-6200720-physical-n4-cluster",
+        "texture-6200720-physical-n4-cluster",
+        "waves-6200720-physical-n4-cluster",
+        "random-6200726-physical-n4-one-sided",
+        "palette-6200726-physical-n4-one-sided",
+        "identical-6200726-physical-n4-one-sided",
+        "texture-6200726-physical-n4-one-sided",
+        "random-6200728-physical-n4-free",
+        "palette-6200728-physical-n4-free",
+        "identical-6200728-physical-n4-free",
+        "texture-6200728-physical-n4-free",
+        "waves-6200728-physical-n4-free"
+      ],
+      "regressions": [
+        "identical-6200606-physical-n4-cluster"
+      ],
+      "delta_ci95": [
+        0.72,
+        0.95
+      ]
+    },
+    "palette": {
+      "n": 20,
+      "v2": {
+        "full": 0,
+        "peak": 0.0,
+        "stable": 0.0
+      },
+      "v3": {
+        "full": 18,
+        "peak": 3.95,
+        "stable": 3.75
+      },
+      "gains": [
+        "palette-6200520-physical-n4-jitter",
+        "palette-6200524-physical-n4-cluster",
+        "palette-6200530-physical-n4-one-sided",
+        "palette-6200546-physical-n4-free",
+        "palette-6200560-physical-n4-jitter",
+        "palette-6200563-physical-n4-cluster",
+        "palette-6200578-physical-n4-one-sided",
+        "palette-6200579-physical-n4-free",
+        "palette-6200594-physical-n4-jitter",
+        "palette-6200634-physical-n4-one-sided",
+        "palette-6200644-physical-n4-free",
+        "palette-6200645-physical-n4-jitter",
+        "palette-6200652-physical-n4-cluster",
+        "palette-6200691-physical-n4-free",
+        "palette-6200714-physical-n4-jitter",
+        "palette-6200720-physical-n4-cluster",
+        "palette-6200726-physical-n4-one-sided",
+        "palette-6200728-physical-n4-free"
+      ],
+      "regressions": [],
+      "delta_ci95": [
+        0.75,
+        1.0
+      ]
+    },
+    "identical": {
+      "n": 20,
+      "v2": {
+        "full": 4,
+        "peak": 1.1,
+        "stable": 1.1
+      },
+      "v3": {
+        "full": 18,
+        "peak": 4.0,
+        "stable": 4.0
+      },
+      "gains": [
+        "identical-6200524-physical-n4-cluster",
+        "identical-6200530-physical-n4-one-sided",
+        "identical-6200546-physical-n4-free",
+        "identical-6200560-physical-n4-jitter",
+        "identical-6200563-physical-n4-cluster",
+        "identical-6200578-physical-n4-one-sided",
+        "identical-6200579-physical-n4-free",
+        "identical-6200594-physical-n4-jitter",
+        "identical-6200634-physical-n4-one-sided",
+        "identical-6200652-physical-n4-cluster",
+        "identical-6200691-physical-n4-free",
+        "identical-6200714-physical-n4-jitter",
+        "identical-6200720-physical-n4-cluster",
+        "identical-6200726-physical-n4-one-sided",
+        "identical-6200728-physical-n4-free"
+      ],
+      "regressions": [
+        "identical-6200606-physical-n4-cluster"
+      ],
+      "delta_ci95": [
+        0.45,
+        0.9
+      ]
+    },
+    "texture": {
+      "n": 20,
+      "v2": {
+        "full": 0,
+        "peak": 0.4,
+        "stable": 0.4
+      },
+      "v3": {
+        "full": 18,
+        "peak": 4.0,
+        "stable": 4.0
+      },
+      "gains": [
+        "texture-6200520-physical-n4-jitter",
+        "texture-6200524-physical-n4-cluster",
+        "texture-6200530-physical-n4-one-sided",
+        "texture-6200546-physical-n4-free",
+        "texture-6200560-physical-n4-jitter",
+        "texture-6200563-physical-n4-cluster",
+        "texture-6200578-physical-n4-one-sided",
+        "texture-6200579-physical-n4-free",
+        "texture-6200594-physical-n4-jitter",
+        "texture-6200634-physical-n4-one-sided",
+        "texture-6200644-physical-n4-free",
+        "texture-6200645-physical-n4-jitter",
+        "texture-6200652-physical-n4-cluster",
+        "texture-6200691-physical-n4-free",
+        "texture-6200714-physical-n4-jitter",
+        "texture-6200720-physical-n4-cluster",
+        "texture-6200726-physical-n4-one-sided",
+        "texture-6200728-physical-n4-free"
+      ],
+      "regressions": [],
+      "delta_ci95": [
+        0.75,
+        1.0
+      ]
+    },
+    "background": {
+      "n": 20,
+      "v2": {
+        "full": 12,
+        "peak": 2.85,
+        "stable": 2.8
+      },
+      "v3": {
+        "full": 17,
+        "peak": 3.9,
+        "stable": 3.9
+      },
+      "gains": [
+        "background-6200524-physical-n4-cluster",
+        "background-6200579-physical-n4-free",
+        "background-6200594-physical-n4-jitter",
+        "background-6200645-physical-n4-jitter",
+        "background-6200691-physical-n4-free",
+        "background-6200726-physical-n4-one-sided",
+        "background-6200728-physical-n4-free"
+      ],
+      "regressions": [
+        "background-6200606-physical-n4-cluster",
+        "background-6200634-physical-n4-one-sided"
+      ],
+      "delta_ci95": [
+        -0.05,
+        0.5
+      ]
+    },
+    "light": {
+      "n": 20,
+      "v2": {
+        "full": 13,
+        "peak": 3.25,
+        "stable": 3.1
+      },
+      "v3": {
+        "full": 17,
+        "peak": 3.95,
+        "stable": 3.95
+      },
+      "gains": [
+        "light-6200520-physical-n4-jitter",
+        "light-6200560-physical-n4-jitter",
+        "light-6200563-physical-n4-cluster",
+        "light-6200644-physical-n4-free",
+        "light-6200652-physical-n4-cluster"
+      ],
+      "regressions": [
+        "light-6200606-physical-n4-cluster"
+      ],
+      "delta_ci95": [
+        0.0,
+        0.45
+      ]
+    },
+    "size": {
+      "n": 20,
+      "v2": {
+        "full": 17,
+        "peak": 3.9,
+        "stable": 3.85
+      },
+      "v3": {
+        "full": 15,
+        "peak": 3.95,
+        "stable": 3.7
+      },
+      "gains": [
+        "size-6200691-physical-n4-free"
+      ],
+      "regressions": [
+        "size-6200546-physical-n4-free",
+        "size-6200560-physical-n4-jitter",
+        "size-6200578-physical-n4-one-sided"
+      ],
+      "delta_ci95": [
+        -0.3,
+        0.1
+      ]
+    },
+    "combined": {
+      "n": 20,
+      "v2": {
+        "full": 0,
+        "peak": 0.2,
+        "stable": 0.2
+      },
+      "v3": {
+        "full": 17,
+        "peak": 3.9,
+        "stable": 3.8
+      },
+      "gains": [
+        "combined-6200520-physical-n4-jitter",
+        "combined-6200524-physical-n4-cluster",
+        "combined-6200530-physical-n4-one-sided",
+        "combined-6200546-physical-n4-free",
+        "combined-6200560-physical-n4-jitter",
+        "combined-6200563-physical-n4-cluster",
+        "combined-6200578-physical-n4-one-sided",
+        "combined-6200579-physical-n4-free",
+        "combined-6200594-physical-n4-jitter",
+        "combined-6200634-physical-n4-one-sided",
+        "combined-6200645-physical-n4-jitter",
+        "combined-6200652-physical-n4-cluster",
+        "combined-6200691-physical-n4-free",
+        "combined-6200714-physical-n4-jitter",
+        "combined-6200720-physical-n4-cluster",
+        "combined-6200726-physical-n4-one-sided",
+        "combined-6200728-physical-n4-free"
+      ],
+      "regressions": [],
+      "delta_ci95": [
+        0.7,
+        1.0
+      ]
+    },
+    "waves": {
+      "n": 20,
+      "v2": {
+        "full": 0,
+        "peak": 0.55,
+        "stable": 0.55
+      },
+      "v3": {
+        "full": 17,
+        "peak": 3.85,
+        "stable": 3.8
+      },
+      "gains": [
+        "waves-6200520-physical-n4-jitter",
+        "waves-6200524-physical-n4-cluster",
+        "waves-6200530-physical-n4-one-sided",
+        "waves-6200560-physical-n4-jitter",
+        "waves-6200563-physical-n4-cluster",
+        "waves-6200578-physical-n4-one-sided",
+        "waves-6200579-physical-n4-free",
+        "waves-6200594-physical-n4-jitter",
+        "waves-6200606-physical-n4-cluster",
+        "waves-6200634-physical-n4-one-sided",
+        "waves-6200644-physical-n4-free",
+        "waves-6200645-physical-n4-jitter",
+        "waves-6200652-physical-n4-cluster",
+        "waves-6200691-physical-n4-free",
+        "waves-6200714-physical-n4-jitter",
+        "waves-6200720-physical-n4-cluster",
+        "waves-6200728-physical-n4-free"
+      ],
+      "regressions": [],
+      "delta_ci95": [
+        0.7,
+        1.0
+      ]
+    }
+  },
+  "prior": {
+    "nominal": {
+      "n": 20,
+      "v2": {
+        "full": 20,
+        "peak": 4.0,
+        "stable": 4.0
+      },
+      "v3": {
+        "full": 20,
+        "peak": 4.0,
+        "stable": 4.0
+      },
+      "gains": [],
+      "regressions": [],
+      "delta_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "ood": {
+      "n": 80,
+      "v2": {
+        "full": 77,
+        "peak": 3.9625,
+        "stable": 3.95
+      },
+      "v3": {
+        "full": 76,
+        "peak": 3.9125,
+        "stable": 3.9
+      },
+      "gains": [
+        "original-6200449-physical-n4-one-sided",
+        "original-6200505-physical-n4-free"
+      ],
+      "regressions": [
+        "original-6200305-physical-n4-cluster",
+        "original-6200501-physical-n4-one-sided",
+        "original-6200505-physical-n4-one-sided"
+      ],
+      "delta_ci95": [
+        -0.05,
+        0.025
+      ]
+    }
+  }
+}

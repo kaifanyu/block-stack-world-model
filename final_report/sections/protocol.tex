@@ -1,13 +1,13 @@
 \section{Protocol and Official Results}\label{sec:protocol}
 \paragraph{Development.}
-Development evaluation uses 100 validation scenes with sampling seeds 0 and 1, totaling 200 episodes per configuration. We report hands-free four-box success within 1,795 controls. Checkpoints and samplers were selected on these scenes. Repeating a scene with different sampling seeds does not create independent scenes. Policies with zero initial noise may repeat trajectories.
+We select checkpoints and samplers for the learned action policies on 100 scenes with sampling seeds 0 and 1. We report hands-free success over 200 episodes. Zero initial noise can yield identical trajectories across seeds.
 
 \paragraph{Official results.}
-The completed evaluation uses 300 validation scenes and seeds 0, 2, and 3. Its metric, \texttt{mean\_max\_placed}, averages each episode's peak goal-zone stack count and then averages the three seed reports. This differs from final stack count and full-tower success. Our wrapper loads the selected agent into the official Stage 5 evaluator without changing scenes, episode length, target count, or observation frequency. Visual agents receive images and their own executed actions. Privileged-state FM is evaluated separately as a diagnostic. Appendix~\ref{app:official} gives the command.
+All six visual policies use the Stage 5 evaluator on the same 300 validation scenes with seeds 0, 2 and 3. The official score, \texttt{mean\_max\_placed}, averages each episode's peak goal-zone stack count within each seed and then across seeds. A brief peak of four can fall short of the ten-control hold. Appendix~\ref{app:official} gives per-seed results and commands.
 
 \begin{table}[ht]
 \centering
-\caption{Official validation on 300 scenes and three sampling seeds. Baseline scores come from the course staff; compute ratios come from a separate timing run (see text).}\label{tab:official}
+\caption{Official validation on 300 scenes and three sampling seeds. Course staff supplied the baselines. Compute ratios use a separate 30-scene comparison. Dashes indicate missing measurements.}\label{tab:official}
 \small\begin{tabular}{@{}lrrrrr@{}}
 \toprule
 Method & Mean boxes & \shortstack{Full tower\\(\%)} & \shortstack{Mean \texttt{agent\_s}\\(s/episode)} & \shortstack{Latency\\(ms/block)} & \shortstack{Compute\\ratio}\\
@@ -19,9 +19,11 @@ RGB FM & 3.750 & 76.4 & 2.343 & 7.59 & 0.028\\
 SMWM FM & 3.719 & 72.4 & 10.729 & 34.45 & 0.162\\
 ACT-JEPA-style & 3.834 & 78.1 & 9.389 & 30.47 & 0.131\\
 TD-MPC2-style & 3.743 & 73.2 & 9.300 & 29.87 & 0.128\\
+\midrule
+RGBv3 (code policy) & \textbf{3.993} & \textbf{99.7} & \textbf{0.101} & \textbf{0.36} & --\\
 \bottomrule
 \end{tabular}
 \end{table}
-Mean \texttt{agent\_s} is agent time per episode; latency divides total agent time by the number of five-control blocks (Appendix~\ref{app:official}). These runs use six workers on GPU 0 and did not time the planner, so the compute ratio (a policy's mean \texttt{agent\_s} over the planner's on the same GPU) comes from a separate run on one RTX 5070 Ti laptop GPU with six workers, on the first 30 validation scenes with seed 0. The planner averages 137.96 s per episode; all five are far inside the $3\times$ cap.
+Each validation run uses six workers on GPU 0. We divide total agent time by the number of five-control blocks to estimate latency. The evaluator rounds episode times to 0.1 s. For the compute ratio, we separately timed the five learned policies and the planner on the first 30 scenes at seed 0 with six workers on one RTX 5070 Ti laptop GPU. All five use less than the $3\times$ cap relative to the planner's 137.96 s/episode. RGBv3 lacks a matched planner run on its RTX 5090 (Appendix~\ref{app:official}).
 
-ACT-JEPA leads peak count, while RS-IMLE leads full-tower success and measured speed. RS-IMLE uses 44\% of RGB FM's time per block. The 900 episodes reuse 300 scenes; observed rankings do not establish statistically reliable differences. Held-out evaluation is pending. The OOD studies use separate protocols, distinguished in Section~\ref{sec:ood} and Appendix~\ref{app:protocol-map}.
+RGBv3 leads both validation metrics (Table~\ref{tab:official} and Appendix Figure~\ref{fig:official-tradeoff}). It completes 299/300 towers per seed. The one failed scene peaks at two boxes and ends at one. RGBv3 exceeds RS-IMLE by 17.6 percentage points in success (95\% paired bootstrap interval 13.3 to 22.0) and ACT-JEPA by 0.159 peak boxes (0.109 to 0.213). We average seeds within each scene and resample 300 paired scenes 10,000 times. Both training data and control logic differ across methods.

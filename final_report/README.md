@@ -8,35 +8,27 @@ for unresolved submission items. The folder name does not imply submission appro
 
 ## Current revision
 
-[HANDOFF.md](HANDOFF.md) lists what branch `report-yifan` changed, where the evidence
-is, and what is still open before submission.
+The eight-page main report combines [Yifan’s revision](HANDOFF.md) with the
+[RGBv3 experiments](notes/rgbv3_revision.txt). Both handoff notes describe their
+original branches. See the [current checklist](notes/submission_checklist.txt)
+for remaining submission items.
 
-The main report is eight pages. Table 1 includes full-tower success and mean
-`agent_s` per episode; Appendix C retains the per-seed scores. Experiment B now
-maps observation history, encoder adaptation, sampler settings, combined student
-training, inference noise, and rollout training to recorded development results.
-Appendix Table 8 includes negative results and identifies the demonstration-data
-change as lacking a matched performance comparison. The Group 22 title and
-completed author-confirmed Codex disclosure are included.
+Table 1 and Appendix C compare six visual policies on 300 validation scenes with
+three sampling seeds. The compute ratios for the five learned action policies
+use the separate 30-scene planner comparison on an RTX 5070 Ti laptop GPU
+in ref/compute_ratio/. RGBv3 has no matched ratio on that machine.
 
-Experiment A now covers three ranking comparisons. The new one ranks RS-IMLE's
-candidates with the provided world model on the 300 official validation scenes with
-three seeds (Table 2, Appendix D, `ref/experiment_a_rsimle/`): ranking lowers mean
-boxes from 3.824 to 3.461 under the planner's subgoal rule and to 3.699 with
-time-indexed subgoals, against 3.713 for a random choice among the same candidates.
-The TD-MPC and SMWM-FM comparisons are unchanged; the SMWM-FM protocol details and the
-success-versus-latency figure (now Appendix Figure 6) moved to the appendix to keep the
-main text at eight pages. Table 1 now reports the compute ratio of
-all five policies from a separate timing run (`ref/compute_ratio/`).
+Experiment A covers three ranking comparisons. For RS-IMLE, Table 2 and
+Appendix D report 3.824 mean boxes without ranking, 3.713 with random selection,
+3.461 with the provided planner's subgoal rule and 3.699 with time-indexed
+subgoals. These are reruns, distinct from 3.810 in Table 1. Section 6.1 and
+Appendix E analyze the 157 failures of the unranked rerun. The reports and
+failure breakdown are in ref/experiment_a_rsimle/. Experiment B retains the
+[development comparisons](notes/experiment_b_revision.txt) in Appendix G.
 
-Section 6.1 now analyses the 157 failures among the 900 unranked episodes of Table 2
-instead of the 24 development failures: where they stop, whether time ran out, how
-they follow the scene, and whether box width or material predicts them. Appendix E
-holds the table, the earlier development-episode figures, and the command
-(`scripts/failure_breakdown.py`, output in `ref/experiment_a_rsimle/failure_breakdown.json`).
-The Table 2 caption states that its rows are reruns, which explains 3.824 against 3.810
-in Table 1. The GPU model of
-the official runs and the final frozen submission commit remain outstanding. See the [revision audit](notes/experiment_b_revision.txt).
+Section 6.3 and Table 3 trace the original script through v2.1 and RGBv3.
+Appendix L documents the training, CUDA evaluation and stress tests. Earlier
+version comparisons used a different success criterion from Stage 5.
 
 ## Folder guide
 
@@ -49,7 +41,7 @@ the official runs and the final frozen submission commit remain outstanding. See
 - `ref/`: copied requirements, presentation, literature metadata, experiment summaries,
   evaluator source snapshots, and provenance manifests. `ref/wm_project_info.docx`
   contains the original project requirements.
-- `scripts/`: official-result aggregation helper and the failure-breakdown script.
+- `scripts/`: validation aggregation, failure breakdown and RGBv3 CUDA evaluation.
 - `notes/`: review/audit records and submission checklist. Historical notes can describe
   earlier drafts; `working_folder_history.txt` and `original_skill.md` are archived context.
 - `planning/`: original preparation document (`.tex` and `.pdf`), not the current paper.
@@ -69,6 +61,17 @@ This uses the included figures and evidence; no GPU, model checkpoints, Python,
 or raw experiment directories are required. The output replaces `report_draft.pdf`.
 For the historical planning document, run `make -C final_report preparation`.
 
+## Reproduce RGBv3 validation
+
+Appendix L gives the command to run from the repository root with the project
+dependencies and assets installed. The adapter in scripts/evaluate_rgbv3_cuda.py
+loads agent_policy/segment.pt on CUDA for each worker. It returns the masks
+to CPU for geometry and control before the agent timer stops. The packaged
+policy's default remains unchanged. The original six-worker command, input
+hashes, hardware record and three evaluator JSONs are in ref/rgbv3/cuda6/.
+The older ref/rgbv3/validation/ files document the previous 16-worker run.
+The additional OOD tests use that original implementation.
+
 ## Regenerate figures or aggregates
 
 Python with Matplotlib and NumPy is needed for plots from included summaries:
@@ -78,9 +81,9 @@ make -C final_report figures PYTHON=python3
 ```
 
 The two camera-frame figures additionally require Pillow, FFmpeg, and the original
-videos/score files under `training_ws/gen/`. The aggregation helper requires the
-original `evaluation_final/runs/val300-20261208-215140/` per-seed reports. These raw
-inputs are **not included** in this report snapshot. Point `REPORT_WORKSPACE` at
+videos/score files under `training_ws/gen/`. The aggregation helper uses NumPy, the included RGBv3 reports and the
+original `evaluation_final/runs/val300-20261208-215140/` per-seed reports. These original
+five-policy and video inputs are **not included** in this report snapshot. Point `REPORT_WORKSPACE` at
 the directory containing `training_ws/` and `evaluation_final/`:
 
 ```sh
@@ -102,5 +105,5 @@ Build caches, old rendered review pages, and the duplicate requirements document
 omitted. Paper text, bibliography, evidence, and supplied figure assets were preserved.
 The Makefile and three regeneration helpers were adapted for portable paths.
 
-Before submission, resolve the checklist's missing baseline timing, evaluation GPU
+Before submission, resolve the checklist's RGBv3 planner timing, remaining GPU
 provenance, frozen commit, and historical command records. Do not fill gaps by inference.

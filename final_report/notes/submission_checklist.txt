@@ -1,9 +1,13 @@
 REMAINING SUBMISSION ITEMS
 
-- Record the actual evaluation GPU model from run provenance.
+- Record the GPU model for the original five validation runs if available. RGBv3 ran on the RTX 5090.
+- Obtain matched planner timing for the six-worker CUDA RGBv3 configuration. The RTX 5070 Ti planner results and the earlier two-worker CPU comparison cannot supply this ratio.
+- Include the 15 original per-seed JSONs for bonus eligibility if applicable. The three RGBv3 JSONs are included under ref/rgbv3/cuda6/.
 - Record the final frozen submission commit.
 - Complete missing historical command records; Appendix K maps existing evidence and configurations.
 - The RS-IMLE ranking script (scripts/evaluate_ranked.py) is on branch sprint-yifan of the fork github.com/Evan715823/block-stack-world-model, not yet in the project repository; Appendix D cites the fork.
+
+Merged 2026-12-13. The RGBv3 code, evaluation adapter, validation reports and OOD evidence accompany Yifan's ranking, timing and failure studies. The merged paper adds Table 3 for the code-policy history, which shifts the Experiment B table to Table 9. Appendix K maps the studies and Appendix L documents RGBv3. The dated entries below describe the original revisions.
 
 Completed 2026-12-12: Section 6.1 failure analysis redone on the 900 unranked episodes of the official validation scenes (157 failures: 83 peak at three boxes, 44 reach four without holding, 30 stop at two or fewer; 102 end below their peak; 29 scenes fail in all three runs; no box width or material predicts failure, adjusted p >= 0.53). New Appendix E, scripts/failure_breakdown.py, ref/experiment_a_rsimle/failure_breakdown.json. The development-episode figures (24 failures, 17 net losses, 776 controls) moved to Appendix E. Appendix letters after D shifted by one; the Experiment B table is now Table 8. Wording trimmed to keep eight pages: compute-ratio paragraph (Section 4), additional-rollout paragraph (Section 5.3); the pointer to the failure montage moved from Implications to the image-correction paragraph (Section 6.2).
 
@@ -13,7 +17,7 @@ Completed 2026-12-11: compute ratio for all five policies against the provided p
 
 Completed: official validation metrics and mean agent_s, protocol overview, Group 22 identification, and author-confirmed Codex use for implementation, literature search, and paper refinement.
 
-- Explicitly identify the final submission model and checkpoint after author selection; the current report emphasizes RS-IMLE but does not formally declare the choice.
+- Explicitly identify the final submission model and checkpoint after author selection; the joint report compares six visual policies and leaves the selection open.
 
 Experiment B revision complete: stage-to-evidence table and bounded interpretations; clean-data effect remains unisolated.
 

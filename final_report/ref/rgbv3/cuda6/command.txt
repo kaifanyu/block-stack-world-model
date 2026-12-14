@@ -1,0 +1,1 @@
+/home/mj/wm_project/planner_ws/.venv/bin/python /home/mj/wm_project/agent_ws/stage5/evaluate_rgbv3_cuda.py agent_policy/segment.pt --configs \{\"device\":\"cuda\"\} --split val --start-seed 100000 --scenes 300 --sample-seeds 0 2 3 --horizon 1795 --target-count 4 --resolution 128 --gpus 0 --workers 6 --out-dir /home/mj/wm_project/agent_ws/stage5/validation-cuda6-20261213-183716 

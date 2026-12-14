@@ -1,15 +1,15 @@
 \section{Policy Comparisons and Ablations}\label{sec:results}
 \subsection{Selected policies}
-The one-pass student leads development success at 176/200, followed by the RGB teacher at 168/200. Appendix Figure~\ref{fig:development} compares all five selected visual policies. The privileged diagnostic achieves 160/200 with an initial-noise scale of one; visual policies use zero initial noise.
+The one-pass student leads development success at 176/200, followed by the RGB teacher at 168/200. Appendix Figure~\ref{fig:development} compares the five learned action policies. The privileged diagnostic achieves 160/200 with an initial-noise scale of one; visual policies use zero initial noise.
 
 \subsection{Experiment A: candidate ranking}
-RGB FM and RS-IMLE train without a world model, SMWM FM fine-tunes a pretrained encoder, and ACT-JEPA and TD-MPC learn predictive models. All five execute policy actions directly (Appendix Figure~\ref{fig:official-tradeoff}) and differ in training as well as in world-model use. Experiment A therefore isolates candidate ranking in three controlled comparisons.
+We test three ranking rules for learned policies. RGBv3 chooses grasps geometrically and was outside these comparisons.
 
 \paragraph{RS-IMLE ranked by the provided world model.}
-We rank the student's candidates with the provided SMWM, following the provided planner. At every decision the student proposes eight one-block candidates: its deployed zero-noise action and seven samples at noise scale one. SMWM predicts the latent after each candidate, and the agent executes the one predicted closest to the active subgoal frame. A control arm executes one of the eight uniformly at random. Each arm reruns the 300 official validation scenes with three seeds (Table~\ref{tab:rank-rsimle}, Appendix~\ref{app:rank-rsimle}).
+At each decision the student proposes its zero-noise block and seven samples at noise scale one. The provided SMWM predicts the next latent for each candidate and selects the one closest to the active subgoal frame. A random control samples uniformly from the same eight candidates (Table~\ref{tab:rank-rsimle}, Appendix~\ref{app:rank-rsimle}).
 \begin{table}[ht]
 \centering
-\caption{Experiment A for RS-IMLE on the 300 official validation scenes (900 episodes per row). $\Delta$: paired difference in mean boxes from no ranking, 95\% bootstrap interval over scenes. Rows are reruns; zero-noise rollouts do not repeat Table~\ref{tab:official} exactly (Section~\ref{sec:failures}).}\label{tab:rank-rsimle}
+\caption{RS-IMLE reruns on 300 scenes with three seeds. $\Delta$ gives paired differences from no ranking with 95\% bootstrap intervals over scenes. Even zero-noise reruns can differ from Table~\ref{tab:official} (Section~\ref{sec:failures}).}\label{tab:rank-rsimle}
 \small\begin{tabular}{@{}lrrlr@{}}
 \toprule
 Action selection & Mean boxes & \shortstack{Full tower\\(\%)} & $\Delta$ mean boxes & \shortstack{\texttt{agent\_s}\\(s/episode)}\\
@@ -22,16 +22,16 @@ SMWM, time-indexed subgoals & 3.699 & 71.8 & $-0.126$ $[-0.190,-0.061]$ & 5.49\\
 \end{tabular}
 \end{table}
 
-Ranking does not help. Under the planner's subgoal rule it loses 0.363 boxes against no ranking and is also worse than random choice. That rule advances only when the current latent is close to the active subgoal; with the student in control, the tracker ends at a median index of 4 out of about 19 subgoals, so ranking pulls toward a stale target for most of the episode. Choosing the subgoal by elapsed time removes the lag and recovers 0.238 boxes. Ranking then matches random choice ($-0.014$, interval $[-0.079,0.049]$) but stays below the unranked student. The candidates leave little to rank: their first blocks differ from the zero-noise action by 0.001 on average on a control range of $[-1,1]$, and predicted subgoal distances vary by under 1\% across candidates. The remaining loss matches the cost of executing noise-one samples, which the student handles worse than zero noise (Section~\ref{sec:sampler}). Ranking also takes over four times the agent time.
+The planner advances only when the current latent is close to the current subgoal. The tracker stalls at a median of 4 of about 19 subgoals, and ranking loses 0.363 boxes relative to no ranking. Using elapsed time recovers 0.238 boxes but performs similarly to random choice ($-0.014$, interval $[-0.079,0.049]$). The candidates differ from the zero-noise action by only 0.001 on average over $[-1,1]$, and predicted distances vary by under 1\%. Both ranking rules cost over four times as much agent time as direct execution.
 
 \paragraph{TD-MPC ranked by its own model.}
-Using the same TD-MPC stage 2 checkpoint, direct policy execution succeeds in 150/200 episodes, ranking by predicted returns in 136/200, and ranking by Q values alone in 140/200. Ranking by predicted returns uses 16 candidates and a six-block horizon. Ranking reduces success in this tested configuration.
+With the stage 2 checkpoint, direct execution succeeds in 150/200 episodes. Ranking 16 candidates by predicted returns over six blocks yields 136/200 successes. Ranking by Q values alone yields 140/200.
 
 \paragraph{SMWM FM on jitter scenes.}
-The third comparison uses the provided frozen SMWM on 12 jitter scenes after a scripted teacher places the first box. Candidates are the SMWM FM policy's action block and eight horizontal wrist nudges, scored by comparing the predicted feature change with a reference from five successful training episodes (Appendix~\ref{app:ranking-detail}). The original policy and a random choice among the same candidates each achieve 2/12 stable second placements, and SMWM ranking achieves 1/12 (Appendix Figure~\ref{fig:ranking}), so this scoring rule does not help either.
+After a scripted first placement, frozen SMWM ranks the next block and eight wrist nudges by predicted feature change. It achieves 1/12 stable second placements versus 2/12 each for random selection and the original policy (Appendix~\ref{app:ranking-detail}, Figure~\ref{fig:ranking}).
 
 \subsection{Experiment B: evidence across stages}
-Appendix Table~\ref{tab:stages} maps stage changes to successes out of 200 development episodes. The modified demonstrations (Section~\ref{sec:data}) lack a matched old-data versus new-data comparison, so their performance benefit remains unisolated.
+Appendix Table~\ref{tab:stages} compares 200 development episodes per setting. We lack a matched comparison isolating the demonstration changes in Section~\ref{sec:data}.
 
 \paragraph{Observation history and encoder training.}
 At noise one, using eight observation times instead of three lowers frozen-SMWM success from 78 to 63. With three observation times, the frozen encoder reaches 78, its adapter 51, and fine-tuning 118 (Figure~\ref{fig:encoder}). At zero noise, fine-tuning again beats the adapter, 145 to 83. Updating the encoder helps; extra history and the adapter do not.
@@ -43,8 +43,8 @@ RGB features trained from scratch reach 161 with ten steps and zero noise. Compa
 \end{figure}
 
 \paragraph{Sampler and student training.}\label{sec:sampler}
-For the same RGB teacher, ten uniform Euler steps yield 161 successes and three steps with shift two yield 168. Step count and time grid change together. The one-pass RS-IMLE + distillation student reaches 176 with zero noise, versus 148 with noise one. This supports the combined student stage and zero-noise inference. Separate loss ablations are unavailable, so neither matching nor distillation receives individual credit for the gain.
+The RGB teacher improves from 161 successes with ten uniform Euler steps to 168 with three steps and shift two. The one-pass student reaches 176 with zero noise and 148 with noise one. Step count and grid change together, as do matching and distillation, so we cannot isolate their individual effects.
 
 \paragraph{Additional rollout training.}
-TD-MPC improves from 130 to 150 successes after policy-rollout training, with ranking disabled in both evaluations. ACT-JEPA falls from 157 to 149 after failure-rollout training. An alternative student trained to combine integration steps achieves zero successes at one, two, and four steps. More training and fewer sampling steps do not always help.
+With ranking disabled, rollout training raises TD-MPC success from 130 to 150. Failure-rollout training lowers ACT-JEPA from 157 to 149. A student trained to combine integration steps fails every episode at one, two and four steps.
 

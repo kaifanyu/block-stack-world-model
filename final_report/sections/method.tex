@@ -1,9 +1,9 @@
 \section{Method}
-Our main pipeline trains an RGB flow-matching teacher~\cite{lipman2023flow} on scripted demonstrations, then trains a student to generate actions in one network pass (Figure~\ref{fig:overview}). Encoder and world-model variants test alternative ways to represent observations and use predicted outcomes.
+We train a flow-matching teacher~\cite{lipman2023flow} and a one-pass student on scripted demonstrations (Figure~\ref{fig:overview}). RGBv3 instead learns to locate boxes for a scripted controller (Section~\ref{sec:rgbv3}).
 
 \begin{figure}[ht]
 \centering\includegraphics[width=\linewidth]{figures/method_overview.pdf}
-\caption{Method overview. Teacher and student share one network, which maps two camera views at three observation times and the last eight action blocks to a flow velocity. The teacher integrates it over three Euler steps; the student, initialized from the teacher, outputs a five-control block in one pass. Lanes report development successes out of 200 (Section~\ref{sec:results}) and latency per block (Table~\ref{tab:official}). Simulator state is used only in training. Frames are shown above policy resolution.}\label{fig:overview}
+\caption{Teacher and student use the same network architecture to map two camera views at three observation times and the last eight action blocks to a flow velocity. The teacher integrates it over three Euler steps; the student, initialized from the teacher, outputs a five-control block in one pass. Lanes report development successes out of 200 (Section~\ref{sec:results}) and latency per block (Table~\ref{tab:official}). Simulator state is used only in training. Frames are shown above policy resolution.}\label{fig:overview}
 \end{figure}
 
 \subsection{Demonstration data and policy inputs}\label{sec:data}
@@ -46,3 +46,10 @@ The ACT-JEPA-style model~\cite{vujinovic2026actjepa} trains an RGB FM action bra
 The TD-MPC2-style model~\cite{hansen2024tdmpc2} predicts future states in a 512-dimensional feature space normalized with SimNorm. It predicts six action blocks ahead, uses changes in stack size as rewards, and trains five action-value (Q) heads with implicit Q-learning value targets~\cite{kostrikov2022iql}. Stage 1 uses 100,000 demonstration updates. Stage 2 adds 50,000 updates with 1,500 RGB-policy rollouts, used to train state predictions and value estimates without expert-action labels. Evaluation compares direct policy actions (the prior) with candidates ranked by predicted returns or Q values. Both model families are adaptations of the cited methods.
 
 The privileged FM diagnostic instead receives a 190-dimensional simulator state and 16 past action blocks. We report it separately because camera-only policies cannot access this state.
+
+\subsection{RGBv3 code policy}\label{sec:rgbv3}
+Following the code-as-policies approach~\cite{codeaspolicies2022}, we used Astra 6.3 as the Robot Use Agent to help write a closed-loop controller. The same program runs in every scene. Its only live inputs are the two RGB views. It uses fixed camera calibration, a known goal and calibrated grasps, with no simulator state or episode seed.
+
+A small U-Net~\cite{ronneberger2015unet} processes each view with shared weights. It predicts masks for boxes on the table, the held box and the tower top, plus a heat map of source box centers. We train it for 18 epochs on 16,384 synthetic images with randomized appearance, poses and grasps, reserving another 1,024 images for validation. Simulator labels supervise perception offline (Appendix~\ref{app:rgbv3}).
+
+The program matches centers across views and fits upright boxes to both silhouettes. It favors accessible boxes, chooses a 50, 55 or 60 mm grasp by estimated width, and checks the lift and carry visually. If the box disappears, it backs away and searches again. Otherwise it corrects the descent from fresh images, releases and inspects the tower. A silhouette fit below 0.40 stops motion. A verified placement updates the next target position and height.
