@@ -22,7 +22,7 @@ records in ref/compute_ratio/ are retained for provenance. Experiment A's
 ranking runs use the laptop and are reported separately in Table 2.
 
 Section 8 identifies the **RUA Code Policy (RGBv3, CUDA)** as Group 22’s Training-track submission.
-The [frozen code](https://github.com/kaifanyu/block-stack-world-model/tree/d1f89316ceb3d88577528c64f6db37465bb0c7c8)
+The [frozen code](https://github.com/kaifanyu/block-stack-world-model/tree/b0d844b5a2aac96caf74ca4e5f9309c320420cdd)
 uses `agent_policy/segment.pt` and `final_report/scripts/evaluate_rgbv3_cuda.py`.
 The PDF records the code hash separately from subsequent report-only edits.
 

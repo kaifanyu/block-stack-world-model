@@ -6,7 +6,7 @@ Our submission is the **RUA Code Policy (RGBv3, CUDA)**. A U-Net locates boxes
 in two RGB views. A scripted controller uses those estimates and its own command
 history to grasp, place and verify each box. It ignores the episode seed.
 
-[Frozen code at `d1f8931`](https://github.com/kaifanyu/block-stack-world-model/tree/d1f89316ceb3d88577528c64f6db37465bb0c7c8)
+[Frozen code at `b0d844b`](https://github.com/kaifanyu/block-stack-world-model/tree/b0d844b5a2aac96caf74ca4e5f9309c320420cdd)
 · [Final report](final_report/report_draft.pdf)
 · [CUDA evaluator](final_report/scripts/evaluate_rgbv3_cuda.py)
 · [Validation JSONs](final_report/ref/rgbv3/cuda6/)
@@ -28,7 +28,7 @@ RTX 5090 run and download the Sharpa hand assets. The default `scripts/setup.sh`
 installs different library versions that can change individual scene outcomes.
 
 ```bash
-git switch --detach d1f89316ceb3d88577528c64f6db37465bb0c7c8
+git switch --detach b0d844b5a2aac96caf74ca4e5f9309c320420cdd
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e . -r requirements-lock.txt torch==2.14.0 nvidia-cudnn-cu13==9.24.0.43

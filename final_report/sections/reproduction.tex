@@ -1,9 +1,9 @@
 \section{Reproduction and AI Use}\label{sec:reproduction}
-\noindent\textbf{Training-track submission.} We select the \textbf{RUA Code Policy} (RGBv3, CUDA) for held-out evaluation. It achieves the highest mean peak count and the lowest decision latency in Table~\ref{tab:official}. We use the epoch 18 checkpoint \path{agent_policy/segment.pt} without world-model ranking. Appendix~\ref{app:rgbv3} gives the validation command for \path{final_report/scripts/evaluate_rgbv3_cuda.py}.
+\noindent\textbf{Training-track submission.} We select the \textbf{RUA Code Policy} (RGBv3, CUDA) for held-out evaluation. It achieves the highest mean peak count and the lowest decision latency in Table~\ref{tab:official}. We use the epoch 18 checkpoint \path{agent_policy/segment.pt} without world-model ranking. At the commit below, start the root README's RUA setup at \texttt{python3.12 -m venv .venv}. Appendix~\ref{app:rgbv3} gives the validation command for \path{final_report/scripts/evaluate_rgbv3_cuda.py}.
 
 \medskip
 \noindent\textbf{Code} \url{https://github.com/kaifanyu/block-stack-world-model}\\
-\textbf{Frozen commit} \href{https://github.com/kaifanyu/block-stack-world-model/tree/d1f89316ceb3d88577528c64f6db37465bb0c7c8}{\texttt{d1f89316ceb3d88577528c64f6db37465bb0c7c8}}
+\textbf{Frozen commit} \href{https://github.com/kaifanyu/block-stack-world-model/tree/b0d844b5a2aac96caf74ca4e5f9309c320420cdd}{\texttt{b0d844b5a2aac96caf74ca4e5f9309c320420cdd}}
 
 \paragraph{Official validation.}
 From the repository root, use the released checkpoints and set \texttt{STAFF\_ROOT} to the course repository. Add \verb|--dry-run| to print the six validation commands.
