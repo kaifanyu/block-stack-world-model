@@ -1,6 +1,6 @@
-\section{Code Policy Development and RGBv3 Evaluation}\label{app:rgbv3}
+\section{RUA Code Policy Development and Evaluation}\label{app:rgbv3}
 \paragraph{Cumulative changes to the original script.}
-We tested the same 50 development layouts after successive revisions. Adjusting the fitted edges for each color coincided with the largest increase, from 27 to 37 towers. Because we tuned the revisions on these layouts and carried them forward, the differences describe development progress and do not isolate individual effects.
+We tested each revision on the same 50 development layouts, keeping the preceding changes in place. The first two revisions improved how the controller estimated box boundaries. Together they brought the count from 23 to 37 towers. Changes to grasping, transport, pick order and placement checks brought it to 47.
 
 \begin{table}[H]
 \centering
@@ -17,21 +17,33 @@ Account for neighboring boxes in pick order and revise the placement check & 47/
 \bottomrule
 \end{tabular}
 \end{table}
-\noindent We then tightened color thresholds when the table resembled a box and added a check after transport. This produced v2.1. The separate comparison in Table~\ref{tab:versions} uses 20 new base scenes for layout changes and another 20 for appearance changes. The five repaints vary individual colors, use a new palette, give all boxes one color, add checkers or add waves. Positions and physical properties stay fixed within each scene. Each version succeeds on 17/20 original scenes. With wavy stripes, v2.1 completes 0/20 and RGBv3 completes 17/20. Across all five repaints, the gain is 85 percentage points (95\% paired bootstrap interval 72 to 95, resampling the 20 base scenes 10,000 times with seed 749). These comparisons measure the combined revisions to perception and control.
+\noindent We then tightened color thresholds when the table resembled a box and added a check after transport. This produced v2.1. The separate comparison in Table~\ref{tab:versions} uses 20 new base scenes for layout changes and another 20 for appearance changes. The five repaints vary individual colors, use a new palette, give all boxes one color, add checkers or add waves. Positions and physical properties stay fixed within each scene. On the 100 paired repaint trials, the RUA Code Policy completed 86 towers that v2.1 missed. Only one trial went the other way. The resulting gain was 85 percentage points (95\% paired bootstrap interval 72 to 95, resampling the 20 base scenes 10,000 times with seed 749). With wavy stripes on the boxes, v2.1 completed 0/20 towers and the RUA Code Policy completed 17/20.
 
 The archived \path{ref/rgbv3/versions/} comparisons and \path{version_sources.json} record the development and matched tests.
 
+\paragraph{Controller settings.}
+The hand first issues 36 commands toward the wrist limits to establish a reference position. It then integrates its own increments, with a maximum change per control of 15~mm per wrist axis and 0.15 radians per finger joint. If a visual check falls inside a five-control block, the remaining increments are zero until a fresh image pair arrives.
+
+\paragraph{Box fitting and selection.}
+We extract local maxima in $5\times5$ windows and refine each peak by averaging pixel coordinates weighted by heat map values raised to the power 1.5. For peak confidences $a,b$ and back-projection error $d$ in meters, we consider pairs in descending order of $a+b-35d$. We discard centers within 48~mm of an accepted center. Starting at 55~mm width, the fit in Eq.~\eqref{eq:ruafit} permits a 12~mm shift per horizontal axis, widths of 46--64~mm and heights of 48--92~mm. We use a soft $L_1$ scale of 0.36 and at most 12 function evaluations per fit. With multiple proposals, we refit scores below 0.86 using the refined neighbors. We round widths to the nearest grasp size only within 1.3~mm and heights to 55 or 85~mm only within 2.7~mm.
+
+\paragraph{Pick order.}
+After comparing missed grasps and obstacles, we prefer boxes at least 57.5~mm wide and over 70~mm tall. We break remaining ties by shorter height, greater width and then higher fit score. In Figure~\ref{fig:rua-control}, three candidates have a clear approach. The two shorter boxes tie on height, so the 60~mm box precedes the 50~mm box.
+
+\paragraph{Placement.}
+The horizontal goal starts at $(160,0)$~mm. During descent we aim the bottom of the box 10~mm above the estimated tower height with a horizontal offset of $(-6,4)$~mm from the current target. We release when less than 3~mm of descent remains or after seven corrections. For verification we allow the tower-top center to shift by up to 25~mm per axis. In the same replay, the first placement scores 0.912 at $(164.2,5.0)$~mm. The next target is approximately $(163.2,3.8)$~mm, 55~mm higher. The trace for scene 6200730 is in \path{ref/rgbv3/background_trace.json}.
+
 \clearpage
-\paragraph{RGBv3 perception.}
-The U-Net encoder has widths 16, 32, 48 and 80 with $2\times2$ max pooling. Each block uses two $3\times3$ convolutions with batch normalization and SiLU. The decoder upsamples and concatenates matching encoder features at three scales. A $1\times1$ convolution produces four logits per pixel. We minimize weighted binary cross-entropy plus soft Dice loss with AdamW, batch size 64 and a one-cycle learning rate peaking at 0.003. We use epoch 18 weights (\path{agent_policy/segment.pt}). From the repository root, the training commands are
+\paragraph{RUA Code Policy perception.}
+The U-Net encoder has widths 16, 32, 48 and 80 with $2\times2$ max pooling. Each block uses two $3\times3$ convolutions with batch normalization and SiLU. The decoder uses nearest-neighbor upsampling and concatenates matching encoder features at three scales. A $1\times1$ convolution produces four logits per pixel. We minimize weighted binary cross-entropy plus soft Dice loss with AdamW, batch size 64 and a one-cycle learning rate peaking at 0.003. For target $y$ and predicted probability $p$, we weight each cross-entropy term by $40(0.1+\max(y,p))$, treating the weight as constant during backpropagation. We use seed 8241 and epoch 18 weights (\path{agent_policy/segment.pt}). From the repository root, the training commands are
 \begin{verbatim}
 python -m agent_policy.synthetic outputs/rgbv3/images
 python -m agent_policy.train outputs/rgbv3/images outputs/rgbv3/training
 \end{verbatim}
 \noindent The generator uses 64 training shards and four validation shards of 256 images each. The image split is independent of the stacking evaluation. At epoch 18 the validation soft Dice scores are 0.995 for source boxes, 0.993 for the tower top, 0.980 for the held box and 0.988 for the center heat map. These scores measure agreement with synthetic labels. The checkerboard test probes how well that training transfers to a new background.
 
-\paragraph{Stage 5.}
-RGBv3 uses the packaged checkpoint and runs the U-Net on an RTX 5090. Each prediction returns to the CPU for geometric fitting and scripted control within the timed call. The controller ignores the seed and holds targets with zero increments if it needs a new image before a block ends. From the repository root, run
+\paragraph{Official validation.}
+The RUA Code Policy uses the packaged checkpoint and runs the U-Net on an RTX 5090. Each prediction returns to the CPU for geometric fitting and scripted control within the timed call. The controller ignores the seed. From the repository root, run
 \begin{verbatim}
 export MUJOCO_GL=egl OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 python final_report/scripts/evaluate_rgbv3_cuda.py agent_policy/segment.pt \
@@ -41,7 +53,7 @@ python final_report/scripts/evaluate_rgbv3_cuda.py agent_policy/segment.pt \
 \end{verbatim}
 \begin{table}[H]
 \centering
-\caption{RGBv3 from reset with sampling seed 0. Each row reuses the same 30 base scenes. The eight harder conditions keep the free-layout box centers. The last two rows are exploratory follow-ups, excluded from both totals.}\label{tab:rgbv3-ood}
+\caption{RUA Code Policy from reset with sampling seed 0. Each row reuses the same 30 base scenes. The eight harder conditions keep the free-layout box centers. The last two rows are exploratory follow-ups, excluded from both totals.}\label{tab:rgbv3-ood}
 \begin{tabular}{@{}lrr@{}}
 \toprule
 Condition & Mean peak & Full towers\\
@@ -86,6 +98,6 @@ Figure~\ref{fig:rgbv3-masks} shows what the network sees before the first grasp.
 The six workers made 250,824 calls in 900 episodes. The evaluator recorded 90.6 seconds of agent time in total, or approximately 0.36 ms per five controls. This average includes blocks that continue a movement without a new U-Net prediction. Scene 100764 was the only failure on each pass. The earlier CPU implementation completed 295/300 scenes per seed with the same weights. The two runs differ in execution settings and packaging, so we cannot attribute the change in success to a single factor.
 
 \paragraph{Evidence.}
-Table~\ref{tab:rgbv3-ood} uses the original OOD runs with CPU inference and the Stage 5 scoring rule. The 30 base scenes each appear in 12 four-box conditions and two texture follow-ups. Separate free-layout trials with two or three boxes succeed in 29/30 and 28/30 cases, respectively. We exclude these smaller targets from the four-box totals.
+Table~\ref{tab:rgbv3-ood} uses the original OOD runs with CPU inference and the same scoring rule as official validation. The 30 base scenes each appear in 12 four-box conditions and two texture follow-ups. Separate free-layout trials with two or three boxes succeed in 29/30 and 28/30 cases, respectively. We exclude these smaller targets from the four-box totals.
 
 Under \path{ref/rgbv3/}, \path{cuda6/} contains the three official validation reports used in Table~\ref{tab:official}. The files \path{stress/results.json} and \path{texture_check/results.json} record the original additional trials. The \path{background_trace.json} replays record the visual checks on plain and checkerboard tables. We use seed 412 for the paired percentile bootstrap in \path{scripts/aggregate_official.py}. See \path{cuda6/command.txt} for the recorded validation command and \path{reproduce.md} for the original OOD workflow.

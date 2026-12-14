@@ -6,15 +6,21 @@
 \renewcommand{\topfraction}{0.95}
 \renewcommand{\textfraction}{0.05}
 \renewcommand{\floatpagefraction}{0.8}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \usepackage[hidelinks]{hyperref}
 \setlength{\emergencystretch}{2em}
 \title{Learning Efficient Visual Policies for Four-Box Stacking}
 \author{Kaifan Yu \and Mingjian Li \and Yifei Tang \and Yifan Hu}
 \date{CIS 6280 Final Project, Group 22}
 \begin{document}
+\begingroup
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\linespread{0.95}\selectfont
 \maketitle
 \begin{abstract}
-We compare two ways to stack four boxes from camera images. Five policies learn actions from demonstrations. Among them, a one-pass student trained by rejection-sampling implicit maximum likelihood estimation (RS-IMLE) and distillation completes 82.1\% of validation trials at 3.35 ms per five controls. The student averages 3.810 peak boxes against the provided planner's 1.41. Ranking the student's candidates with the provided world model lowers the mean to at most 3.70 in matched reruns. All five learned policies struggle when boxes move away from familiar starting positions. We therefore develop RGBv3, a code policy that uses a small U-Net to locate boxes and a scripted controller to grasp and stack them. On the same 300 validation scenes, RGBv3 achieves the highest mean peak stack size (3.993 boxes) and full-tower success (99.7\%) at 0.36 ms per five controls. It completes 106/120 trials on unfamiliar layouts and 110/240 under harder conditions. Changing only the table to a checkerboard reduces success from 26/30 to 2/30.
+We study how visual representation and action selection affect four-box stacking from two camera views. We compare five learned action policies built around flow matching, encoder fine-tuning, ACT-JEPA, TD-MPC2 and RS-IMLE with teacher distillation. Fine-tuning the visual encoder improves development success, while world-model ranking yields no gain in the configurations tested. The one-pass RS-IMLE student completes 82.1\% of validation episodes at 3.35 ms per action block. In a pilot on two base scenes, each learned policy completes 0 of 28 trials with altered layouts or box counts. These failures motivate a controller that estimates box geometry from images and checks each grasp and placement. We use Astra 6.3 as a Robot Use Agent (RUA) to develop this code policy. On 300 validation scenes with three sampling seeds, it averages 3.993 peak boxes and completes 897 of 900 episodes (99.7\%). In a separate study of unfamiliar layouts, it completes 106 of 120 trials (88.3\%). Box rotation and checkerboard backgrounds remain challenging.
 \end{abstract}
 
 \input{sections/introduction}
@@ -25,9 +31,13 @@ We compare two ways to stack four boxes from camera images. Five policies learn 
 \input{sections/analysis}
 \FloatBarrier
 \input{sections/conclusion}
-
+\begingroup\setlength{\topsep}{4pt plus 1pt minus 1pt}
+\input{sections/reproduction}
+\input{sections/ai_use}
 \label{main-end}
+\endgroup
 \clearpage
+\endgroup
 \begingroup
 \small
 \bibliographystyle{plain}

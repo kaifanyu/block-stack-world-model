@@ -1,0 +1,8 @@
+{"policy": "../../ori_code/cis6280-final-project/checkpoints/policy/df-smwm-c1-sigma04/policy.pt", "config": {"candidates": 16, "generate": 16, "execute": 1, "tau": 0.25}, "sample_seed": 0, "episodes": 30, "success": 0.0, "reached": {"placed>=1": 0.9, "placed>=2": 0.5333333333333333, "placed>=3": 0.23333333333333334, "placed>=4": 0.06666666666666667}, "max_placed_hist": {"0": 3, "1": 11, "2": 9, "3": 5, "4": 2}, "grasped": 1.0, "lifted": 0.9666666666666667, "mean_steps_success": null, "ground_fall_episodes": 0.03333333333333333, "mean_max_placed": 1.7333333333333334, "wall_s": 351.2}
+RGBv3 U-Net on NVIDIA GeForce RTX 5090
+RGBv3 U-Net on NVIDIA GeForce RTX 5090
+RGBv3 U-Net on NVIDIA GeForce RTX 5090
+RGBv3 U-Net on NVIDIA GeForce RTX 5090
+RGBv3 U-Net on NVIDIA GeForce RTX 5090
+RGBv3 U-Net on NVIDIA GeForce RTX 5090
+{"policy": "agent_policy/segment.pt", "config": {"device": "cuda"}, "sample_seed": 0, "episodes": 30, "success": 1.0, "reached": {"placed>=1": 1.0, "placed>=2": 1.0, "placed>=3": 1.0, "placed>=4": 1.0}, "max_placed_hist": {"4": 30}, "grasped": 1.0, "lifted": 1.0, "mean_steps_success": 1389.8333333333333, "ground_fall_episodes": 0.0, "mean_max_placed": 4.0, "wall_s": 27.1}

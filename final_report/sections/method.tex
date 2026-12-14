@@ -1,5 +1,5 @@
 \section{Method}
-We train a flow-matching teacher~\cite{lipman2023flow} and a one-pass student on scripted demonstrations (Figure~\ref{fig:overview}). RGBv3 instead learns to locate boxes for a scripted controller (Section~\ref{sec:rgbv3}).
+We train a flow-matching teacher~\cite{lipman2023flow} and a one-pass student on scripted demonstrations (Figure~\ref{fig:overview}). The RUA Code Policy learns to locate boxes for a scripted controller (Section~\ref{sec:rgbv3}).
 
 \begin{figure}[ht]
 \centering\includegraphics[width=\linewidth]{figures/method_overview.pdf}
@@ -9,7 +9,7 @@ We train a flow-matching teacher~\cite{lipman2023flow} and a one-pass student on
 \subsection{Demonstration data and policy inputs}\label{sec:data}
 The supplied BC Policy 20K dataset contains 20,000 episodes recorded from a behavior-cloning teacher that observes the full simulator state. Data collection adds Gaussian action noise in 90\% of episodes, with scales between 0.005 and 0.2, and records executed actions. Such trajectories expose dynamics models to mistakes, but noisy executed controls are imperfect imitation targets. The supplied policy pipeline accordingly filters high-noise episodes. We instead re-record demonstrations with a modified scripted controller to obtain action targets without added noise.
 
-The resulting dataset contains 5,000 training rollouts and 100 separate validation rollouts, including unsuccessful episodes. The controller chooses box order by height and position on the table. It uses a common finger-opening setting calibrated for a 55 mm box. It still reads simulator state and adjusts finger closure to box width and material. No execution noise is added. Data preprocessing stores intended and executed actions separately, checks array shapes and finite values, verifies checksums, and computes normalization statistics from training data only (Appendix Figure~\ref{fig:data}). Simulator state enters only during training, through the scripted controller and a 52-dimensional auxiliary target describing box size, material, and pose. At test time the visual policies receive only camera images and their own executed actions; the episode seed only seeds the action sampler.
+The resulting dataset contains 5,000 training rollouts and 100 separate validation rollouts, including unsuccessful episodes. The controller chooses box order by height and position on the table. It uses a common finger-opening setting calibrated for a 55 mm box. It still reads simulator state and adjusts finger closure to box width and material. No execution noise is added. Data preprocessing stores intended and executed actions separately, checks array shapes and finite values, verifies checksums, and computes normalization statistics from training data only (Appendix Figure~\ref{fig:data}). Simulator state enters only during training, through the scripted controller and a 52-dimensional auxiliary target describing box size, material, and pose. At test time the five learned action policies use camera images and their own executed actions. The episode seed initializes only their action sampler.
 
 \subsection{RGB teacher and encoder variants}
 The RGB teacher uses three observations and eight previous action blocks. Its convolutional encoder combines the two camera views side by side, pools their features on a spatial grid, and projects the result to 192 features. An eight-layer, eight-head transformer of width 512 predicts up to 16 future action blocks. The deployed controller executes one five-control block before observing again.
@@ -23,7 +23,7 @@ Let $c_b$ denote the visual and action-history context for minibatch example $b$
 \end{equation}
 Here $v_\theta$ predicts flow velocity, $H$ is the number of future blocks, $X_b=(x_{bh})_{h=1}^{H}$ and $\mathbf t_b=(t_{bh})_{h=1}^{H}$ are the full noisy sequence and the noise levels for its blocks. The loss averages over coordinates and valid blocks across the minibatch. An auxiliary head predicts the 52 box attributes from visual features, with mean-squared error weighted by 0.1. Sampling integrates the predicted velocity from noise at $t=1$ to actions at $t=0$. The selected RGB sampler uses three Euler steps on the shifted grid $t=2u/(1+u)$, where $u$ decreases uniformly from one to zero.
 
-The teacher trains for 100,000 updates. Encoder alternatives use fixed features from the supplied visual world model, denoted SMWM, a $192\!\rightarrow\!512\!\rightarrow\!192$ adapter on those features, or joint fine-tuning from SMWM initialization. Fine-tuning uses one tenth of the policy learning rate for the encoder. All variants predict the same action blocks.
+The teacher trains for 100,000 updates at a learning rate of $3\times10^{-4}$ with 2,000 warmup updates. The student uses $10^{-4}$ and 500 warmup updates. Both use AdamW with effective batches of 256, weight decay 0.01 and exponential moving average weights with decay 0.999 for inference. Encoder alternatives use fixed features from the supplied visual world model, denoted SMWM, a $192\!\rightarrow\!512\!\rightarrow\!192$ adapter on those features, or joint fine-tuning from SMWM initialization. Fine-tuning uses one tenth of the policy learning rate for the encoder. All variants predict the same action blocks.
 
 \subsection{One-pass RS-IMLE student}
 Following rejection-based implicit matching~\cite{vashist2024rsimle,rana2025imle}, the student initializes from the RGB teacher and trains for 60,000 additional updates. Its one-pass generator is
@@ -38,7 +38,7 @@ The student also matches $T(c,z)$, the fixed teacher's output after ten uniforml
  +\mathbb E_{c,z}\!\left[\frac{\|g_\theta(c,z)-T(c,z)\|_2^2}{125}\right]
  +0.1\mathcal L_{\mathrm{visual}}.
 \end{equation}
-Both action losses train the first block, which is the block executed by the controller. The selected inference configuration sets $z=0$ and evaluates the trained generator once. This comparison measures the combined effect of matching and distillation.
+Both losses supervise the block the controller executes. Matching trains the student against the expert action, while distillation teaches it to reproduce the teacher's ten-step prediction in one pass. At inference we set $z=0$ and evaluate the student once.
 
 \subsection{World-model variants}
 The ACT-JEPA-style model~\cite{vujinovic2026actjepa} trains an RGB FM action branch jointly with a predictor of future visual features conditioned on actions. A four-layer predictor forecasts frozen SMWM features at offsets 1, 2, 4, 8, and 16 blocks, and also predicts the number of stacked boxes. The objective adds smooth-L1 feature-prediction loss with weight 1.0 and count cross-entropy with weight 0.1. At inference, the selected 100,000-update checkpoint uses only the action branch.
@@ -47,9 +47,34 @@ The TD-MPC2-style model~\cite{hansen2024tdmpc2} predicts future states in a 512-
 
 The privileged FM diagnostic instead receives a 190-dimensional simulator state and 16 past action blocks. We report it separately because camera-only policies cannot access this state.
 
-\subsection{RGBv3 code policy}\label{sec:rgbv3}
-Following the code-as-policies approach~\cite{codeaspolicies2022}, we used Astra 6.3 as the Robot Use Agent to help write a closed-loop controller. The same program runs in every scene. Its only live inputs are the two RGB views. It uses fixed camera calibration, a known goal and calibrated grasps, with no simulator state or episode seed.
+\subsection{RUA Code Policy}\label{sec:rgbv3}
+Following the code-as-policies approach~\cite{codeaspolicies2022}, we used Astra 6.3 to develop a controller that recomputes each grasp from two RGB views (Figure~\ref{fig:rua-control}). We measured object poses and orientations offline to calibrate grasps. The same program runs in every scene without Astra or simulator state. It discards the seed passed to reset and uses only the two views, its own command history, fixed camera calibration, a known goal and supplied grasp profiles.
 
-A small U-Net~\cite{ronneberger2015unet} processes each view with shared weights. It predicts masks for boxes on the table, the held box and the tower top, plus a heat map of source box centers. We train it for 18 epochs on 16,384 synthetic images with randomized appearance, poses and grasps, reserving another 1,024 images for validation. Simulator labels supervise perception offline (Appendix~\ref{app:rgbv3}).
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/rua_control}}
+\caption{RUA control loop for scene 6200730. We recomputed the source masks from the initial replay frames and projected the four recorded box estimates into the front view. The controller chose the 60~mm box first. The dashed arrow shows recovery after a lost grasp.}\label{fig:rua-control}
+\end{figure}
 
-The program matches centers across views and fits upright boxes to both silhouettes. It favors accessible boxes, chooses a 50, 55 or 60 mm grasp by estimated width, and checks the lift and carry visually. If the box disappears, it backs away and searches again. Otherwise it corrects the descent from fresh images, releases and inspects the tower. A silhouette fit below 0.40 stops motion. A verified placement updates the next target position and height.
+\paragraph{Perception.}
+A shared U-Net~\cite{ronneberger2015unet} processes each view independently. It predicts masks for source boxes, the held box and the tower top, plus a heat map of source centers. We train it for 18 epochs on 16,384 synthetic images with randomized appearance, poses and grasps, reserving 1,024 more for validation. Simulator labels supervise perception offline. Appendix~\ref{app:rgbv3} gives the network and training settings.
+
+\paragraph{Two-view fitting.}
+We pair heat map peaks above 0.28 across views. For each pair we vary box height from 55 to 85~mm to minimize the horizontal distance between the two centers back-projected at half that height. We keep pairs less than 32~mm apart and suppress duplicate proposals.
+
+For each upright box we refine its center on the table, width and height, $\theta=(x,y,w,h)$, by fitting the projected silhouette $S_v$ to the source mask $M_v$ in both views.
+\begin{equation}
+\hat\theta=\arg\min_\theta\sum_{v,p}\rho\!\left(W_v(p)\left[S_v(p;\theta)-M_v(p)\right]\right).
+\label{eq:ruafit}
+\end{equation}
+Here $p$ indexes pixels, $W_v$ downweights overlap with other boxes and $\rho$ is a soft $L_1$ loss. We score the fit by the reduction in weighted squared error relative to an empty mask, divided by projected area across both views. We retain source fits above 0.27.
+
+\paragraph{Grasp selection and recovery.}
+We first minimize the number of previous misses within 40~mm of a candidate, then the number of neighbors obstructing the hand. Dimensions and fit quality break ties. We choose the 50, 55 or 60~mm grasp profile closest to the estimated width. For widths of at least 57.5~mm we shift the grasp by 4~mm and increase finger closure. After lifting and again after transport, the controller checks for a visible box near its expected position. If either check fails, it records the missed location, withdraws and searches again.
+
+\paragraph{Alignment and verification.}
+We locate the held box from its visible sides and bottom. During occlusion we update its last position using the commanded motion. We make up to seven corrections, each limited to 13~mm per horizontal axis and 35~mm downward. After release the hand withdraws. We fit the tower-top mask with the box dimensions fixed and stop if the score falls below 0.40. Otherwise we add the box height to the tower height and set the next horizontal target to
+\begin{equation}
+g_{k+1}=0.75\,\hat c_k+0.25\,g_0,
+\end{equation}
+where $\hat c_k$ is the observed top center and $g_0$ is the original goal. The target follows three quarters of the displacement of the tower top from the original goal. The controller stops when it finds no source box.

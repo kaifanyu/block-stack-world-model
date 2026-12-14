@@ -1,0 +1,54 @@
+% The replay pair and masks also appear in Appendix L. Box vertices below
+% are front-camera pixel coordinates from ref/rgbv3/background_trace.json,
+% free-6200730, first choose event, in agent_policy.geometry.CORNERS order.
+% For each (w,h,x,y) in mm: project((CORNERS*[w,w,h]+[x,y,0])/1000,128)[0].
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize,
+  every node/.style={inner sep=0pt,align=center,text=ruaink},
+  pathline/.style={-{Stealth[length=4.8pt]},line width=.85pt,draw=ruablue},
+  head/.style={font=\sffamily\small\bfseries},
+  ruastep/.style={fill=ruateal!8,draw=ruateal!60,rounded corners=2pt,minimum width=4.8cm,minimum height=1.05cm},
+  note/.style={font=\sffamily\scriptsize,fill=white,inner sep=1.5pt}]
+\definecolor{ruaink}{HTML}{1F2933}
+\definecolor{ruablue}{HTML}{365F8B}
+\definecolor{ruateal}{HTML}{14756C}
+\definecolor{ruapick}{HTML}{B44B1C}
+\node[head] at (2.4,4.7) {Front and side views};
+\node[head] at (8.2,4.7) {U-Net source masks};
+\node[head] at (14,4.7) {Fitted boxes (front detail)};
+\node at (2.4,3.18) {\includegraphics[width=4.8cm]{ref/rgbv3/to_share/perception/free.png}};
+\node at (8.2,3.18) {\includegraphics[width=4.8cm]{ref/rgbv3/to_share/perception/free-mask.png}};
+\draw[pathline] (4.9,3.18) -- (5.7,3.18);
+\draw[pathline] (10.7,3.18) -- (11.5,3.18);
+\fill[ruablue!6] (11.6,1.98) rectangle (16.4,4.38);
+% Projected cuboids, drawn back to front. Only the visible faces are filled.
+\newcommand{\ruacuboid}[9]{%
+  \coordinate (b0) at #2;
+  \coordinate (b1) at #3;
+  \coordinate (b2) at #4;
+  \coordinate (b3) at #5;
+  \coordinate (b4) at #6;
+  \coordinate (b5) at #7;
+  \coordinate (b6) at #8;
+  \coordinate (b7) at #9;
+  \begin{scope}[draw=#1,line join=round,line width=.65pt]
+    \filldraw[fill=#1!24] (b0)--(b1)--(b5)--(b4)--cycle;
+    \filldraw[fill=#1!50] (b4)--(b5)--(b7)--(b6)--cycle;
+    \filldraw[fill=#1!10] (b1)--(b3)--(b7)--(b5)--cycle;
+  \end{scope}}
+\begin{scope}[shift={(11.60,7.43)},x=.075cm,y=-.075cm]
+\ruacuboid{ruablue}{(13.93,65.90)}{(11.50,57.60)}{(19.25,63.15)}{(17.16,55.01)}{(17.71,68.07)}{(15.40,59.63)}{(23.04,65.16)}{(21.07,56.90)}
+\ruacuboid{ruablue}{(21.04,68.75)}{(18.87,60.27)}{(26.29,65.80)}{(24.45,57.50)}{(25.16,71.08)}{(23.14,62.47)}{(30.40,67.96)}{(28.72,59.53)}
+\ruacuboid{ruablue}{(40.67,57.25)}{(40.03,52.33)}{(44.25,55.25)}{(43.72,50.41)}{(44.31,58.81)}{(43.75,53.81)}{(47.86,56.72)}{(47.42,51.82)}
+\ruacuboid{ruapick}{(46.28,49.39)}{(45.85,44.83)}{(49.92,47.50)}{(49.59,43.04)}{(50.30,50.87)}{(49.96,46.24)}{(53.89,48.89)}{(53.65,44.36)}
+\end{scope}
+\node[anchor=west,text=ruapick,font=\sffamily\footnotesize\bfseries] (first) at (11.87,3.92) {First pick, 60 mm};
+\draw[-{Stealth[length=3.8pt]},ruapick,thick] (first.east) ++(.09,0) -- (14.93,3.92);
+\node[ruastep] (pick) at (14,.75) {\textbf{Grasp and carry}\\Check after lift and transport};
+\node[ruastep] (lower) at (8.2,.75) {\textbf{Align and release}\\Correct from fresh images};
+\node[ruastep] (verify) at (2.4,.75) {\textbf{Verify the tower top}\\Stop if the fit is below 0.40};
+\draw[pathline] (14,1.98) -- (pick);
+\draw[pathline] (pick) -- (lower);
+\draw[pathline] (lower) -- (verify);
+\draw[pathline] (verify) -- node[note] {Update target for next box} (2.4,1.98);
+\draw[pathline,draw=ruapick,dashed] (pick.south) -- (14,-.26) -- node[note,text=ruapick] {If the grasp fails, withdraw, record the miss and look again} (-.32,-.26) |- (-.01,3.18);
+\end{tikzpicture}

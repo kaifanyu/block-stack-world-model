@@ -29,5 +29,4 @@ video-figures:
 	REPORT_WORKSPACE="$(REPORT_WORKSPACE)" $(PYTHON) figures/failure_montage.py
 
 aggregate:
-	@test -n "$(REPORT_WORKSPACE)" || (echo "Set REPORT_WORKSPACE to the original experiment workspace"; exit 1)
 	REPORT_WORKSPACE="$(REPORT_WORKSPACE)" $(PYTHON) scripts/aggregate_official.py

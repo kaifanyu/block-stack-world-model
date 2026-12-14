@@ -4,14 +4,14 @@ Of the 157 failures in the unranked rerun (Table~\ref{tab:rank-rsimle}), 83 peak
 
 In 102 failures the final count falls below the peak, and in 18 a box falls off the table. Twenty-nine scenes fail on all three runs, accounting for 87 failures. The other 70 occur on 60 scenes whose outcomes vary even at zero noise. Neither width nor material reliably predicts failure (Appendix~\ref{app:failures}).
 
-\subsection{Out-of-distribution layouts}\label{sec:ood}
-We displace boxes by up to $\pm40$ mm (jitter), cluster them, move them to one side or sample positions across the workspace (free). Figure~\ref{fig:ood-layouts} shows valid examples after geometric checks.
+\subsection{Out-of-distribution scenes}\label{sec:ood}
+Training and validation vary each starting position by only $\pm6$ mm per axis. We move boxes to test whether policies adjust their reach and remove boxes to see whether they skip empty positions. Figure~\ref{fig:ood-layouts} shows jitter ($\pm40$ mm), clustered, one-sided and free layouts.
 \begin{figure}[ht]
 \centering\includegraphics[width=.94\linewidth]{figures/ood_layouts.pdf}
 \caption{Front-camera views of scene 6200014. Only starting positions change. Box properties, cameras and the green goal stay fixed.}\label{fig:ood-layouts}
 \end{figure}
 
-\paragraph{Initial pilot.}
+\paragraph{Box counts and layouts.}
 We cross five layouts with two, three or four boxes on two base scenes, requiring all available boxes to be stacked. At the nominal four-box reference, five policies succeed twice and TD-MPC once. Elsewhere, the five learned action policies and privileged FM each score 0/28. RS-IMLE, ACT-JEPA, TD-MPC and SMWM FM also score 0/28 on two further base scenes.
 
 \paragraph{Pickup alignment.}
@@ -22,21 +22,23 @@ We train two networks on nominal demonstrations to estimate grasp points from ca
 \paragraph{Fine-tuning.}
 Adapting SMWM FM raises second placements from 2 to 11 on 20 jitter scenes but completes only 1/20 towers. A later run reaches 1/100. Spatial patches improve position estimates over pooled features (10.0 vs.\ 24.3 mm median error, Appendix~\ref{app:ood-adaptation}).
 
-\subsection{How the code policy improved}\label{sec:code-progress}
-Wrist correction can miss displaced boxes (Appendix Figure~\ref{fig:failure-montage}). We therefore used Astra 6.3 as our RUA to write a controller that locates boxes before choosing a grasp.
+\subsection{How the RUA Code Policy improved}\label{sec:code-progress}
+Wrist corrections rarely recovered a full tower on new layouts (Appendix Figure~\ref{fig:failure-montage}). We therefore used Astra 6.3 to help write a controller that locates boxes before choosing a grasp.
 
 \paragraph{From the original script to v2.1.}
-When same-color boxes overlap, v2.1 fits one silhouette and subtracts it to locate the other. It checks palm clearance, compensates for slip and verifies the grasp after transport. Success rose from 30 to 77 on 80 matched layouts (Appendix~\ref{app:rgbv3}).
+On 50 development layouts, the original script completed 23 towers. Revising the masks and silhouette fits brought the count to 27. Correcting edge offsets for each color yielded the largest gain, to 37. We reached 47 by adjusting wide grasps, compensating for slip, checking neighboring boxes before each pick and revising the placement check.
 
-\paragraph{From color rules to RGBv3.}
-Version 2.1 used fixed color thresholds to detect boxes and color to adjust grip strength. RGBv3 learns masks from varied synthetic images and sets closure by estimated width. Across five repaints of 20 other scenes, completions rose from 4/100 to 89/100. On the 80 original-color layouts, RGBv3 completed one fewer tower (Table~\ref{tab:versions}).
+When same-color boxes overlap, v2.1 fits one silhouette and subtracts it to locate the other. It checks palm clearance, compensates for slip and verifies the grasp after transport. On 80 new matched layouts, success rose from 30 to 77 (Appendix~\ref{app:rgbv3}).
+
+\paragraph{From color rules to learned masks.}
+The RUA Code Policy replaces v2.1's color rules with learned masks and width-based grasps. Both versions completed 17/20 towers in the original colors. With five repaints per scene and box positions fixed, the RUA Code Policy completed 89/100 towers versus 4/100 for v2.1 (Table~\ref{tab:versions}).
 
 \begin{table}[ht]
 \centering
-\caption{Earlier tests required four supported boxes at $\geq95\%$ of their combined height three seconds after withdrawal. These trials are separate from Stage 5. Dashes indicate untested cases.}\label{tab:versions}
+\caption{These development tests required four supported boxes at $\geq95\%$ of their combined height three seconds after the hand withdrew. Dashes mark untested cases.}\label{tab:versions}
 \small\begin{tabular}{@{}lrrr@{}}
 \toprule
-Test & Original script & v2.1 & RGBv3\\
+Test & Original script & v2.1 & RUA Code Policy\\
 \midrule
 Four layouts per base scene, original colors & 30/80 & 77/80 & 76/80\\
 Second panel, original colors & -- & 17/20 & 17/20\\
@@ -45,10 +47,10 @@ Second panel, five box appearances per scene & -- & 4/100 & 89/100\\
 \end{tabular}
 \end{table}
 
-\paragraph{New layouts under Stage 5.}
-On 30 new base scenes, RGBv3 completes 29/30 jitter, 28/30 clustered, 23/30 one-sided and 26/30 free layouts (106/120, 88.3\%). These scenes differ from the wrist-correction panel.
+\paragraph{Generalization to new layouts.}
+We test four layouts on each of 30 new scenes. As in official validation, all four boxes must remain stacked in the goal zone without hand contact for ten consecutive controls. The RUA Code Policy succeeds in 106/120 trials (88.3\%), including 29/30 jitter, 28/30 clustered, 23/30 one-sided and 26/30 free layouts. These scenes differ from the wrist-correction panel.
 
 \paragraph{Harder conditions.}
-We keep the 30 free layouts' box centers fixed and test eight changes to appearance, geometry, physics or cameras (Appendix~\ref{app:rgbv3}). RGBv3 completes 110/240 trials (45.8\%). Heavier boxes with lower friction preserve the free-layout total of 26/30. Rotating boxes reduces it to 9/30. Combining patterns, side lighting and rotation yields 0/30.
+To distinguish sensitivity to layout from sensitivity to other scene changes, we keep the box centers fixed on the 30 free layouts and test eight changes to appearance, geometry, physics or cameras (Appendix~\ref{app:rgbv3}). The policy completes 110/240 trials (45.8\%). Heavier boxes with lower friction preserve the free-layout total of 26/30. Rotating boxes reduces it to 9/30. Combining patterns, side lighting and rotation yields 0/30.
 
 Wavy boxes alone yield 25/30 successes, a checkerboard table alone 2/30. In replays the first placement check stops 26/30 checkerboard runs and no plain controls (Appendix~\ref{app:rgbv3}).

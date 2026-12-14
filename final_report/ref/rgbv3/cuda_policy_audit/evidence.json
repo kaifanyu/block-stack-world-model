@@ -1,0 +1,210 @@
+{
+  "note": "Diagnostic replays only. These are not official evaluation runs or latency measurements.",
+  "release": "8b7cda7e56dc81991312c7e65f0e5e3422d328cd",
+  "staff": "9540172640099ac764e3eeca52d09265dbb018fb",
+  "audit_sha256": "e83a3f4762bdb57ad018b42d70e2ef559b7616ae3951c68768b725c389641e31",
+  "adapter_sha256": "f5dd691b54d72b5a66bc9ada294ce66bfb91036248730564964433f4530c8afc",
+  "evaluation_sha256": "b4b0a581a48e37fdb529263c69b8d196589de5f3acd8030db1e4cdc61f6d2dd2",
+  "input_hashes": {
+    "files": {
+      "__init__.py": "11c70c37c57353e5d697e008075d0a99f5141b2c1c04ede4e27ea31e300445dc",
+      "agent.py": "c52839ffe3fa963fc535a20d15de44a9c1918ac518d3693eeab43e90a0759c23",
+      "geometry.py": "57e13ebc7195c670c56431b695d0fcd48ef40f7643abe0c3cd79ab7cddf17214",
+      "controller.py": "7ed756ab1bbc3d83b43255e8faa3543e7fe49e413e21df06b6b0632376b300e5",
+      "sight.py": "85abf1a6e961ce384ed928b76d6a921fa44411af059797788538de81d2090313",
+      "net.py": "57c640b8f53defdcc876c18e000ea4a428e2c53fa63447aaae6889ead432e57b",
+      "hand.py": "918b3eca232fdf7d27dc5d86cea24e5e1af658051bcd5f64464be95f90ac7549",
+      "segment.pt": "eca1ede706e66dbbb9c8ba524ade9a56deff01d020cdda2779f58efbff3c15db",
+      "sharpa-size-grasps.json": "609f6d5c0cc5cc9a302acb91ec24b2661602327fe15e1aa5b87cf077de0d28f2"
+    },
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "RGB_only_replays": [
+    {
+      "scene": 100035,
+      "sample": 0,
+      "blank": false,
+      "matched_blocks": 279,
+      "active_after_home": 250,
+      "peak": 4,
+      "success": true,
+      "differences": []
+    },
+    {
+      "scene": 100480,
+      "sample": 0,
+      "blank": false,
+      "matched_blocks": 278,
+      "active_after_home": 252,
+      "peak": 4,
+      "success": true,
+      "differences": []
+    },
+    {
+      "scene": 100973,
+      "sample": 0,
+      "blank": false,
+      "matched_blocks": 276,
+      "active_after_home": 254,
+      "peak": 4,
+      "success": true,
+      "differences": []
+    },
+    {
+      "scene": 101503,
+      "sample": 0,
+      "blank": false,
+      "matched_blocks": 281,
+      "active_after_home": 251,
+      "peak": 4,
+      "success": true,
+      "differences": []
+    },
+    {
+      "scene": 101995,
+      "sample": 0,
+      "blank": false,
+      "matched_blocks": 278,
+      "active_after_home": 250,
+      "peak": 4,
+      "success": true,
+      "differences": []
+    },
+    {
+      "scene": 102435,
+      "sample": 0,
+      "blank": false,
+      "matched_blocks": 276,
+      "active_after_home": 253,
+      "peak": 4,
+      "success": true,
+      "differences": []
+    },
+    {
+      "scene": 102864,
+      "sample": 0,
+      "blank": false,
+      "matched_blocks": 277,
+      "active_after_home": 249,
+      "peak": 4,
+      "success": true,
+      "differences": []
+    },
+    {
+      "scene": 100764,
+      "sample": 0,
+      "blank": false,
+      "matched_blocks": 359,
+      "active_after_home": 126,
+      "peak": 2,
+      "success": false,
+      "differences": []
+    },
+    {
+      "scene": 100035,
+      "sample": 3,
+      "blank": false,
+      "matched_blocks": 279,
+      "active_after_home": 250,
+      "peak": 4,
+      "success": true,
+      "differences": []
+    },
+    {
+      "scene": 100035,
+      "sample": 0,
+      "blank": true,
+      "matched_blocks": 359,
+      "active_after_home": 0,
+      "peak": 0,
+      "success": false,
+      "differences": null
+    },
+    {
+      "scene": 103240,
+      "sample": 0,
+      "blank": true,
+      "matched_blocks": 359,
+      "active_after_home": 0,
+      "peak": 0,
+      "success": false,
+      "differences": null
+    }
+  ],
+  "six_scene_smoke": [
+    {
+      "sample_seed": 0,
+      "matched_non_timing_outcomes": 6,
+      "scene_ids": [
+        100035,
+        100038,
+        100057,
+        100060,
+        100069,
+        100072
+      ]
+    },
+    {
+      "sample_seed": 2,
+      "matched_non_timing_outcomes": 6,
+      "scene_ids": [
+        100035,
+        100038,
+        100057,
+        100060,
+        100069,
+        100072
+      ]
+    },
+    {
+      "sample_seed": 3,
+      "matched_non_timing_outcomes": 6,
+      "scene_ids": [
+        100035,
+        100038,
+        100057,
+        100060,
+        100069,
+        100072
+      ]
+    }
+  ],
+  "validation": [
+    {
+      "report": "agent_policy.segment.df.devicecuda.val-t4.seed100000-n300-h1795.json",
+      "sha256": "d81dc912fcfb7dbf89a269d9b5eacad031ac0abd544b5afd5249de185c9bafd5",
+      "version": "dbd035a1e53319c946fb4af61f6e39531a97be3b-dirty",
+      "sample_seed": 0,
+      "episodes": 300,
+      "peak_mean": 3.993333333333333,
+      "successes": 299,
+      "failed": [
+        100764
+      ]
+    },
+    {
+      "report": "agent_policy.segment.df.devicecuda.val-t4.seed100000-n300-h1795.sample2.json",
+      "sha256": "177d3eb5799e4eeecad382c381b0eccb97e36acfa6010269e76dda564ed289c8",
+      "version": "dbd035a1e53319c946fb4af61f6e39531a97be3b-dirty",
+      "sample_seed": 2,
+      "episodes": 300,
+      "peak_mean": 3.993333333333333,
+      "successes": 299,
+      "failed": [
+        100764
+      ]
+    },
+    {
+      "report": "agent_policy.segment.df.devicecuda.val-t4.seed100000-n300-h1795.sample3.json",
+      "sha256": "b854f703205b92d559f63014ce4871bc0765191b513b9f868129fa837c119399",
+      "version": "dbd035a1e53319c946fb4af61f6e39531a97be3b-dirty",
+      "sample_seed": 3,
+      "episodes": 300,
+      "peak_mean": 3.993333333333333,
+      "successes": 299,
+      "failed": [
+        100764
+      ]
+    }
+  ]
+}

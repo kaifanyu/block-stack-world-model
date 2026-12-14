@@ -1,15 +1,14 @@
 \section{Policy Comparisons and Ablations}\label{sec:results}
-\subsection{Selected policies}
-The one-pass student leads development success at 176/200, followed by the RGB teacher at 168/200. Appendix Figure~\ref{fig:development} compares the five learned action policies. The privileged diagnostic achieves 160/200 with an initial-noise scale of one; visual policies use zero initial noise.
+The student leads development at 176/200, followed by RGB FM at 168/200 (Appendix Figure~\ref{fig:development}). Privileged FM reaches 160/200 at noise scale one.
 
 \subsection{Experiment A: candidate ranking}
-We test three ranking rules for learned policies. RGBv3 chooses grasps geometrically and was outside these comparisons.
+We test ranking in three learned policies. The RUA Code Policy chooses grasps geometrically and was outside these comparisons.
 
 \paragraph{RS-IMLE ranked by the provided world model.}
 At each decision the student proposes its zero-noise block and seven samples at noise scale one. The provided SMWM predicts the next latent for each candidate and selects the one closest to the active subgoal frame. A random control samples uniformly from the same eight candidates (Table~\ref{tab:rank-rsimle}, Appendix~\ref{app:rank-rsimle}).
 \begin{table}[ht]
 \centering
-\caption{RS-IMLE reruns on 300 scenes with three seeds. $\Delta$ gives paired differences from no ranking with 95\% bootstrap intervals over scenes. Even zero-noise reruns can differ from Table~\ref{tab:official} (Section~\ref{sec:failures}).}\label{tab:rank-rsimle}
+\caption{RS-IMLE reruns on 300 scenes with three seeds. Differences from direct execution use paired 95\% bootstrap intervals over scenes. Appendix~\ref{app:rank-rsimle} documents rerun variability.}\label{tab:rank-rsimle}
 \small\begin{tabular}{@{}lrrlr@{}}
 \toprule
 Action selection & Mean boxes & \shortstack{Full tower\\(\%)} & $\Delta$ mean boxes & \shortstack{\texttt{agent\_s}\\(s/episode)}\\
@@ -22,7 +21,7 @@ SMWM, time-indexed subgoals & 3.699 & 71.8 & $-0.126$ $[-0.190,-0.061]$ & 5.49\\
 \end{tabular}
 \end{table}
 
-The planner advances only when the current latent is close to the current subgoal. The tracker stalls at a median of 4 of about 19 subgoals, and ranking loses 0.363 boxes relative to no ranking. Using elapsed time recovers 0.238 boxes but performs similarly to random choice ($-0.014$, interval $[-0.079,0.049]$). The candidates differ from the zero-noise action by only 0.001 on average over $[-1,1]$, and predicted distances vary by under 1\%. Both ranking rules cost over four times as much agent time as direct execution.
+The planner advances when the current latent nears the subgoal. It stalls at a median of 4 of about 19 subgoals, losing 0.363 boxes against direct execution. Using elapsed time recovers 0.238 boxes but performs similarly to random choice ($-0.014$, interval $[-0.079,0.049]$). The mean absolute action difference from zero noise is 0.001 on a $[-1,1]$ scale. Predicted distances vary by under 1\%. Both rules take over four times as long as direct execution.
 
 \paragraph{TD-MPC ranked by its own model.}
 With the stage 2 checkpoint, direct execution succeeds in 150/200 episodes. Ranking 16 candidates by predicted returns over six blocks yields 136/200 successes. Ranking by Q values alone yields 140/200.
@@ -31,20 +30,36 @@ With the stage 2 checkpoint, direct execution succeeds in 150/200 episodes. Rank
 After a scripted first placement, frozen SMWM ranks the next block and eight wrist nudges by predicted feature change. It achieves 1/12 stable second placements versus 2/12 each for random selection and the original policy (Appendix~\ref{app:ranking-detail}, Figure~\ref{fig:ranking}).
 
 \subsection{Experiment B: evidence across stages}
-Appendix Table~\ref{tab:stages} compares 200 development episodes per setting. We lack a matched comparison isolating the demonstration changes in Section~\ref{sec:data}.
+All policies in Table~\ref{tab:stages} used the same 5,000 noise-free demonstrations, including 4,896 successes (97.9\%) and 104 failures. We therefore cannot isolate the effect of removing action noise. Section~\ref{sec:code-progress} and Appendix~\ref{app:rgbv3} trace the changes to the RUA controller.
 
-\paragraph{Observation history and encoder training.}
-At noise one, using eight observation times instead of three lowers frozen-SMWM success from 78 to 63. With three observation times, the frozen encoder reaches 78, its adapter 51, and fine-tuning 118 (Figure~\ref{fig:encoder}). At zero noise, fine-tuning again beats the adapter, 145 to 83. Updating the encoder helps; extra history and the adapter do not.
+\begin{table}[ht]
+\centering
+\caption{Full towers on 200 development episodes. Noise denotes the initial sampling scale.}\label{tab:stages}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Stage & Change & Successes\\
+\midrule
+History & Frozen SMWM, three to eight observations, noise 1 & $78\to63$\\
+Adapter & Frozen SMWM to adapter, noise 1 & $78\to51$\\
+Encoder & Frozen SMWM to fine-tuned, noise 1 & $78\to118$\\
+Encoder & Adapter to fine-tuned SMWM, noise 0 & $83\to145$\\
+Step count & RGB FM, ten to two uniform steps, noise 0 & $161\to160$\\
+Grid spacing & RGB FM, two steps, uniform to shift 3, noise 0 & $160\to143$\\
+Sampler & RGB FM, ten uniform to three steps with shift 2, noise 0 & $161\to168$\\
+Student & RGB FM to RS-IMLE with distillation, noise 0 & $168\to176$\\
+Initial noise & RS-IMLE, noise 1 to 0 & $148\to176$\\
+TD-MPC & Add rollout training, direct policy & $130\to150$\\
+ACT-JEPA & Add failure rollouts, direct policy & $157\to149$\\
+\bottomrule
+\end{tabular*}
+\end{table}
 
-RGB features trained from scratch reach 161 with ten steps and zero noise. Comparison with the original frozen encoder changes both representation and noise, preventing encoder-only attribution.
-\begin{figure}[ht]
-\centering\includegraphics[width=.76\linewidth]{figures/encoder_diagnosis.pdf}
-\caption{Encoder diagnosis on 200 development episodes. All policies use ten flow steps. The first four configurations use three observation times and eight action-history blocks; the rightmost uses eight observation times. Missing bars denote unavailable matched settings.}\label{fig:encoder}
-\end{figure}
+\paragraph{Encoder training.}
+Fine-tuning SMWM outperformed the adapter at both noise scales, by 67 towers at scale one and 62 at zero (Table~\ref{tab:stages}, Appendix Figure~\ref{fig:encoder}).
 
-\paragraph{Sampler and student training.}\label{sec:sampler}
-The RGB teacher improves from 161 successes with ten uniform Euler steps to 168 with three steps and shift two. The one-pass student reaches 176 with zero noise and 148 with noise one. Step count and grid change together, as do matching and distillation, so we cannot isolate their individual effects.
+\paragraph{Fewer passes per action.}\label{sec:sampler}
+RGB FM completed 161 towers with ten uniform steps, 160 with two and 143 with two shifted steps. The one-pass student improved on the best teacher (176 vs.\ 168 towers) and cut validation latency from 7.59 to 3.35 ms per block.
 
-\paragraph{Additional rollout training.}
-With ranking disabled, rollout training raises TD-MPC success from 130 to 150. Failure-rollout training lowers ACT-JEPA from 157 to 149. A student trained to combine integration steps fails every episode at one, two and four steps.
-
+\paragraph{Other variants.}
+With rollout training, TD-MPC completed 20 more towers and ACT-JEPA eight fewer. A student trained to combine integration steps scored 0/200 at one, two and four steps.

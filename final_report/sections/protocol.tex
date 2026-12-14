@@ -1,29 +1,35 @@
 \section{Protocol and Official Results}\label{sec:protocol}
-\paragraph{Development.}
-We select checkpoints and samplers for the learned action policies on 100 scenes with sampling seeds 0 and 1. We report hands-free success over 200 episodes. Zero initial noise can yield identical trajectories across seeds.
+\paragraph{Training track.}
+We select learned checkpoints and samplers by hands-free success on 100 development scenes with sampling seeds 0 and 1. We use the official evaluator to test all six policies on the same 300 validation scenes, starting at scene seed 100000. Twenty of these scenes also appear in the development set. We average the peak goal-zone stack count over the 300 episodes for each sampling seed and then average seeds 0, 2 and 3. This score (\texttt{mean\_max\_placed}) credits a brief peak at four even if the tower falls before the ten-control hold.
 
-\paragraph{Official results.}
-All six visual policies use the Stage 5 evaluator on the same 300 validation scenes with seeds 0, 2 and 3. The official score, \texttt{mean\_max\_placed}, averages each episode's peak goal-zone stack count within each seed and then across seeds. A brief peak of four can fall short of the ten-control hold. Appendix~\ref{app:official} gives per-seed results and commands.
+\paragraph{Configuration.}
+All six policies run on the same RTX 5090 with six workers. We change only agent construction in the official evaluator. All five learned policies use zero initial noise and execute one block without ranking. RS-IMLE uses one pass, RGB FM uses three shifted steps, and fine-tuned SMWM FM, ACT-JEPA and TD-MPC use ten steps each. The RUA Code Policy runs the epoch 18 U-Net on the GPU and fits boxes on the CPU. None of the six agents runs a simulator or uses scene-specific rules. Latency is total agent time divided by the number of five-control blocks. Episode times have 0.1 s precision. Section~\ref{sec:reproduction} gives the commands.
 
-\begin{table}[ht]
+\begin{table}[H]
 \centering
-\caption{Official validation on 300 scenes and three sampling seeds. Course staff supplied the baselines. Compute ratios use a separate 30-scene comparison. Dashes indicate missing measurements.}\label{tab:official}
-\small\begin{tabular}{@{}lrrrrr@{}}
+\caption{Official validation and matched timing. Seed columns and their mean give peak boxes. Staff supplied the two baseline scores. The last two columns use the first 30 validation scenes at sampling seed 0. Dashes mark unavailable measurements.}\label{tab:official}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{\hspace{10pt}}rr@{}}
 \toprule
-Method & Mean boxes & \shortstack{Full tower\\(\%)} & \shortstack{Mean \texttt{agent\_s}\\(s/episode)} & \shortstack{Latency\\(ms/block)} & \shortstack{Compute\\ratio}\\
+& \multicolumn{7}{c}{Validation (300 scenes $\times$ 3 seeds)} & \multicolumn{2}{c}{Timing (30 scenes)}\\
+\cmidrule(lr){2-8}\cmidrule(l){9-10}
+Method & Seed 0 & Seed 2 & Seed 3 & Mean & \shortstack{Full\\(\%)} & \shortstack{Agent\\(s/ep.)} & \shortstack{Latency\\(ms/block)} & \shortstack{Agent\\(s/ep.)} & Ratio\\
 \midrule
-Provided policy & 1.27 & -- & -- & -- & --\\
-Provided planner & 1.41 & -- & -- & -- & 1\\
-RS-IMLE + distillation & 3.810 & 82.1 & 1.023 & 3.35 & 0.011\\
-RGB FM & 3.750 & 76.4 & 2.343 & 7.59 & 0.028\\
-SMWM FM & 3.719 & 72.4 & 10.729 & 34.45 & 0.162\\
-ACT-JEPA-style & 3.834 & 78.1 & 9.389 & 30.47 & 0.131\\
-TD-MPC2-style & 3.743 & 73.2 & 9.300 & 29.87 & 0.128\\
+Provided policy & -- & -- & -- & 1.27 & -- & -- & -- & -- & --\\
+Provided planner & -- & -- & -- & 1.41 & -- & -- & -- & 60.167 & 1.000\\
 \midrule
-RGBv3 (code policy) & \textbf{3.993} & \textbf{99.7} & \textbf{0.101} & \textbf{0.36} & --\\
+RS-IMLE + distill. & 3.810 & 3.810 & 3.810 & 3.810 & 82.1 & 1.023 & 3.35 & 1.113 & 0.019\\
+RGB FM & 3.750 & 3.750 & 3.750 & 3.750 & 76.4 & 2.343 & 7.59 & 2.423 & 0.040\\
+SMWM FM & 3.717 & 3.720 & 3.720 & 3.719 & 72.4 & 10.729 & 34.45 & 10.797 & 0.179\\
+ACT-JEPA-style & 3.833 & 3.837 & 3.833 & 3.834 & 78.1 & 9.389 & 30.47 & 9.513 & 0.158\\
+TD-MPC2-style & 3.743 & 3.743 & 3.743 & 3.743 & 73.2 & 9.300 & 29.87 & 9.367 & 0.156\\
+RUA Code Policy & 3.993 & 3.993 & 3.993 & \textbf{3.993} & \textbf{99.7} & \textbf{0.101} & \textbf{0.36} & 0.120 & 0.002\\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
-Each validation run uses six workers on GPU 0. We divide total agent time by the number of five-control blocks to estimate latency. The evaluator rounds episode times to 0.1 s. For the compute ratio, we separately timed the five learned policies and the planner on the first 30 scenes at seed 0 with six workers on one RTX 5070 Ti laptop GPU. All five use less than the $3\times$ cap relative to the planner's 137.96 s/episode. RGBv3 lacks a matched planner run on its RTX 5090 (Appendix~\ref{app:official}).
 
-RGBv3 leads both validation metrics (Table~\ref{tab:official} and Appendix Figure~\ref{fig:official-tradeoff}). It completes 299/300 towers per seed. The one failed scene peaks at two boxes and ends at one. RGBv3 exceeds RS-IMLE by 17.6 percentage points in success (95\% paired bootstrap interval 13.3 to 22.0) and ACT-JEPA by 0.159 peak boxes (0.109 to 0.213). We average seeds within each scene and resample 300 paired scenes 10,000 times. Both training data and control logic differ across methods.
+\paragraph{Performance and compute.}
+Agent time measures seconds spent choosing actions per episode, excluding rendering and simulation. On the 30 matched scenes, we divide each policy's mean by the planner's mean of 60.167 s (Table~\ref{tab:official}). All six ratios fall below the $3\times$ cap. Course performance compares the frozen policy and planner on 100 held-out scenes using the same three seeds.
+
+\paragraph{Results.}
+The RUA Code Policy completes 299/300 towers per seed. The one failed scene peaks at two boxes and ends at one. The policy exceeds RS-IMLE by 17.6 percentage points in success (95\% paired bootstrap interval 13.3 to 22.0) and ACT-JEPA by 0.159 peak boxes (0.109 to 0.213). We average seeds within each scene and resample 300 paired scenes 10,000 times. Both training data and control logic differ across methods.

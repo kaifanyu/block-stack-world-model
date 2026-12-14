@@ -27,7 +27,7 @@ Auxiliary visual loss weight & 0.1 & 0.1\\
 The teacher accumulates gradients over four batches of 64 examples, drops history entries with probability 0.3, and clips normalized inputs to $[-5,5]$. The student uses 20 matching candidates and equally weighted matching and distillation losses. Its teacher target uses ten Euler steps. Fine-tuned SMWM encoders use learning rate $3\times10^{-5}$ with policy learning rate $3\times10^{-4}$. TD-MPC stage 2 adds 500 RGB-policy rollouts at each sampling-noise scale 0, 0.5, and 1. Its discount is 0.99 and value expectile is 0.7. Saved training configurations accompany the copied release evidence.
 
 \section{Code and Reproduction}
-The repository includes the learned policies and the RGBv3 package (\path{agent_policy/}).
+The repository includes the learned policies and the RUA Code Policy package (\path{agent_policy/}).
 \begin{center}
 \url{https://github.com/kaifanyu/block-stack-world-model}
 \end{center}
@@ -40,32 +40,18 @@ python scripts/evaluate_policy.py <id> --out <output-directory> \
 Appendix~\ref{app:official} records the separate 300-scene evaluation used in this report.
 
 \section{Official Evaluation Provenance}\label{app:official}
-The five learned action policies have validation records under
+The report bundles the original evaluator JSONs in \path{ref/official_validation/} and \path{ref/rgbv3/cuda6/}. The original five-policy workspace run is under
 \path{evaluation_final/runs/val300-20261208-215140}.
 Its \path{source/} directory preserves the evaluator adapter, original evaluator, checkpoint manifest, and launch script. The launcher records exact expanded commands in \path{console.log}. Each method directory receives one original JSON report for each sampling seed. The report archive includes read-only copies of the evaluation scripts and their hashes in \path{ref/evaluation_manifest.json}.
 
-\begin{table}[H]
-\centering\caption{Official mean peak boxes by sampling seed.}\small
-\begin{tabular}{@{}lrrr@{}}\toprule
-Method & Seed 0 & Seed 2 & Seed 3\\\midrule
-RS-IMLE + distillation & 3.810 & 3.810 & 3.810\\
-RGB FM & 3.750 & 3.750 & 3.750\\
-SMWM FM & 3.717 & 3.720 & 3.720\\
-ACT-JEPA-style & 3.833 & 3.837 & 3.833\\
-TD-MPC2-style & 3.743 & 3.743 & 3.743\\
-RGBv3 & 3.993 & 3.993 & 3.993\\
-\bottomrule\end{tabular}
-\end{table}
-
 \begin{figure}[H]
 \centering\includegraphics[width=.82\linewidth]{figures/official_tradeoff.pdf}
-\caption{Success versus latency on the completed 300-scene evaluation, with three seeds per scene. Values use the same runs as Table~\ref{tab:official}. All six policies run without candidate ranking. RGBv3 averages 0.36 ms per block versus 3.35 ms for RS-IMLE. RGBv3 can continue planned movements across blocks between visual checks.}\label{fig:official-tradeoff}
+\caption{Success versus latency on the completed 300-scene evaluation, with three seeds per scene. Values use the same runs as Table~\ref{tab:official}. All six policies run without candidate ranking. The RUA Code Policy averages 0.36 ms per block versus 3.35 ms for RS-IMLE. It can continue planned movements across blocks between visual checks.}\label{fig:official-tradeoff}
 \end{figure}
 
 From the release repository, the RS-IMLE evaluation command is
 \begin{verbatim}
-../../planner_ws/.venv/bin/python \
-  ../../evaluation_final/evaluate_official.py \
+python final_report/scripts/evaluate_official.py \
   checkpoints/RS-IMLE/policy.pt \
   --configs '{"model":"rs-imle"}' \
   --split val --start-seed 100000 --scenes 300 \
@@ -75,33 +61,32 @@ From the release repository, the RS-IMLE evaluation command is
 \end{verbatim}
 Mean decision latency is $1000\sum_i A_i/\sum_i\lceil S_i/5\rceil$ ms/block, where $A_i$ is episode \texttt{agent\_s} and $S_i$ is the number of control steps. Mean \texttt{agent\_s} is $\sum_i A_i/900$. Timing excludes rendering and simulator stepping and uses episode times rounded to 0.1 seconds.
 
-We calculate scores and latency from all 18 evaluator reports (900 episodes per policy) with \path{scripts/aggregate_official.py}. The file \path{ref/official_results.json} records aggregates, paired comparisons and source hashes. Appendix~\ref{app:rgbv3} gives the RGBv3 command.
+We calculate scores and latency from all 18 evaluator reports (900 episodes per policy) with \path{scripts/aggregate_official.py}. The file \path{ref/official_results.json} records aggregates, paired comparisons and source hashes. Appendix~\ref{app:rgbv3} gives the RUA Code Policy command.
 
 \paragraph{Compute ratio.}
-The official runs did not time the provided planner, so the ratios in Table~\ref{tab:official} come from a separate timing run on 11 December 2026: one NVIDIA RTX 5070 Ti laptop GPU, six workers, the first 30 validation scenes, sampling seed 0, and the full 1,795-control horizon. The planner is the provided policy, world model, and goal file in the Stage 5 planner configuration of the course README (16 candidates, 16 generated blocks, one executed block, $\tau=0.25$). It averages 137.96 s of \texttt{agent\_s} per episode and 1.40 boxes on these scenes. The five learned action policies were timed in a later session on the same GPU with the same settings, using a portable copy of the evaluation wrapper: RS-IMLE 1.49 s, RGB FM 3.87 s, SMWM FM 22.32 s, ACT-JEPA 18.07 s, and TD-MPC 17.70 s. RS-IMLE was also timed directly after the planner run, at 1.86 s (ratio 0.013). \texttt{agent\_s} is wall time inside the agent while six workers share one GPU, so absolute values differ from those in Table~\ref{tab:official}, which come from another machine; each ratio compares two runs with identical settings. The seven JSON reports, their hashes, and the input checksums are in \path{ref/compute_ratio/}.
-\begin{verbatim}
-# provided planner
-python -m assignment.training.planning.evaluate \
-  <staff>/policy/df-smwm-c1-sigma04/policy.pt \
-  --world-model checkpoints/SMWM/model.pt --kind goal \
-  --goals <staff>/goals/scripted-val300-every80/goals.npz \
-  --configs '{"candidates":16,"generate":16,"execute":1,"tau":0.25}' \
-  --split val --start-seed 100000 --scenes 30 --sample-seeds 0 \
-  --target-count 4 --horizon 1795 --gpus 0 --workers 6 \
-  --out-dir <fresh-output-directory>
-# each policy, here RS-IMLE
-python scripts/evaluate_official.py checkpoints/RS-IMLE/policy.pt \
-  --configs '{"model":"rs-imle"}' \
-  --split val --start-seed 100000 --scenes 30 --sample-seeds 0 \
-  --target-count 4 --horizon 1795 --resolution 128 --gpus 0 --workers 6 \
-  --out-dir <fresh-output-directory>
-\end{verbatim}
+All six validation runs and the planner timing run used the same RTX 5090 with six workers. We matched the first 30 episodes of each policy's sampling-seed-0 report to the planner by scene ID. The evaluator records \texttt{agent\_s} as the time spent choosing actions, excluding rendering and simulation. The planner averaged 60.167 seconds per episode. The ratios in Table~\ref{tab:official} use the unrounded means for these 30 episodes. Only the validation columns use all 900 episodes per policy.
 
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Method & Mean decision time (s/episode) & Ratio to planner\\
+\midrule
+Provided planner & 60.167 & 1.000\\
+RS-IMLE + distillation & 1.113 & 0.019\\
+RGB FM & 2.423 & 0.040\\
+SMWM FM & 10.797 & 0.179\\
+ACT-JEPA-style & 9.513 & 0.158\\
+TD-MPC2-style & 9.367 & 0.156\\
+RUA Code Policy & 0.120 & 0.002\\
+\bottomrule
+\end{tabular}
+\end{center}
 
+\noindent The course planner ranks 16 candidate sequences of 16 action blocks against the supplied subgoals and executes the first block of the selected sequence. The planner report, hardware record, launch commands and checksums are in \path{ref/rgbv3/compute30/}. Section~\ref{sec:reproduction} gives the launch commands. To check the published ratios, run \verb|python final_report/scripts/report_numbers.py| from the repository root. It verifies the archived reports and matches each policy's first 30 scene IDs to the planner's in order.
 
 \section{RS-IMLE Candidates Ranked by the Provided World Model}\label{app:rank-rsimle}
 \paragraph{Agent.}
-The ranking agent replaces the released agent inside the unchanged Stage 5 evaluator. At each decision it requests $K=8$ one-block samples from the student for the same observation: candidate 0 with zero initial noise, the deployed setting, and candidates 1--7 with Gaussian initial noise at scale one, the noise distribution used in training. Candidates span one block because both student losses train only the executed block. World-model ranking follows the provided planner (\path{assignment/training/planning/agent.py}): the provided SMWM encodes the current frame, rolls each candidate forward from the most recent real latents and the blocks executed after them, and the agent executes the candidate whose predicted latent has the smallest squared distance to the active subgoal. Subgoals are the provided frames, recorded every 80 controls of a scripted demonstration of the same scene; 230 scenes have 19, 61 have 18, and nine have 22. The planner's rule advances the subgoal index $m$ while $\|z-g_m\|_2^2<\tau\|g_m-g_{m-1}\|_2^2$, where $z$ is the current latent and $\tau=0.25$. The time-indexed variant targets the first subgoal frame recorded after the current control, $m=\lfloor t/80\rfloor$ after $t$ executed controls, capped at the last frame. The random arm executes one of the same eight candidates, drawn uniformly. The agent receives camera frames, its own executed actions, and the provided subgoal frames. The arms differ only in the selection rule.
+The ranking agent replaces the released agent inside the unchanged official evaluator. At each decision it requests $K=8$ one-block samples from the student for the same observation: candidate 0 with zero initial noise, the deployed setting, and candidates 1--7 with Gaussian initial noise at scale one, the noise distribution used in training. Candidates span one block because both student losses train only the executed block. World-model ranking follows the provided planner (\path{assignment/training/planning/agent.py}): the provided SMWM encodes the current frame, rolls each candidate forward from the most recent real latents and the blocks executed after them, and the agent executes the candidate whose predicted latent has the smallest squared distance to the active subgoal. Subgoals are the provided frames, recorded every 80 controls of a scripted demonstration of the same scene; 230 scenes have 19, 61 have 18, and nine have 22. The planner's rule advances the subgoal index $m$ while $\|z-g_m\|_2^2<\tau\|g_m-g_{m-1}\|_2^2$, where $z$ is the current latent and $\tau=0.25$. The time-indexed variant targets the first subgoal frame recorded after the current control, $m=\lfloor t/80\rfloor$ after $t$ executed controls, capped at the last frame. The random arm executes one of the same eight candidates, drawn uniformly. The agent receives camera frames, its own executed actions, and the provided subgoal frames. The arms differ only in the selection rule.
 
 \begin{table}[H]
 \centering\caption{RS-IMLE ranking: mean peak boxes by sampling seed and full towers over all 900 episodes.}\small
@@ -131,7 +116,7 @@ Differences in mean boxes use the same 900 scene and seed pairs. Intervals are 9
 The goal file's four placement frames were recorded at median controls 298, 637, 1,025, and 1,448 of the scripted demonstrations. The unranked student first holds one to four stacked boxes at median controls 279, 656, 1,020, and 1,453, so elapsed time keeps the active subgoal close to the student's progress.
 
 \paragraph{Limitations.}
-This experiment tests one candidate set and a one-block prediction horizon. The student's samples are nearly identical, so the result does not show how ranking would perform with more varied candidates, such as perturbed actions or samples from the multi-step teacher. The unranked rerun gives 3.824 mean boxes against 3.810 in the official run, and its three seeds differ slightly although the zero-noise student draws no noise; rollouts are therefore not exactly repeatable on this machine. Mean \texttt{agent\_s} was measured on one RTX 5070 Ti laptop GPU with six workers.
+This experiment tests one candidate set and a one-block prediction horizon. The student's samples are nearly identical, so the result does not show how ranking would perform with more varied candidates, such as perturbed actions or samples from the multi-step teacher. The unranked rerun gives 3.824 mean boxes against 3.810 in the official run, and its three seeds differ slightly although the zero-noise student draws no noise; rollouts are therefore not exactly repeatable on this machine. The separate ranking ablation in Table~\ref{tab:rank-rsimle} used an RTX 5070 Ti laptop GPU with six workers. Its timings do not enter the validation ratios in Table~\ref{tab:official}.
 
 \paragraph{Reproduction.}
 The ranking agent is \path{scripts/evaluate_ranked.py} on branch \texttt{sprint-yifan} of \url{https://github.com/Evan715823/block-stack-world-model}, a fork of the project repository. The first three rows ran at commit \texttt{b006c64}; the time-indexed row ran at \texttt{bf55ea7}, which adds that option. The twelve JSON reports, merged ranking statistics, paired comparisons, and input checksums are in \path{ref/experiment_a_rsimle/}.
@@ -194,27 +179,11 @@ We also inspect whether the visual-feature score selects actions that align the 
 \end{figure}
 
 \par\noindent\begin{minipage}{\linewidth}
-\section{Detailed Development Comparisons}
-\begin{table}[H]
-\centering
-\caption{Experiment B: evidence for each stage change. Counts are full-tower successes out of 200 development episodes. Noise denotes initial-noise scale. These are observed configuration comparisons on scenes used for selection.}\label{tab:stages}
-\small\begin{tabularx}{\linewidth}{@{}p{.18\linewidth}XrX@{}}
-\toprule
-Stage change & Compared configurations & Successes & Supported interpretation\\
-\midrule
-Observation history & Frozen SMWM, three to eight times; noise 1 & $78\to63$ & Extra history does not help.\\
-Encoder adapter & Frozen SMWM to adapter; noise 1 & $78\to51$ & Tested adapter does not help.\\
-Encoder fine-tuning & Frozen SMWM to fine-tuned; noise 1 & $78\to118$ & Updating encoder improves success.\\
-Encoder fine-tuning & Adapter to fine-tuned; noise 0 & $83\to145$ & Fine-tuning also leads at zero noise.\\
-Teacher sampler & Ten uniform steps to three steps, shift two; noise 0 & $161\to168$ & Combined sampler change improves success.\\
-Student training & Selected RGB teacher to one-pass RS-IMLE + distillation; noise 0 & $168\to176$ & Combined student stage improves success.\\
-Student noise & RS-IMLE noise 1 to noise 0 & $148\to176$ & Supports zero-noise deployment.\\
-TD-MPC rollouts & Stage 1 to stage 2; direct policy, noise 0 & $130\to150$ & Added rollout stage improves success.\\
-ACT-JEPA rollouts & Demonstrations to additional failure rollouts; direct policy & $157\to149$ & Added rollout stage does not help.\\
-Data collection & Original versus modified collection & -- & No matched performance comparison.\\
-\bottomrule
-\end{tabularx}
-\end{table}
+\section{Encoder Comparisons}
+\begin{figure}[H]
+\centering\includegraphics[width=.85\linewidth]{figures/encoder_diagnosis.pdf}
+\caption{Encoder diagnosis on 200 development episodes. All policies use ten flow steps. The first four configurations use three observation times and eight action-history blocks; the rightmost uses eight observation times. Missing bars denote unavailable matched settings.}\label{fig:encoder}
+\end{figure}
 \end{minipage}\par\addvspace{12pt}
 
 \par\noindent\begin{minipage}{\linewidth}
@@ -277,28 +246,27 @@ Study & Scenes / episodes & Start & Main outcome\\
 \midrule
 Development & 100 scenes, two seeds & Reset & Full tower, 1,795 controls\\
 Official validation & 300 scenes, three seeds & Reset & Peak boxes; full tower\\
-Layout pilot & Two base scenes, 15 conditions & Reset & All available boxes stacked\\
+OOD scenes & Two base scenes, 15 conditions & Reset & All available boxes stacked\\
 RS-IMLE ranking & 300 scenes, three seeds & Reset & Peak boxes; full tower\\
 Alignment / ranking & 12 jitter scenes & First box placed & Second placement, 450 controls\\
 Image correction & 100 paired scenes per layout & Reset & Stable tower sizes, 1,795 controls\\
 Fine-tuning & 20 or 100 jitter pairs & Reset & Stable tower sizes / full tower\\
-RGBv3 OOD & 30 bases per condition, one seed & Reset & Peak boxes and full tower\\
+RUA Code Policy & 30 bases per condition, one seed & Reset & Peak boxes and full tower\\
 \bottomrule
 \end{tabularx}
 \end{table}
 \noindent\textbf{Evidence by study.} Paths are relative to the report directory. Some historical commands are unavailable.
 \begin{itemize}
 \item Official validation uses 15 reports from the original five policies and three from \path{ref/rgbv3/cuda6/}. Appendix~\ref{app:official} gives the aggregation script.
-\item Development and stage comparisons: \path{ref/repository/results/candidates.json}, per-method \path{selection.json} and \path{training.json}, and \path{ref/repository/configs/development_panel.json} record configurations and outcomes.
+\item The collection totals come from the training data slide in \path{ref/presentation.txt} (4,896 successes and 104 failures). Development and stage comparisons use \path{ref/repository/results/candidates.json}, per-method \path{selection.json} and \path{training.json}, and \path{ref/repository/configs/development_panel.json} record configurations and outcomes.
 \item RS-IMLE ranking: \path{ref/experiment_a_rsimle/manifest.json} records the twelve JSON reports with hashes, aggregates, and paired comparisons. Appendix~\ref{app:rank-rsimle} gives the command.
 \item Failure breakdown: \path{ref/experiment_a_rsimle/failure_breakdown.json}, written by \path{scripts/failure_breakdown.py} from the three no-ranking reports (Appendix~\ref{app:failures}).
-\item Layout pilots: \path{ref/gen/runs/all-methods-two-per-condition-20261117/summary/summary.json} and \path{ref/gen/runs/kai-release-20261125/summary.json}.
+\item OOD results for altered box counts and layouts appear in \path{ref/gen/runs/all-methods-two-per-condition-20261117/summary/summary.json} and \path{ref/gen/runs/kai-release-20261125/summary.json}.
 \item Alignment and ranking: \path{ref/gen/jitter_second_pick/runs/release-dev12-video/summary.json} and \path{ref/gen/jitter_second_pick/runs/frozen-smwm-dev12/}, including the latter's \path{protocol.json}.
 \item Image correction: \path{ref/gen/full_tower_correction/runs/nominal-all-stages-v1/evaluation/} contains the summary and baseline protocol; \path{ref/gen/full_tower_correction/README.md} documents the workflow.
 \item Fine-tuning and position probes: \path{ref/ood_finetuning_audit.json} identifies source records and hashes.
 \end{itemize}
-The final frozen submission commit remains to be recorded.
+
 
 \clearpage
 \input{sections/rgbv3}
-\input{sections/ai_use}

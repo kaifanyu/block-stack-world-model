@@ -10,7 +10,7 @@ d=json.loads((R/'ref/official_results.json').read_text())
 plt.rcParams.update({'font.family':'DejaVu Sans','font.size':10,'pdf.fonttype':42,'svg.fonttype':'none'})
 fig,ax=plt.subplots(figsize=(8.4,3.15))
 settings={
- 'rgbv3':('RGBv3', '#973459', 'D', (5,96.8)),
+ 'rgbv3':('RUA Code Policy', '#973459', 'D', (5,96.8)),
  'rs-imle':('RS-IMLE', '#008567', 'o', (7,85.6)),
  'rgb-fm':('RGB FM', '#0072B2', 'o', (1,71.8)),
  'act-jepa':('ACT-JEPA', '#9461A8', 'o', (23,85.8)),

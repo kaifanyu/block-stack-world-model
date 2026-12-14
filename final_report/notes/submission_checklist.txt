@@ -1,11 +1,16 @@
 REMAINING SUBMISSION ITEMS
 
-- Record the GPU model for the original five validation runs if available. RGBv3 ran on the RTX 5090.
-- Obtain matched planner timing for the six-worker CUDA RGBv3 configuration. The RTX 5070 Ti planner results and the earlier two-worker CPU comparison cannot supply this ratio.
-- Include the 15 original per-seed JSONs for bonus eligibility if applicable. The three RGBv3 JSONs are included under ref/rgbv3/cuda6/.
-- Record the final frozen submission commit.
+- Replace both [TBD] fields in sections/reproduction.tex after team selection. Record the policy and frozen code hash by Dec 14.
+- Run that version on the 100 held-out scenes with the staff command released Dec 15, seeds 0, 2 and 3. Submit the original evaluator JSONs by Dec 17. The 30-scene compute ratios only estimate the cap.
+- No matched run isolates the data collection change. Experiment A ranks RS-IMLE with the provided world model. RGBv3 has no ranking ablation of its own.
 - Complete missing historical command records; Appendix K maps existing evidence and configurations.
 - The RS-IMLE ranking script (scripts/evaluate_ranked.py) is on branch sprint-yifan of the fork github.com/Evan715823/block-stack-world-model, not yet in the project repository; Appendix D cites the fork.
+
+RUA revision 2026-12-13. Main text pp. 1–10. Section 3.5 and Figure 2 describe the visual control loop. Appendix L documents the controller settings and a worked example from scene 6200730. Include figures/rua_control.tex with the report sources. The submission policy and frozen commit are still open.
+
+Timing revision 2026-12-13. The author confirmed that the Dec 8 validation runs used this same RTX 5090. Their logs identify GPU 0 and six workers. The RUA and planner hardware records are in ref/rgbv3/{cuda6,compute30}/gpu.csv. Table 1 now pairs all six official seed-0 reports with the same 30-scene planner report. The laptop reference measurements are archived. Table 2's separate ranking ablation used the RTX 5070 Ti. The baseline scores in Table 1 are from course staff.
+
+Rubric revision 2026-12-13. Main text pp. 1–9 includes per-seed official scores and ratios (Table 1), ranking (Table 2), stage comparisons (Table 3), code-policy changes (Table 4), commands and AI use (Section 8). The original 15 JSONs were copied byte-for-byte from evaluation_final/runs/val300-20261208-215140 into ref/official_validation. Alongside ref/rgbv3/cuda6, all 18 hashes match ref/official_results.json. Matched six-worker RGBv3 timing on RTX 5090 under ref/rgbv3/compute30 yielded 0.120/60.167 = 0.001994. Earlier notes below describe historical versions.
 
 Merged 2026-12-13. The RGBv3 code, evaluation adapter, validation reports and OOD evidence accompany Yifan's ranking, timing and failure studies. The merged paper adds Table 3 for the code-policy history, which shifts the Experiment B table to Table 9. Appendix K maps the studies and Appendix L documents RGBv3. The dated entries below describe the original revisions.
 
