@@ -1,25 +1,59 @@
 # Block Stack World Model
 
-Control a simulated dexterous hand to stack four boxes into a stable tower. This
-release builds on `smwm-clean` and includes flow-matching (FM), ACT-JEPA-style,
-TD-MPC2-style, and RS-IMLE policies, with training and evaluation in one checkout.
+## Group 22 · Training track
 
-## Final report
+Our submission is the **RUA Code Policy (RGBv3, CUDA)**. A U-Net locates boxes
+in two RGB views. A scripted controller uses those estimates and its own command
+history to grasp, place and verify each box. It ignores the episode seed.
 
-The [final report folder](final_report/README.md) contains the
-[review PDF](final_report/report_draft.pdf), LaTeX sources, figures, and supporting
-evidence. See [SKILL.md](final_report/SKILL.md) for the collaborator writing workflow.
-Build the paper with `make -C final_report report`.
+[Frozen code at `d1f8931`](https://github.com/kaifanyu/block-stack-world-model/tree/d1f89316ceb3d88577528c64f6db37465bb0c7c8)
+· [Final report](final_report/report_draft.pdf)
+· [CUDA evaluator](final_report/scripts/evaluate_rgbv3_cuda.py)
+· [Validation JSONs](final_report/ref/rgbv3/cuda6/)
+
+On 300 validation scenes with sampling seeds 0, 2 and 3, RUA averaged
+**3.993 peak boxes** and completed **897/900 episodes (99.7%)**.
+The [policy](agent_policy/), [epoch 18 weights](agent_policy/segment.pt) and
+[grasp calibration](agent_policy/sharpa-size-grasps.json) are included.
+RUA needs no Hugging Face checkpoint, world model or goal file.
+
+### Reproduce RUA validation
+
+Use the linked report on `main`. The draft inside the frozen checkout
+predates the final commit reference.
+
+Run from a fresh checkout on Linux with Python 3.12, CUDA and EGL. These
+commands use the simulator, PyTorch and cuDNN versions from the reported
+RTX 5090 run and download the Sharpa hand assets. The default `scripts/setup.sh`
+installs different library versions that can change individual scene outcomes.
+
+```bash
+git switch --detach d1f89316ceb3d88577528c64f6db37465bb0c7c8
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e . -r requirements-lock.txt torch==2.14.0 nvidia-cudnn-cu13==9.24.0.43
+python scripts/fetch_assets.py
+export MUJOCO_GL=egl OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python final_report/scripts/evaluate_rgbv3_cuda.py agent_policy/segment.pt \
+  --configs '{"device":"cuda"}' --split val --start-seed 100000 --scenes 300 \
+  --sample-seeds 0 2 3 --horizon 1795 --target-count 4 --resolution 128 \
+  --gpus 0 --workers 6 --out-dir outputs/rgbv3/validation
+```
+
+The adapter changes only how the [course evaluator](assignment/training/planning/evaluate.py)
+constructs the agent. Compare the three output JSONs with the archived runs
+or run `make -C final_report aggregate` to recompute the published scores
+from the archived data. The [report guide](final_report/README.md) covers
+the full comparison, timing and RGB-only audit. The [policy guide](agent_policy/README.md)
+describes training and the earlier CPU run (295/300 per seed).
 
 <p align="center"><img src="docs/env_demo.gif" width="480" alt="Four-box stacking from two cameras" /></p>
 
-**Recommended RGB policy: RS-IMLE + distillation, 176/200 development successes.**
-All six policies and the shared SMWM encoder/predictor are in
-[the Hugging Face model repository](https://huggingface.co/thejoyestboy/block-stack-smwm-checkpoints).
+## Learned policy comparisons
 
-## Quick start
-
-Python 3.11+; CUDA is recommended for policy evaluation. Run from this repository:
+RS-IMLE with distillation completed 176/200 development episodes. To reproduce
+this comparison in a separate checkout, download its checkpoint from
+[Hugging Face](https://huggingface.co/thejoyestboy/block-stack-smwm-checkpoints).
 
 ```bash
 bash scripts/setup.sh
@@ -37,7 +71,7 @@ the command. Omit model IDs when downloading to fetch all seven checkpoints
 (about 1.25 GB). Downloads verify size and SHA-256 against [checkpoints.json](checkpoints.json).
 An optional `--revision` pins the Hugging Face commit.
 
-## Every included checkpoint
+## Learned checkpoints on Hugging Face
 
 Paths below are relative to the Hugging Face repo and the local `checkpoints/`
 directory. These are inference checkpoints with model configuration and
@@ -67,7 +101,7 @@ is shown as an unreleased ablation.
 ## Task and evaluation
 
 Each control has 22 finger and 3 wrist values. A policy executes one block of
-five controls (0.5 seconds), then observes again. Visual policies receive two
+five controls (0.5 seconds), then observes again. The five learned visual policies receive two
 128 × 128 cameras tiled into a 128 × 256 image, at three observation times,
 plus eight past executed blocks. The privileged policy receives simulator state
 and 16 past blocks. Visual policies do not receive simulator state at inference.
@@ -85,9 +119,9 @@ differences do not establish generalization gains. Privileged and visual inputs,
 and noise settings, differ. Full episode records, configurations and training
 logs accompany each checkpoint on Hugging Face; compact evidence is in [results/](results/).
 
-## How the selected policies were trained
+## How the learned policies were trained
 
-The local policies use **Modified Scripted Controller 5K**: 5,000 training
+The learned action policies use **Modified Scripted Controller 5K** with 5,000 training
 rollouts plus 100 separate validation rollouts, retaining failures. Clean
 scripted actions supervise imitation; executed, potentially noisy actions
 supervise dynamics. The teacher uses visible height/table-slot ordering and a
@@ -161,17 +195,18 @@ claim to have rerun that training.
 
 ## Train or extend
 
-[Training commands and data preparation](docs/TRAINING.md) cover every released
-policy. Training data and simulator assets are separate from checkpoint weights.
+[Training commands and data preparation](docs/TRAINING.md) cover the learned
+action policies. Training data and simulator assets are separate from checkpoint weights.
 The modified scripted dataset is not bundled in the model repo; the collector
 and packer are included to regenerate it. The earlier BC Policy 20K assignment
 data is a different dataset; see [the assignment guide](assignment/training/README.md).
 
+- `agent_policy/`: RUA perception, controller, calibration and weights.
 - `assignment/training/`: shared FM, SMWM, legacy RS-IMLE, data and planning code.
 - `ACT-JEPA/`, `TD-MPC/`, `RS-IMLE/`: model-specific entry points.
 - `wm_shared/`: ACT-JEPA/TD-MPC data, training, evaluation and rollout collection.
 - `scripts/`: setup, download, evaluation, collection and packing.
-- `checkpoints.json`, `results/`: complete checkpoint inventory and selection evidence.
+- `checkpoints.json`, `results/`: Hugging Face checkpoint inventory and selection evidence.
 
 No external worktree or `BLOCKSTACK_SRC` is needed. Historical duplicate source
 archives and machine-local analysis links remain in `smwm-clean` history.
